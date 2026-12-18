@@ -70,6 +70,38 @@ def fetch_account_videos(url: str, limit: int = 30) -> list[dict[str, Any]]:
                 "duration": entry.get("duration"),
             }
         )
+
+    # Fallback for YouTube /shorts tabs where --flat-playlist omits view_count
+    if not videos and entries:
+        cap = min(limit, 15)
+        fb_cmd = [
+            sys.executable,
+            "-m",
+            "yt_dlp",
+            "--skip-download",
+            "--no-warnings",
+            "--ignore-errors",
+            "--playlist-end",
+            str(cap),
+            "--print",
+            "%(id)s\t%(view_count)s\t%(duration)s\t%(webpage_url)s\t%(title)s",
+            url,
+        ]
+        fb_proc = subprocess.run(fb_cmd, capture_output=True, text=True, check=False)
+        for line in fb_proc.stdout.splitlines():
+            parts = line.split("\t", 4)
+            if len(parts) < 5 or not parts[1].isdigit():
+                continue
+            vid, vcount, dur, vurl, title = parts
+            videos.append(
+                {
+                    "id": vid,
+                    "title": title.strip(),
+                    "views": int(vcount),
+                    "url": vurl.strip(),
+                    "duration": int(float(dur)) if dur.replace(".", "", 1).isdigit() else None,
+                }
+            )
     return videos
 
 

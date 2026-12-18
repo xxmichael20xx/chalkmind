@@ -492,6 +492,20 @@ def render_from_plan(plan_path: Path) -> dict[str, Any]:
         "rendered_at": datetime.now().isoformat(),
     }
     (bundle_dir / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    try:
+        import video_tracker
+
+        rel_bundle = bundle_dir.relative_to(ROOT_DIR).as_posix()
+        video_tracker.update_stage(
+            slug=slug,
+            stage="compiled",
+            title=plan.get("title", slug),
+            bundle_dir=rel_bundle,
+        )
+    except Exception:  # noqa: BLE001
+        pass
+
     return manifest
 
 

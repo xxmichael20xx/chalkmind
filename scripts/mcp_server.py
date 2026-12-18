@@ -16,6 +16,7 @@ import publish_youtube
 import research_outliers
 import render_short
 import strategy_map
+import video_tracker
 
 mcp = MCPServer("content-agent")
 
@@ -88,6 +89,24 @@ def publish_to_youtube(
         publish_at=publish_at,
         category_id=category_id,
     )
+
+
+@mcp.tool()
+def track_video_stage(slug: str, stage: str, title: str = "", bundle_dir: str = "") -> dict[str, Any]:
+    """Update a video's lifecycle stage (drafted, generated, compiled, approved, published, posted)."""
+    return video_tracker.update_stage(slug=slug, stage=stage, title=title, bundle_dir=bundle_dir)
+
+
+@mcp.tool()
+def record_posted_url(slug: str, platform: str, url: str, mark_done: bool = False) -> dict[str, Any]:
+    """Record a live post URL (youtube, tiktok, instagram, facebook) and auto-mark posted when complete."""
+    return video_tracker.mark_posted(slug=slug, platform=platform, url=url, mark_done=mark_done)
+
+
+@mcp.tool()
+def get_video_tracker(slug: str | None = None) -> dict[str, Any]:
+    """Return full lifecycle timeline and posted URLs from data/video_tracker.json."""
+    return video_tracker.get_status(slug=slug)
 
 
 if __name__ == "__main__":

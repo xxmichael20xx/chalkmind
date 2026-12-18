@@ -1,6 +1,15 @@
 {
-  "niche": "AI, Psychology & Productivity Faceless Shorts",
-  "outlier_multiplier": 5.0,
+  "niche": "How Everything Works - Drawn In Chalk (Everyday Science, Engineering, Tech & Curiosities)",
+  "outlier_multiplier": 2.5,
   "videos_per_account": 30,
-  "accounts": []
+  "accounts": [
+    "https://www.youtube.com/@zackdfilms/shorts",
+    "https://www.youtube.com/@veritasium/videos",
+    "https://www.youtube.com/@MinutePhysics/videos",
+    "https://www.youtube.com/@kurzgesagt/videos",
+    "https://www.youtube.com/@CleoAbram/videos",
+    "https://www.youtube.com/@PracticalEngineeringChannel/videos",
+    "https://www.youtube.com/@TEDEd/videos",
+    "https://www.youtube.com/@Vsauce/videos"
+  ]
 }

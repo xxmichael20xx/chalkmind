@@ -1,4 +1,207 @@
 {
-  "updated_at": null,
-  "outliers": []
+  "updated_at": "2026-12-18T07:46:43.165212+00:00",
+  "threshold_multiplier": 2.5,
+  "accounts_scanned": 8,
+  "outliers_found": 22,
+  "errors": [],
+  "outliers": [
+    {
+      "account": "https://www.youtube.com/@Vsauce/videos",
+      "title": "The Power of Suggestion",
+      "views": 90000000,
+      "median_views": 7600000,
+      "multiplier": 11.84,
+      "url": "https://www.youtube.com/watch?v=QDCcuCHOIyY",
+      "duration": 1729
+    },
+    {
+      "account": "https://www.youtube.com/@TEDEd/videos",
+      "title": "What happens if you accidentally eat moldy food? - Josephine Wee",
+      "views": 5900000,
+      "median_views": 674500,
+      "multiplier": 8.75,
+      "url": "https://www.youtube.com/watch?v=1IVlILdETAw",
+      "duration": 337
+    },
+    {
+      "account": "https://www.youtube.com/@veritasium/videos",
+      "title": "The Closest Thing We Have to Alien Technology",
+      "views": 72000000,
+      "median_views": 9900000,
+      "multiplier": 7.27,
+      "url": "https://www.youtube.com/watch?v=MiUHjLxm3V0",
+      "duration": 3300
+    },
+    {
+      "account": "https://www.youtube.com/@TEDEd/videos",
+      "title": "4 ways to fix your attention span - Shannon Odell",
+      "views": 4900000,
+      "median_views": 674500,
+      "multiplier": 7.26,
+      "url": "https://www.youtube.com/watch?v=N2uQWfV6Jr4",
+      "duration": 326
+    },
+    {
+      "account": "https://www.youtube.com/@PracticalEngineeringChannel/videos",
+      "title": "Stopping the Unstoppable",
+      "views": 5700000,
+      "median_views": 1200000,
+      "multiplier": 4.75,
+      "url": "https://www.youtube.com/watch?v=-17mPnFxi30",
+      "duration": 946
+    },
+    {
+      "account": "https://www.youtube.com/@MinutePhysics/videos",
+      "title": "The Magnetic Shadow Effect",
+      "views": 2000000,
+      "median_views": 452500,
+      "multiplier": 4.42,
+      "url": "https://www.youtube.com/watch?v=MuvuxHXLzls",
+      "duration": 355
+    },
+    {
+      "account": "https://www.youtube.com/@PracticalEngineeringChannel/videos",
+      "title": "The Los Angeles Aqueduct is Wild",
+      "views": 5200000,
+      "median_views": 1200000,
+      "multiplier": 4.33,
+      "url": "https://www.youtube.com/watch?v=PhW2BjFQCZM",
+      "duration": 1379
+    },
+    {
+      "account": "https://www.youtube.com/@MinutePhysics/videos",
+      "title": "The Moon's Orbit is WEIRD",
+      "views": 1900000,
+      "median_views": 452500,
+      "multiplier": 4.2,
+      "url": "https://www.youtube.com/watch?v=KBcxuM-qXec",
+      "duration": 330
+    },
+    {
+      "account": "https://www.youtube.com/@MinutePhysics/videos",
+      "title": "Why Do Wind Turbines Have Three Blades?",
+      "views": 1600000,
+      "median_views": 452500,
+      "multiplier": 3.54,
+      "url": "https://www.youtube.com/watch?v=pgqkti7yePk",
+      "duration": 244
+    },
+    {
+      "account": "https://www.youtube.com/@CleoAbram/videos",
+      "title": "What If You Just Keep Digging?",
+      "views": 13000000,
+      "median_views": 3700000,
+      "multiplier": 3.51,
+      "url": "https://www.youtube.com/watch?v=N0-ZZ9pLyWw",
+      "duration": 629
+    },
+    {
+      "account": "https://www.youtube.com/@kurzgesagt/videos",
+      "title": "AI Just Crossed the Terrifying Line - Now What?",
+      "views": 25000000,
+      "median_views": 7150000,
+      "multiplier": 3.5,
+      "url": "https://www.youtube.com/watch?v=ujkD4SxPKOI",
+      "duration": 1304
+    },
+    {
+      "account": "https://www.youtube.com/@Vsauce/videos",
+      "title": "Illusions of Time",
+      "views": 24000000,
+      "median_views": 7600000,
+      "multiplier": 3.16,
+      "url": "https://www.youtube.com/watch?v=zHL9GP_B30E",
+      "duration": 1868
+    },
+    {
+      "account": "https://www.youtube.com/@MinutePhysics/videos",
+      "title": "Strings Don't Vibrate The Way You Think",
+      "views": 1400000,
+      "median_views": 452500,
+      "multiplier": 3.09,
+      "url": "https://www.youtube.com/watch?v=sYdXa_yp0fc",
+      "duration": 284
+    },
+    {
+      "account": "https://www.youtube.com/@MinutePhysics/videos",
+      "title": "The Physics Of Dissonance",
+      "views": 1400000,
+      "median_views": 452500,
+      "multiplier": 3.09,
+      "url": "https://www.youtube.com/watch?v=tCsl6ZcY9ag",
+      "duration": 1678
+    },
+    {
+      "account": "https://www.youtube.com/@CleoAbram/videos",
+      "title": "What's Hidden Under Antarctica?",
+      "views": 11000000,
+      "median_views": 3700000,
+      "multiplier": 2.97,
+      "url": "https://www.youtube.com/watch?v=XfGEMCb6BQU",
+      "duration": 1129
+    },
+    {
+      "account": "https://www.youtube.com/@kurzgesagt/videos",
+      "title": "This Woman Cured Her Cancer with an Insane Method",
+      "views": 21000000,
+      "median_views": 7150000,
+      "multiplier": 2.94,
+      "url": "https://www.youtube.com/watch?v=0NY2gAftzJE",
+      "duration": 914
+    },
+    {
+      "account": "https://www.youtube.com/@PracticalEngineeringChannel/videos",
+      "title": "Why Roads Get Washboards",
+      "views": 3400000,
+      "median_views": 1200000,
+      "multiplier": 2.83,
+      "url": "https://www.youtube.com/watch?v=3YvwqMDDb3k",
+      "duration": 1074
+    },
+    {
+      "account": "https://www.youtube.com/@Vsauce/videos",
+      "title": "Did People Used To Look Older?",
+      "views": 21000000,
+      "median_views": 7600000,
+      "multiplier": 2.76,
+      "url": "https://www.youtube.com/watch?v=vjqt8T3tJIE",
+      "duration": 1374
+    },
+    {
+      "account": "https://www.youtube.com/@Vsauce/videos",
+      "title": "The Cognitive Tradeoff Hypothesis",
+      "views": 21000000,
+      "median_views": 7600000,
+      "multiplier": 2.76,
+      "url": "https://www.youtube.com/watch?v=ktkjUjcZid0",
+      "duration": 1462
+    },
+    {
+      "account": "https://www.youtube.com/@CleoAbram/videos",
+      "title": "The Sun Is Weirder Than You Think",
+      "views": 10000000,
+      "median_views": 3700000,
+      "multiplier": 2.7,
+      "url": "https://www.youtube.com/watch?v=eNkxTjirY-Q",
+      "duration": 1094
+    },
+    {
+      "account": "https://www.youtube.com/@MinutePhysics/videos",
+      "title": "Do *you* understand ISO?",
+      "views": 1200000,
+      "median_views": 452500,
+      "multiplier": 2.65,
+      "url": "https://www.youtube.com/watch?v=ZWSvHBG7X0w",
+      "duration": 696
+    },
+    {
+      "account": "https://www.youtube.com/@veritasium/videos",
+      "title": "I finally saw quantum physics with my own eyes... (It's spookier than I expected)",
+      "views": 25000000,
+      "median_views": 9900000,
+      "multiplier": 2.53,
+      "url": "https://www.youtube.com/watch?v=KfODG5REyss",
+      "duration": 3956
+    }
+  ]
 }

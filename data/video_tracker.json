@@ -1,0 +1,36 @@
+{
+  "videos": [
+    {
+      "slug": "five-second-memory-trick",
+      "title": "Why Your Brain Deletes 90% of What You Read (5-Second Fix)",
+      "bundle_dir": "output/2026-12-18_15-00_five-second-memory-trick",
+      "stage": "posted",
+      "timeline": {
+        "drafted_at": "2026-12-18T14:44:00+08:00",
+        "generated_at": "2026-12-18T14:47:11+08:00",
+        "compiled_at": "2026-12-18T15:00:47+08:00",
+        "approved_at": "2026-12-18T15:01:30+08:00",
+        "published_at": "2026-12-18T16:08:41+08:00",
+        "posted_at": "2026-12-18T16:08:41+08:00"
+      },
+      "posts": {
+        "youtube": {
+          "url": "https://www.youtube.com/shorts/5qRqwa8unV0",
+          "posted_at": "2026-12-18T16:08:41+08:00"
+        },
+        "tiktok": {
+          "url": "https://www.tiktok.com/@chalkmind/video/7720552221615738119",
+          "posted_at": "2026-12-18T16:08:41+08:00"
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/p/DhFSRGrz-Us/",
+          "posted_at": "2026-12-18T16:08:41+08:00"
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/share/v/19GUtpKSdY/",
+          "posted_at": "2026-12-18T16:08:41+08:00"
+        }
+      }
+    }
+  ]
+}

@@ -11,20 +11,49 @@
       "output_dir": "output/2026-12-18_15-00_five-second-memory-trick"
     },
     {
-      "slug": "stop-saying-please-to-ai",
-      "topic": "Does being polite to AI change its output quality?",
-      "pillar": "AI & Prompt Tricks",
+      "slug": "why-wind-turbines-have-three-blades",
+      "topic": "Why do wind turbines have exactly three blades (not two or four)?",
+      "pillar": "Everyday Engineering",
       "status": "candidate",
       "style": "stick-figures",
-      "hook_id": "seed-01"
+      "hook_id": "hk-d86366",
+      "created_at": "2026-12-18T07:48:56.383960+00:00"
     },
     {
-      "slug": "scrolling-before-bed-willpower",
-      "topic": "How late-night scrolling drains next-day focus",
-      "pillar": "Habits & Brain Science",
+      "slug": "what-happens-if-you-eat-moldy-food",
+      "topic": "What actually happens inside your body if you accidentally eat moldy food?",
+      "pillar": "Human Body & Science",
       "status": "candidate",
-      "style": "linocut",
-      "hook_id": "seed-03"
+      "style": "stick-figures",
+      "hook_id": "hk-f30ee4",
+      "created_at": "2026-12-18T07:48:56.385471+00:00"
+    },
+    {
+      "slug": "what-if-you-just-keep-digging",
+      "topic": "What happens if you try to dig a hole straight through Earth?",
+      "pillar": "Earth & Space",
+      "status": "candidate",
+      "style": "stick-figures",
+      "hook_id": "hk-4fa68a",
+      "created_at": "2026-12-18T07:48:56.386480+00:00"
+    },
+    {
+      "slug": "why-the-moons-orbit-is-weird",
+      "topic": "Why the Moon's orbit around the Sun never actually loops backward",
+      "pillar": "Earth & Space",
+      "status": "candidate",
+      "style": "stick-figures",
+      "hook_id": "hk-bd2c98",
+      "created_at": "2026-12-18T07:48:56.388480+00:00"
+    },
+    {
+      "slug": "why-dirt-roads-get-washboards",
+      "topic": "Why flat dirt roads mysteriously turn into bumpy washboard ripples",
+      "pillar": "Everyday Engineering",
+      "status": "candidate",
+      "style": "stick-figures",
+      "hook_id": "hk-7dea3c",
+      "created_at": "2026-12-18T07:48:56.389483+00:00"
     }
   ]
 }
