@@ -368,11 +368,22 @@ def render_from_plan(plan_path: Path) -> dict[str, Any]:
         encoding="utf-8",
     )
 
-    # Optional BGM mixing
+    # Optional BGM mixing (defaults to first track in assets/music/ unless bgm_path == "none")
     bgm_path_str = plan.get("bgm_path")
-    bgm_file = Path(bgm_path_str) if bgm_path_str else None
-    if bgm_file and not bgm_file.is_absolute():
-        bgm_file = (ROOT_DIR / bgm_file).resolve()
+    bgm_file: Path | None = None
+    if bgm_path_str not in ("none", "off", False):
+        if bgm_path_str and bgm_path_str != "auto":
+            bgm_file = Path(bgm_path_str)
+            if not bgm_file.is_absolute():
+                bgm_file = (ROOT_DIR / bgm_file).resolve()
+        else:
+            music_dir = ROOT_DIR / "assets" / "music"
+            if music_dir.exists():
+                candidates = sorted(
+                    p for p in music_dir.iterdir() if p.suffix.lower() in {".mp3", ".wav", ".m4a"} and not p.name.startswith("_")
+                )
+                if candidates:
+                    bgm_file = candidates[0]
 
     final_video = final_dir / "video.mp4"
     ass_filter = f"ass='{escape_ffmpeg_filter_path(ass_path)}'"
