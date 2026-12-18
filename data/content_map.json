@@ -1,0 +1,30 @@
+{
+  "topics": [
+    {
+      "slug": "five-second-memory-trick",
+      "topic": "Why your brain forgets 90% of what you read (and the 5-second fix)",
+      "pillar": "Psychology & Focus",
+      "status": "made",
+      "style": "stick-figures",
+      "hook_id": "seed-02",
+      "made_at": "2026-12-18T06:51:06.985995+00:00",
+      "output_dir": "output/2026-12-18_15-00_five-second-memory-trick"
+    },
+    {
+      "slug": "stop-saying-please-to-ai",
+      "topic": "Does being polite to AI change its output quality?",
+      "pillar": "AI & Prompt Tricks",
+      "status": "candidate",
+      "style": "stick-figures",
+      "hook_id": "seed-01"
+    },
+    {
+      "slug": "scrolling-before-bed-willpower",
+      "topic": "How late-night scrolling drains next-day focus",
+      "pillar": "Habits & Brain Science",
+      "status": "candidate",
+      "style": "linocut",
+      "hook_id": "seed-03"
+    }
+  ]
+}

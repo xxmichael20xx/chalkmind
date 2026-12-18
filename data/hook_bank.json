@@ -1,0 +1,28 @@
+{
+  "hooks": [
+    {
+      "id": "seed-01",
+      "hook": "Stop saying please to AI — it actually changes how it answers.",
+      "category": "Myth",
+      "source": "seed",
+      "multiplier": 10.0,
+      "used": false
+    },
+    {
+      "id": "seed-02",
+      "hook": "Your brain deletes 90% of what you read unless you do this one 5-second trick.",
+      "category": "Story",
+      "source": "seed",
+      "multiplier": 12.0,
+      "used": true
+    },
+    {
+      "id": "seed-03",
+      "hook": "Is scrolling before bed secretly rewiring your willpower?",
+      "category": "Question",
+      "source": "seed",
+      "multiplier": 8.0,
+      "used": false
+    }
+  ]
+}

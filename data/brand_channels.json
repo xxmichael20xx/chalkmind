@@ -1,0 +1,34 @@
+{
+  "brand": "Chalk Mind",
+  "default_style": "stick-figures",
+  "default_voice": "en-US-BrianNeural",
+  "default_rate": "-8%",
+  "github": {
+    "repo": "xxmichael20xx/chalkmind",
+    "branch": "master",
+    "ssh_remote": "git@github.com-personal:xxmichael20xx/chalkmind.git"
+  },
+  "channels": {
+    "youtube": {
+      "name": "Chalk Mind",
+      "handle": "@ChalkMind-f4p",
+      "url": "https://www.youtube.com/@ChalkMind-f4p",
+      "shorts_url": "https://www.youtube.com/@ChalkMind-f4p/shorts"
+    },
+    "tiktok": {
+      "name": "chalkmind",
+      "handle": "@chalkmind",
+      "url": "https://www.tiktok.com/@chalkmind?lang=en"
+    },
+    "instagram": {
+      "name": "Chalk Mind",
+      "handle": "@chalkmind.mike",
+      "url": "https://www.instagram.com/chalkmind.mike/"
+    },
+    "facebook": {
+      "name": "Chalk Mind",
+      "profile_id": "61597463412668",
+      "url": "https://www.facebook.com/profile.php?id=61597463412668"
+    }
+  }
+}

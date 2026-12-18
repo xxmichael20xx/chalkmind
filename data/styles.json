@@ -1,0 +1,29 @@
+{
+  "styles": {
+    "stick-figures": {
+      "name": "Stick Figures (White Chalk)",
+      "prompt_prefix": "Minimalist 2D white chalk-line stickman illustration on a dark matte charcoal slate chalkboard background, expressive simple stick figure posture, crisp hand-drawn chalk texture, high contrast, vertical 9:16 composition, no text, no watermarks.",
+      "voice": "en-US-BrianNeural"
+    },
+    "linocut": {
+      "name": "Linocut Print",
+      "prompt_prefix": "Bold vintage black-and-cream linocut block print illustration, dramatic carved woodcut shading, stark minimalist composition, editorial magazine style, vertical 9:16 framing, no text, no watermarks.",
+      "voice": "en-US-BrianMultilingualNeural"
+    },
+    "blocky-3d": {
+      "name": "Blocky 3D",
+      "prompt_prefix": "Playful stylized low-poly blocky 3D isometric diorama render, soft studio global illumination, clean matte clay materials, vibrant accent lighting, vertical 9:16 framing, no text, no watermarks.",
+      "voice": "en-US-EmmaMultilingualNeural"
+    },
+    "cats": {
+      "name": "Expressive Cats",
+      "prompt_prefix": "Expressive painterly 2D illustration of anthropomorphic cats acting out everyday human drama, warm cinematic lighting, Studio Ghibli meets editorial picture book feel, vertical 9:16 framing, no text, no watermarks.",
+      "voice": "en-US-AvaMultilingualNeural"
+    },
+    "manhwa": {
+      "name": "Manhwa Webtoon",
+      "prompt_prefix": "High-contrast Korean manhwa webtoon panel illustration, dramatic cel shading, sharp ink linework, moody rim lighting, cinematic angle, vertical 9:16 framing, no speech bubbles, no text, no watermarks.",
+      "voice": "en-US-BrianNeural"
+    }
+  }
+}
