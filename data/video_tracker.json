@@ -31,6 +31,38 @@
           "posted_at": "2026-12-18T16:08:41+08:00"
         }
       }
+    },
+    {
+      "slug": "why-wind-turbines-have-three-blades",
+      "title": "Why Wind Turbines Always Have 3 Blades (Not 2 or 4)",
+      "bundle_dir": "output/2026-12-19_09-22_why-wind-turbines-have-three-blades",
+      "stage": "posted",
+      "timeline": {
+        "drafted_at": "2026-12-19T09:20:02+08:00",
+        "generated_at": "2026-12-19T09:22:16+08:00",
+        "compiled_at": "2026-12-19T09:25:44+08:00",
+        "approved_at": "2026-12-19T09:30:44+08:00",
+        "published_at": "2026-12-19T09:42:08+08:00",
+        "posted_at": "2026-12-19T09:42:45+08:00"
+      },
+      "posts": {
+        "youtube": {
+          "url": "https://www.youtube.com/shorts/PhMgnjN6RoQ",
+          "posted_at": "2026-12-19T09:42:08+08:00"
+        },
+        "tiktok": {
+          "url": "https://www.tiktok.com/@chalkmind/video/7720823929434066182",
+          "posted_at": "2026-12-19T09:42:08+08:00"
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/p/DhHK2pUTOvY/",
+          "posted_at": "2026-12-19T09:42:08+08:00"
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/share/r/1AAEkWQ8dR/",
+          "posted_at": "2026-12-19T09:42:45+08:00"
+        }
+      }
     }
   ]
 }
