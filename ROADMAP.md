@@ -31,8 +31,8 @@
   5. `why-dirt-roads-get-washboards` (Everyday Engineering)
 - **Day 7:** Optional polish — drop 1–2 royalty-free ambient `.mp3` tracks into `assets/music/` and re-scan `research_outliers.py` for Week 2 topics.
 
-### Week 2 (Days 8–14): Double Down on Top Pillar
-- Produce 7 more Shorts (1/day) from fresh `data/outliers.json` + viewer comment requests.
+### Week 2 (Days 8–14): Scale to 2/Day & Double Down on Top Pillar
+- Scale cadence from 1/day to **2 Shorts/day** (spaced 8–12 hours apart, e.g. 9:00 AM + 7:00 PM) from fresh `data/outliers.json` + viewer comment requests.
 - **Day 14 Review:** Check `data/analytics.json`. Keep the top 2 performing pillars; cut any pillar averaging < 50% of your median views.
 
 ### Weeks 3–4 (Days 15–30): Consistency & Scale Prep

@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Any
 
 import edge_tts
-from PIL import Image, ImageOps
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = ROOT_DIR / "output"
@@ -276,6 +276,64 @@ def escape_ffmpeg_filter_path(path: Path) -> str:
     return str(path.resolve()).replace("\\", "/").replace(":", "\\:")
 
 
+def build_watermark_png(out_png: Path, label: str = "Chalk Mind", opacity: float = 0.42) -> Path | None:
+    """Create a seamless transparent RGBA watermark (knocked-out chalk logo + label)."""
+    logo_path = ROOT_DIR / "assets" / "brand" / "chalkmind_logo.png"
+    if not logo_path.exists():
+        return None
+
+    with Image.open(logo_path) as raw:
+        rgb = raw.convert("RGB")
+        # Crop tightly around the drawn stickman + gold star (remove excess outer slate margin)
+        w, h = rgb.size
+        cropped = rgb.crop((int(w * 0.16), int(h * 0.08), int(w * 0.84), int(h * 0.90)))
+        icon_size = 76
+        cropped = cropped.resize((icon_size, icon_size), Image.Resampling.LANCZOS)
+
+        # Convert dark slate background to transparent alpha so only white/gold chalk shows
+        rgba = Image.new("RGBA", (icon_size, icon_size))
+        src_px = cropped.load()
+        dst_px = rgba.load()
+        for y in range(icon_size):
+            for x in range(icon_size):
+                r, g, b = src_px[x, y]
+                lum = 0.299 * r + 0.587 * g + 0.114 * b
+                a = max(0, min(255, int((lum - 38.0) * 2.3)))
+                dst_px[x, y] = (r, g, b, int(a * opacity))
+
+    # Load crisp sans-serif font
+    font = None
+    for candidate in ("C:/Windows/Fonts/segoeuib.ttf", "C:/Windows/Fonts/arialbd.ttf"):
+        if Path(candidate).exists():
+            font = ImageFont.truetype(candidate, 34)
+            break
+    if font is None:
+        font = ImageFont.load_default()
+
+    dummy = Image.new("RGBA", (10, 10))
+    bbox = ImageDraw.Draw(dummy).textbbox((0, 0), label, font=font)
+    text_w = bbox[2] - bbox[0]
+    text_h = bbox[3] - bbox[1]
+
+    gap = 12
+    pad = 8
+    canvas_w = pad + icon_size + gap + text_w + pad
+    canvas_h = max(icon_size, text_h) + pad * 2
+    canvas = Image.new("RGBA", (canvas_w, canvas_h), (0, 0, 0, 0))
+    canvas.alpha_composite(rgba, (pad, (canvas_h - icon_size) // 2))
+
+    draw = ImageDraw.Draw(canvas)
+    text_x = pad + icon_size + gap
+    text_y = (canvas_h - text_h) // 2 - bbox[1]
+    alpha_val = int(255 * opacity)
+    # Soft dark drop-shadow + chalk-white label
+    draw.text((text_x + 2, text_y + 2), label, font=font, fill=(0, 0, 0, int(alpha_val * 0.75)))
+    draw.text((text_x, text_y), label, font=font, fill=(245, 245, 245, alpha_val))
+
+    canvas.save(out_png, format="PNG")
+    return out_png
+
+
 def render_from_plan(plan_path: Path) -> dict[str, Any]:
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     slug = plan["slug"]
@@ -388,24 +446,39 @@ def render_from_plan(plan_path: Path) -> dict[str, Any]:
     final_video = final_dir / "video.mp4"
     ass_filter = f"ass='{escape_ffmpeg_filter_path(ass_path)}'"
 
+    wm_enabled = plan.get("watermark", True)
+    wm_file = build_watermark_png(build_dir / "watermark.png") if wm_enabled else None
+
+    cmd = ["ffmpeg", "-y", "-i", str(raw_video), "-i", str(narration_wav)]
+    filter_parts: list[str] = []
+    v_label = "0:v"
+    next_input_idx = 2
+
+    if wm_file and wm_file.exists():
+        cmd.extend(["-i", str(wm_file)])
+        filter_parts.append(f"[{v_label}][{next_input_idx}:v]overlay=48:140[vwm]")
+        v_label = "vwm"
+        next_input_idx += 1
+
+    filter_parts.append(f"[{v_label}]{ass_filter}[v]")
+
     if bgm_file and bgm_file.exists():
-        cmd = [
-            "ffmpeg",
-            "-y",
-            "-i",
-            str(raw_video),
-            "-i",
-            str(narration_wav),
-            "-stream_loop",
-            "-1",
-            "-i",
-            str(bgm_file),
+        cmd.extend(["-stream_loop", "-1", "-i", str(bgm_file)])
+        filter_parts.append(
+            f"[{next_input_idx}:a]volume=0.14[bgm];[1:a][bgm]amix=inputs=2:duration=first:dropout_transition=2[a]"
+        )
+        a_map = "[a]"
+    else:
+        a_map = "1:a:0"
+
+    cmd.extend(
+        [
             "-filter_complex",
-            f"[0:v]{ass_filter}[v];[2:a]volume=0.14[bgm];[1:a][bgm]amix=inputs=2:duration=first:dropout_transition=2[a]",
+            ";".join(filter_parts),
             "-map",
             "[v]",
             "-map",
-            "[a]",
+            a_map,
             "-c:v",
             "libx264",
             "-preset",
@@ -423,37 +496,7 @@ def render_from_plan(plan_path: Path) -> dict[str, Any]:
             "-shortest",
             str(final_video),
         ]
-    else:
-        cmd = [
-            "ffmpeg",
-            "-y",
-            "-i",
-            str(raw_video),
-            "-i",
-            str(narration_wav),
-            "-vf",
-            ass_filter,
-            "-map",
-            "0:v:0",
-            "-map",
-            "1:a:0",
-            "-c:v",
-            "libx264",
-            "-preset",
-            "medium",
-            "-crf",
-            "19",
-            "-pix_fmt",
-            "yuv420p",
-            "-c:a",
-            "aac",
-            "-b:a",
-            "192k",
-            "-movflags",
-            "+faststart",
-            "-shortest",
-            str(final_video),
-        ]
+    )
 
     subprocess.run(cmd, check=True, capture_output=True, text=True)
 
