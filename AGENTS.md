@@ -12,7 +12,7 @@
 
 ## Brand Defaults
 - Brand: **Chalk Mind** — *How Everything Works, Drawn In Chalk*
-- Render defaults: `1080x1920`, `en-US-BrianNeural` (`-8%`), `chalk_ambient_warm.mp3` (`0.14`), Top-Left seamless watermark, `BICUBIC` + `UnsharpMask` + `-crf 16`.
+- Render defaults: `1080x1920`, `en-US-BrianNeural` (`-8%`), `chalk_ambient_warm.mp3` (`0.14`), Top-Left seamless watermark, `BICUBIC` + `UnsharpMask` + `-crf 18` (`-maxrate 7M -bufsize 14M`, ~16–22 MB). Clean `build/` after user approval.
 - AI disclosure label: **OFF** (stylised 2D chalk stickman diagrams).
 
 ## Autonomous Daily Flow (No Hand-Holding Needed)
