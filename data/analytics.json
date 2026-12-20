@@ -1,3 +1,86 @@
 {
-  "entries": []
+  "entries": [
+    {
+      "slug": "five-second-memory-trick",
+      "platform": "facebook",
+      "views": 6,
+      "viewers": 0,
+      "impressions": null,
+      "engagement": 1,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0,
+      "three_sec_views": 0,
+      "avg_watch_sec": null,
+      "watch_time": null,
+      "privacy": "public",
+      "vs_normal": 0.01,
+      "note": "Was Friends Only (blocked Reels feed); user flipped to Public on 2026-12-20 11:00.",
+      "logged_at": "2026-12-20T10:55:28+08:00"
+    },
+    {
+      "slug": "why-wind-turbines-have-three-blades",
+      "platform": "facebook",
+      "views": 2209,
+      "viewers": 1896,
+      "impressions": 1995,
+      "engagement": 14,
+      "comments": 3,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0,
+      "three_sec_views": 1045,
+      "avg_watch_sec": 14,
+      "duration_sec": 46.68,
+      "watch_time": "7h 19m",
+      "privacy": "public",
+      "vs_normal": 1.0,
+      "note": "Early breakout on Day 2! 47.3% 3s hold, 30.0% avg retention, 0 follows.",
+      "logged_at": "2026-12-20T10:55:28+08:00"
+    },
+    {
+      "slug": "what-happens-if-you-eat-moldy-food",
+      "platform": "facebook",
+      "views": 5,
+      "viewers": 0,
+      "impressions": null,
+      "engagement": 1,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0,
+      "three_sec_views": 3,
+      "avg_watch_sec": null,
+      "watch_time": null,
+      "privacy": "public",
+      "vs_normal": null,
+      "note": "Early ~50m snapshot — 3/5 (60%) passed 3s hook.",
+      "logged_at": "2026-12-20T10:55:28+08:00"
+    },
+    {
+      "slug": "why-wind-turbines-have-three-blades",
+      "platform": "instagram",
+      "views": 121,
+      "engaged_accounts": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0,
+      "vs_normal": 1.0,
+      "note": "Day 2 Reel — 121 views in ~25h on a fresh account.",
+      "logged_at": "2026-12-20T10:59:05+08:00"
+    },
+    {
+      "slug": "what-happens-if-you-eat-moldy-food",
+      "platform": "instagram",
+      "views": 42,
+      "engaged_accounts": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0,
+      "vs_normal": 0.35,
+      "note": "Strong velocity: 42 views in ~45m! (Video #1 omitted — likely posted pre-Professional switch.)",
+      "logged_at": "2026-12-20T10:59:05+08:00"
+    }
+  ]
 }
