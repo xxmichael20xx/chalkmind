@@ -1,0 +1,36 @@
+{
+  "slug": "what-if-you-just-keep-digging",
+  "title": "What Actually Stops You From Digging Through Earth?",
+  "bgm_path": "assets/music/chalk_curiosity_pulse.mp3",
+  "voice": "en-US-BrianNeural",
+  "rate": "-8%",
+  "watermark": true,
+  "cover_scene_index": 3,
+  "target_duration_sec": "30-34",
+  "scenes": [
+    {
+      "text": "You would die long before digging halfway through the Earth.",
+      "visual": "A startled white chalk stickman jumping into a deep vertical chalk hole with surprised motion lines."
+    },
+    {
+      "text": "Just twelve kilometers down, rock heats up enough to cook your tools.",
+      "visual": "A white chalk stickman holding a drooping melting chalk shovel surrounded by rising warm-gold wavy heat lines."
+    },
+    {
+      "text": "Even humans stopped at twelve kilometers — the deepest hole ever drilled simply melted shut.",
+      "visual": "Bold cross-section of a white chalk Earth globe showing a tiny warm-gold notch barely scratching the outer crust."
+    },
+    {
+      "text": "Go deeper and pressure crushes everything inside a swirling core of screaming-hot liquid metal.",
+      "visual": "Dramatic centered Earth cross-section with glowing warm-gold concentric swirling liquid core rings and radiating pressure arrows."
+    },
+    {
+      "text": "And even if you survived, gravity flips at the center — trapping you mid-air.",
+      "visual": "A confused white chalk stickman floating weightlessly upside-down inside the center of a chalk circle with small inward gravity arrows."
+    },
+    {
+      "text": "Follow Chalk Mind so you catch tomorrow's video on the Moon's orbit.",
+      "visual": "A smiling white chalk stickman pointing upward toward a glowing warm-gold chalk crescent Moon and dotted orbital arc."
+    }
+  ]
+}
