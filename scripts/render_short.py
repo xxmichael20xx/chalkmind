@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Any
 
 import edge_tts
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = ROOT_DIR / "output"
@@ -93,7 +93,9 @@ def prepare_frame(src_path: Path, dst_path: Path) -> None:
     with Image.open(src_path) as img:
         rgb = img.convert("RGB")
         fitted = ImageOps.fit(rgb, (WIDTH, HEIGHT), method=Image.Resampling.LANCZOS)
-        fitted.save(dst_path, format="PNG")
+        # Restore crisp chalk edges after upscaling 756x1344 -> 1080x1920
+        sharpened = fitted.filter(ImageFilter.UnsharpMask(radius=1.2, percent=115, threshold=2))
+        sharpened.save(dst_path, format="PNG")
 
 
 def chunk_words(word_events: list[dict[str, Any]], max_words: int = 3, max_chars: int = 20) -> list[list[dict[str, Any]]]:
@@ -219,7 +221,7 @@ def render_scene_clip(frame_png: Path, duration: float, clip_mp4: Path, zoom_in:
         "-preset",
         "veryfast",
         "-crf",
-        "19",
+        "12",
         "-pix_fmt",
         "yuv420p",
         "-an",
@@ -243,7 +245,7 @@ def render_scene_clip(frame_png: Path, duration: float, clip_mp4: Path, zoom_in:
                     (WIDTH, HEIGHT),
                     Image.Transform.AFFINE,
                     (inv, 0.0, dx, 0.0, inv, dy),
-                    resample=Image.Resampling.BILINEAR,
+                    resample=Image.Resampling.BICUBIC,
                 )
                 proc.stdin.write(frame.tobytes())
         finally:
@@ -450,8 +452,8 @@ def render_from_plan(plan_path: Path) -> dict[str, Any]:
     wm_file = build_watermark_png(build_dir / "watermark.png") if wm_enabled else None
 
     cmd = ["ffmpeg", "-y", "-i", str(raw_video), "-i", str(narration_wav)]
-    filter_parts: list[str] = []
-    v_label = "0:v"
+    filter_parts: list[str] = ["[0:v]unsharp=3:3:0.35:3:3:0.0[vsharp]"]
+    v_label = "vsharp"
     next_input_idx = 2
 
     if wm_file and wm_file.exists():
@@ -484,7 +486,7 @@ def render_from_plan(plan_path: Path) -> dict[str, Any]:
             "-preset",
             "medium",
             "-crf",
-            "19",
+            "16",
             "-pix_fmt",
             "yuv420p",
             "-c:a",
