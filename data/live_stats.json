@@ -1,0 +1,84 @@
+{
+  "fetched_at": "2026-12-20T10:52:25+08:00",
+  "totals": {
+    "youtube_views": 45,
+    "tiktok_views": 0
+  },
+  "alerts": {
+    "tiktok_zero_view_alert": true,
+    "tiktok_zero_count": 3,
+    "tiktok_checked": 3
+  },
+  "videos": [
+    {
+      "slug": "five-second-memory-trick",
+      "title": "Why Your Brain Deletes 90% of What You Read (5-Second Fix)",
+      "stage": "posted",
+      "posted_at": "2026-12-18T16:08:41+08:00",
+      "youtube": {
+        "url": "https://www.youtube.com/shorts/5qRqwa8unV0",
+        "ok": true,
+        "views": 35,
+        "likes": 2,
+        "comments": 1,
+        "shares": null
+      },
+      "tiktok": {
+        "url": "https://www.tiktok.com/@chalkmind/video/7720552221615738119",
+        "ok": true,
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "slug": "why-wind-turbines-have-three-blades",
+      "title": "Why Wind Turbines Always Have 3 Blades (Not 2 or 4)",
+      "stage": "posted",
+      "posted_at": "2026-12-19T09:42:45+08:00",
+      "youtube": {
+        "url": "https://www.youtube.com/shorts/PhMgnjN6RoQ",
+        "ok": true,
+        "views": 8,
+        "likes": null,
+        "comments": 1,
+        "shares": null
+      },
+      "tiktok": {
+        "url": "https://www.tiktok.com/@chalkmind/video/7720823929434066182",
+        "ok": true,
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "slug": "what-happens-if-you-eat-moldy-food",
+      "title": "What Actually Happens If You Eat Moldy Food?",
+      "stage": "posted",
+      "posted_at": "2026-12-20T10:19:38+08:00",
+      "youtube": {
+        "url": "https://www.youtube.com/shorts/SHzOYh46F3I",
+        "ok": true,
+        "views": 2,
+        "likes": null,
+        "comments": 1,
+        "shares": null
+      },
+      "tiktok": {
+        "url": "https://www.tiktok.com/@chalkmind/video/7721204918379384082",
+        "ok": true,
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      }
+    }
+  ],
+  "manual_only_platforms": [
+    "instagram",
+    "facebook"
+  ]
+}
