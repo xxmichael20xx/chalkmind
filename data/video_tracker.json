@@ -100,31 +100,31 @@
       "slug": "what-if-you-just-keep-digging",
       "title": "What Actually Stops You From Digging Through Earth?",
       "bundle_dir": "output/2026-12-20_11-26_what-if-you-just-keep-digging",
-      "stage": "approved",
+      "stage": "posted",
       "timeline": {
         "drafted_at": "2026-12-20T11:23:14+08:00",
         "generated_at": "2026-12-20T11:26:02+08:00",
         "compiled_at": "2026-12-20T11:28:23+08:00",
         "approved_at": "2026-12-20T11:44:57+08:00",
-        "published_at": null,
-        "posted_at": null
+        "published_at": "2026-12-21T04:00:33+08:00",
+        "posted_at": "2026-12-21T04:06:57+08:00"
       },
       "posts": {
         "youtube": {
-          "url": null,
-          "posted_at": null
+          "url": "https://www.youtube.com/shorts/3-y4fVmpNP4",
+          "posted_at": "2026-12-21T04:00:33+08:00"
         },
         "tiktok": {
-          "url": null,
-          "posted_at": null
+          "url": "https://www.tiktok.com/@chalkmind/video/7721479693077089544",
+          "posted_at": "2026-12-21T04:06:57+08:00"
         },
         "instagram": {
-          "url": null,
-          "posted_at": null
+          "url": "https://www.instagram.com/p/DhLtIOXzX1d/",
+          "posted_at": "2026-12-21T04:00:33+08:00"
         },
         "facebook": {
-          "url": null,
-          "posted_at": null
+          "url": "https://www.facebook.com/reel/1176609985231463",
+          "posted_at": "2026-12-21T04:06:57+08:00"
         }
       }
     }

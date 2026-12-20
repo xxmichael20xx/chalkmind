@@ -60,6 +60,33 @@
       "style": "stick-figures",
       "hook_id": "hk-7dea3c",
       "created_at": "2026-12-18T07:48:56.389483+00:00"
+    },
+    {
+      "slug": "whats-hidden-under-antarctica",
+      "topic": "What is actually hidden two miles beneath Antarctica's ice sheet?",
+      "pillar": "Earth & Space",
+      "status": "candidate",
+      "style": "stick-figures",
+      "hook_id": "hk-115561",
+      "created_at": "2026-12-20T19:48:56.062386+00:00"
+    },
+    {
+      "slug": "magnetic-shadow-effect",
+      "topic": "How magnetic fields create invisible shadow patterns you can feel",
+      "pillar": "Everyday Engineering",
+      "status": "candidate",
+      "style": "stick-figures",
+      "hook_id": "hk-cdcddf",
+      "created_at": "2026-12-20T19:48:56.063882+00:00"
+    },
+    {
+      "slug": "did-people-used-to-look-older",
+      "topic": "Why teenagers and parents genuinely looked older 50 years ago",
+      "pillar": "Human Body & Science",
+      "status": "candidate",
+      "style": "stick-figures",
+      "hook_id": "hk-a428fb",
+      "created_at": "2026-12-20T19:48:56.065889+00:00"
     }
   ]
 }

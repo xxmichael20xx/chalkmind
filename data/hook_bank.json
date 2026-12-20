@@ -68,6 +68,33 @@
       "multiplier": 2.83,
       "used": false,
       "created_at": "2026-12-18T07:48:56.388480+00:00"
+    },
+    {
+      "id": "hk-115561",
+      "hook": "Two miles beneath Antarctica's ice sits a hidden world older than humanity.",
+      "category": "Story",
+      "source": "https://www.youtube.com/watch?v=XfGEMCb6BQU",
+      "multiplier": 2.97,
+      "used": false,
+      "created_at": "2026-12-20T19:48:56.061375+00:00"
+    },
+    {
+      "id": "hk-cdcddf",
+      "hook": "You can actually cast a shadow with a magnet — and physics barely talks about it.",
+      "category": "Contrarian",
+      "source": "https://www.youtube.com/watch?v=MuvuxHXLzls",
+      "multiplier": 4.42,
+      "used": false,
+      "created_at": "2026-12-20T19:48:56.063376+00:00"
+    },
+    {
+      "id": "hk-a428fb",
+      "hook": "You are not imagining it — people genuinely looked ten years older in the 1970s.",
+      "category": "Question",
+      "source": "https://www.youtube.com/watch?v=vjqt8T3tJIE",
+      "multiplier": 2.76,
+      "used": false,
+      "created_at": "2026-12-20T19:48:56.064894+00:00"
     }
   ]
 }
