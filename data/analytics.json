@@ -16,35 +16,35 @@
       "watch_time": null,
       "privacy": "public",
       "vs_normal": 0.02,
-      "note": "Flipped from Friends Only to Public on Dec 20; Meta rarely re-pushes post-window.",
-      "logged_at": "2026-12-21T10:22:52+08:00"
+      "note": "72h check-in complete. Missed initial Reels window while Friends Only.",
+      "logged_at": "2026-12-21T18:22:03+08:00"
     },
     {
       "slug": "why-wind-turbines-have-three-blades",
       "platform": "facebook",
-      "views": 4676,
-      "viewers": 4263,
-      "impressions": 4355,
-      "engagement": 19,
+      "views": 5286,
+      "viewers": 4838,
+      "impressions": 4949,
+      "engagement": 20,
       "comments": 3,
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "three_sec_views": 2042,
+      "three_sec_views": 2291,
       "avg_watch_sec": 12,
       "duration_sec": 46.68,
-      "watch_time": "14h 37m",
+      "watch_time": "16h 16m",
       "privacy": "public",
-      "vs_normal": 15.13,
-      "note": "BREAKOUT! Doubled from 2,209 → 4,676 in 24h! 43.7% 3s hold, 25.7% avg retention, 0 follows.",
-      "logged_at": "2026-12-21T10:22:52+08:00"
+      "vs_normal": 17.0,
+      "note": "Still climbing! +610 views in 8h (4,676 → 5,286), 43.3% 3s hold, 16h 16m watch time, 0 follows.",
+      "logged_at": "2026-12-21T18:22:03+08:00"
     },
     {
       "slug": "what-happens-if-you-eat-moldy-food",
       "platform": "facebook",
-      "views": 309,
+      "views": 311,
       "viewers": 270,
-      "impressions": 289,
+      "impressions": 290,
       "engagement": 2,
       "comments": 1,
       "shares": 0,
@@ -53,31 +53,31 @@
       "three_sec_views": 149,
       "avg_watch_sec": 10,
       "duration_sec": 47.3,
-      "watch_time": "47m 50s",
+      "watch_time": "47m 53s",
       "privacy": "public",
       "vs_normal": 1.0,
-      "note": "Best 3s hold rate so far: 48.2% (149/309)! Strongest all-platform performer.",
-      "logged_at": "2026-12-21T10:22:52+08:00"
+      "note": "Top 3s hold rate: 47.9% (149/311). Consistent cross-platform winner.",
+      "logged_at": "2026-12-21T18:22:03+08:00"
     },
     {
       "slug": "what-if-you-just-keep-digging",
       "platform": "facebook",
-      "views": 284,
-      "viewers": 259,
-      "impressions": 267,
+      "views": 290,
+      "viewers": 264,
+      "impressions": 272,
       "engagement": 1,
       "comments": 1,
       "shares": 0,
       "saves": 0,
       "follows": 0,
       "three_sec_views": 87,
-      "avg_watch_sec": 6,
+      "avg_watch_sec": 5,
       "duration_sec": 28.6,
-      "watch_time": "24m 8s",
+      "watch_time": "24m 15s",
       "privacy": "public",
-      "vs_normal": 0.92,
-      "note": "6h old. Lower 3s hold (30.6%) & avg watch (6s) vs #3/#2 — 'You would die' + pulse BGM underperformed warm curiosity.",
-      "logged_at": "2026-12-21T10:22:52+08:00"
+      "vs_normal": 0.93,
+      "note": "14h old. 30.0% 3s hold & 5s avg watch — darker hook + pulse BGM underperformed warm curiosity.",
+      "logged_at": "2026-12-21T18:22:03+08:00"
     },
     {
       "slug": "why-wind-turbines-have-three-blades",
@@ -87,8 +87,8 @@
       "saves": 0,
       "follows": 0,
       "vs_normal": 1.0,
-      "note": "Day 2 Reel — 121 views.",
-      "logged_at": "2026-12-21T10:22:52+08:00"
+      "note": "Holding steady at 121 views.",
+      "logged_at": "2026-12-21T18:22:03+08:00"
     },
     {
       "slug": "what-happens-if-you-eat-moldy-food",
@@ -98,19 +98,19 @@
       "saves": 0,
       "follows": 0,
       "vs_normal": 1.11,
-      "note": "Overtook #2 on IG (42 → 134 views in 24h)!",
-      "logged_at": "2026-12-21T10:22:52+08:00"
+      "note": "#1 on IG (134 views).",
+      "logged_at": "2026-12-21T18:22:03+08:00"
     },
     {
       "slug": "what-if-you-just-keep-digging",
       "platform": "instagram",
-      "views": 11,
+      "views": 15,
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 0.09,
-      "note": "6h old — slower IG start than #3 (42 in 45m).",
-      "logged_at": "2026-12-21T10:22:52+08:00"
+      "vs_normal": 0.12,
+      "note": "14h old (11 → 15 views).",
+      "logged_at": "2026-12-21T18:22:03+08:00"
     },
     {
       "slug": "five-second-memory-trick",
@@ -120,9 +120,9 @@
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 2.34,
-      "note": "Day 1 Short (72h soon) — top YT performer.",
-      "logged_at": "2026-12-21T10:22:52+08:00"
+      "vs_normal": 2.13,
+      "note": "72h check-in complete — #1 on YT.",
+      "logged_at": "2026-12-21T18:22:03+08:00"
     },
     {
       "slug": "why-wind-turbines-have-three-blades",
@@ -132,21 +132,21 @@
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 0.39,
-      "note": "48h old — slow on YT despite 4.6K on FB.",
-      "logged_at": "2026-12-21T10:22:52+08:00"
+      "vs_normal": 0.36,
+      "note": "48h+ old.",
+      "logged_at": "2026-12-21T18:22:03+08:00"
     },
     {
       "slug": "what-happens-if-you-eat-moldy-food",
       "platform": "youtube",
-      "views": 33,
+      "views": 37,
       "comments": 1,
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 1.61,
-      "note": "24h old — strong YT climb (2 → 26 → 33).",
-      "logged_at": "2026-12-21T10:22:52+08:00"
+      "vs_normal": 1.64,
+      "note": "Steady climb (2 → 26 → 33 → 37).",
+      "logged_at": "2026-12-21T18:22:03+08:00"
     },
     {
       "slug": "what-if-you-just-keep-digging",
@@ -156,9 +156,9 @@
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 0.24,
-      "note": "6h old.",
-      "logged_at": "2026-12-21T10:22:52+08:00"
+      "vs_normal": 0.22,
+      "note": "14h old.",
+      "logged_at": "2026-12-21T18:22:03+08:00"
     }
   ]
 }
