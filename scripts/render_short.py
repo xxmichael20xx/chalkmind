@@ -274,6 +274,39 @@ def pad_scene_audio(src_mp3: Path, dst_wav: Path, pause_sec: float) -> float:
     return ffprobe_duration(dst_wav)
 
 
+def render_video_clip(src_mp4: Path, duration: float, clip_mp4: Path) -> None:
+    """Normalise an animated Google Flow .mp4 clip to match exact scene duration & format."""
+    vf = (
+        f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
+        f"crop={WIDTH}:{HEIGHT},fps={FPS},"
+        f"tpad=stop_mode=clone:stop_duration={duration + 2.0:.3f},"
+        "format=yuv420p"
+    )
+    cmd = [
+        "ffmpeg",
+        "-y",
+        "-i",
+        str(src_mp4),
+        "-vf",
+        vf,
+        "-t",
+        f"{duration:.3f}",
+        "-r",
+        str(FPS),
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryfast",
+        "-crf",
+        "12",
+        "-pix_fmt",
+        "yuv420p",
+        "-an",
+        str(clip_mp4),
+    ]
+    subprocess.run(cmd, check=True, capture_output=True, text=True)
+
+
 def escape_ffmpeg_filter_path(path: Path) -> str:
     return str(path.resolve()).replace("\\", "/").replace(":", "\\:")
 
@@ -390,7 +423,20 @@ def render_from_plan(plan_path: Path) -> dict[str, Any]:
             )
 
         clip_mp4 = build_dir / f"clip_{idx:02d}.mp4"
-        render_scene_clip(norm_img, duration=dur, clip_mp4=clip_mp4, zoom_in=(idx % 2 == 0))
+        video_override = scene.get("video_path")
+        src_video: Path | None = None
+        if video_override:
+            cand = Path(video_override)
+            src_video = cand if cand.is_absolute() else (plan_path.parent / cand).resolve()
+        else:
+            auto_clip = plan_path.parent / "clips" / f"scene_{idx:02d}.mp4"
+            if auto_clip.exists():
+                src_video = auto_clip
+
+        if src_video and src_video.exists():
+            render_video_clip(src_video, duration=dur, clip_mp4=clip_mp4)
+        else:
+            render_scene_clip(norm_img, duration=dur, clip_mp4=clip_mp4, zoom_in=(idx % 2 == 0))
 
         scene_clips.append(clip_mp4)
         scene_audios.append(audio_wav)
