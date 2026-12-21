@@ -127,6 +127,38 @@
           "posted_at": "2026-12-21T04:06:57+08:00"
         }
       }
+    },
+    {
+      "slug": "why-the-moons-orbit-is-weird",
+      "title": "Chalk Myths: Why the Moon's Orbit Never Loops Backward",
+      "bundle_dir": "output/2026-12-21_19-04_why-the-moons-orbit-is-weird",
+      "stage": "approved",
+      "timeline": {
+        "drafted_at": "2026-12-21T18:56:53+08:00",
+        "generated_at": "2026-12-21T19:04:02+08:00",
+        "compiled_at": "2026-12-21T19:07:16+08:00",
+        "approved_at": "2026-12-21T19:13:01+08:00",
+        "published_at": null,
+        "posted_at": null
+      },
+      "posts": {
+        "youtube": {
+          "url": null,
+          "posted_at": null
+        },
+        "tiktok": {
+          "url": null,
+          "posted_at": null
+        },
+        "instagram": {
+          "url": null,
+          "posted_at": null
+        },
+        "facebook": {
+          "url": null,
+          "posted_at": null
+        }
+      }
     }
   ]
 }

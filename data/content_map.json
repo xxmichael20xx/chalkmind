@@ -47,10 +47,12 @@
       "slug": "why-the-moons-orbit-is-weird",
       "topic": "Why the Moon's orbit around the Sun never actually loops backward",
       "pillar": "Earth & Space",
-      "status": "candidate",
+      "status": "made",
       "style": "stick-figures",
       "hook_id": "hk-bd2c98",
-      "created_at": "2026-12-18T07:48:56.388480+00:00"
+      "created_at": "2026-12-18T07:48:56.388480+00:00",
+      "made_at": "2026-12-21T11:13:01.446847+00:00",
+      "output_dir": "output/2026-12-21_19-04_why-the-moons-orbit-is-weird"
     },
     {
       "slug": "why-dirt-roads-get-washboards",

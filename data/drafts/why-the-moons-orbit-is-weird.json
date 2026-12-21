@@ -1,0 +1,43 @@
+{
+  "slug": "why-the-moons-orbit-is-weird",
+  "series": "Chalk Myths",
+  "title": "Chalk Myths: Why the Moon's Orbit Never Loops Backward",
+  "bgm_path": "assets/music/chalk_ambient_warm.mp3",
+  "voice": "en-US-BrianNeural",
+  "rate": "-8%",
+  "watermark": true,
+  "cover_scene_index": 3,
+  "brand_signatures": [
+    "two_colour_code (white=myth, gold=truth)",
+    "mascot_gold_4point_spark_on_reveal",
+    "calm_myth_curiosity_opener + warm_bgm",
+    "save_worthy_chalk_recap_end_frame",
+    "series_pillar: Chalk Myths"
+  ],
+  "scenes": [
+    {
+      "text": "Every textbook draws the Moon looping backward around Earth, and it is completely wrong.",
+      "visual": "Curious white chalk stickman below a white chalk textbook diagram showing a planet with an exaggerated loopy curly white chalk spiral orbit and subtle white question mark."
+    },
+    {
+      "text": "In reality, the Moon never loops backward and never curves away from the Sun.",
+      "visual": "Side-by-side white chalk planet and small crescent Moon with the exaggerated looping white chalk corkscrew ribbon crossed out with a crisp warm-gold X."
+    },
+    {
+      "text": "Here is why. The Sun pulls on the Moon twice as hard as Earth ever does.",
+      "visual": "Top-down physics diagram: radiant warm-gold Sun on the left, small white Earth and Moon on the right, thick glowing warm-gold gravity arrow pulling Moon toward Sun vs tiny thin white arrow to Earth."
+    },
+    {
+      "text": "So from above, the Moon traces a smooth wavy circle, always bending gently inward toward the Sun.",
+      "visual": "Centered top-down view: glowing warm-gold Sun in the middle, smooth white Earth orbit ring, Moon's TRUE path drawn as a smooth always-inward-curving glowing warm-gold wavy ribbon (strictly convex, zero backward loops)."
+    },
+    {
+      "text": "Earth and the Moon just gently trade lanes, like two runners weaving around the same glowing track.",
+      "visual": "Delighted smiling white chalk stickman mascot with glowing warm-gold 4-point star spark above head (aha moment), gesturing toward two wavy concentric gold and white running lanes."
+    },
+    {
+      "text": "Save this Chalk Myth for later, and follow Chalk Mind for how everything really works.",
+      "visual": "Save-worthy Chalk Recap split diagram: TOP messy white looping spiral with white X; BOTTOM smooth gold convex arc around gold Sun dot with gold checkmark. Mascot with tiny gold 4-point star gives thumbs-up below."
+    }
+  ]
+}
