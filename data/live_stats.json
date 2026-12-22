@@ -1,13 +1,13 @@
 {
-  "fetched_at": "2026-12-21T18:23:10+08:00",
+  "fetched_at": "2026-12-22T07:44:21+08:00",
   "totals": {
-    "youtube_views": 101,
+    "youtube_views": 107,
     "tiktok_views": 0
   },
   "alerts": {
     "tiktok_zero_view_alert": true,
-    "tiktok_zero_count": 4,
-    "tiktok_checked": 4
+    "tiktok_zero_count": 5,
+    "tiktok_checked": 5
   },
   "videos": [
     {
@@ -18,7 +18,7 @@
       "youtube": {
         "url": "https://www.youtube.com/shorts/5qRqwa8unV0",
         "ok": true,
-        "views": 48,
+        "views": 49,
         "likes": 2,
         "comments": 1,
         "shares": null
@@ -62,7 +62,7 @@
       "youtube": {
         "url": "https://www.youtube.com/shorts/SHzOYh46F3I",
         "ok": true,
-        "views": 40,
+        "views": 45,
         "likes": 1,
         "comments": 1,
         "shares": null
@@ -84,13 +84,35 @@
       "youtube": {
         "url": "https://www.youtube.com/shorts/3-y4fVmpNP4",
         "ok": true,
-        "views": 5,
+        "views": 4,
         "likes": null,
         "comments": 1,
         "shares": null
       },
       "tiktok": {
         "url": "https://www.tiktok.com/@chalkmind/video/7721479693077089544",
+        "ok": true,
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "slug": "why-the-moons-orbit-is-weird",
+      "title": "Chalk Myths: Why the Moon's Orbit Never Loops Backward",
+      "stage": "posted",
+      "posted_at": "2026-12-22T07:44:03+08:00",
+      "youtube": {
+        "url": "https://www.youtube.com/shorts/DmN-w98Atwo",
+        "ok": true,
+        "views": 1,
+        "likes": null,
+        "comments": 1,
+        "shares": null
+      },
+      "tiktok": {
+        "url": "https://www.tiktok.com/@chalkmind/video/7721907056894151954",
         "ok": true,
         "views": 0,
         "likes": 0,

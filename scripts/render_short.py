@@ -372,8 +372,32 @@ def build_watermark_png(out_png: Path, label: str = "Chalk Mind", opacity: float
 def render_from_plan(plan_path: Path) -> dict[str, Any]:
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     slug = plan["slug"]
+    brand_cfg_path = ROOT_DIR / "data" / "brand_channels.json"
+    brand_rvc: dict[str, Any] = {}
+    if brand_cfg_path.exists():
+        try:
+            brand_rvc = json.loads(brand_cfg_path.read_text(encoding="utf-8")).get("rvc") or {}
+        except Exception:  # noqa: BLE001
+            brand_rvc = {}
+
+    def _resolve_root(p: str) -> Path:
+        cand = Path(p)
+        return cand if cand.is_absolute() else (ROOT_DIR / cand).resolve()
+
     voice = plan.get("voice", "en-US-BrianNeural")
     rate = plan.get("rate", "-8%")
+    voice_preset = plan.get("voice_preset", "chalk-mind")
+    voice_pitch = float(plan.get("voice_pitch", 0.0))
+    whisper_model = plan.get("whisper_model", "base.en")
+    rvc_model_path = _resolve_root(
+        plan.get("rvc_model_path") or brand_rvc.get("model_path") or "assets/voice/model/mike_voice.pth"
+    )
+    rvc_index_path = _resolve_root(
+        plan.get("rvc_index_path") or brand_rvc.get("index_path") or "assets/voice/model/mike_voice.index"
+    )
+    rvc_enabled = bool(plan.get("rvc_enabled", brand_rvc.get("enabled", False))) and rvc_model_path.exists()
+    rvc_pitch = int(plan.get("rvc_pitch", brand_rvc.get("pitch", 0)))
+    rvc_index_rate = float(plan.get("rvc_index_rate", brand_rvc.get("index_rate", 0.65)))
     scenes = plan["scenes"]
     if not scenes:
         raise ValueError("Plan must include at least one scene.")
@@ -398,6 +422,8 @@ def render_from_plan(plan_path: Path) -> dict[str, Any]:
     scene_audios: list[Path] = []
     all_words: list[dict[str, Any]] = []
     scene_timings: list[dict[str, Any]] = []
+    real_voice_scenes = 0
+    rvc_voice_scenes = 0
     cursor = 0.0
 
     for idx, scene in enumerate(scenes):
@@ -410,12 +436,64 @@ def render_from_plan(plan_path: Path) -> dict[str, Any]:
         norm_img = images_dir / f"scene_{idx:02d}.png"
         prepare_frame(src_img, norm_img)
 
-        audio_mp3 = audio_dir / f"scene_{idx:02d}.mp3"
-        words = asyncio.run(synth_scene_audio(scene["text"], voice=voice, rate=rate, out_mp3=audio_mp3))
+        audio_override = scene.get("audio_path")
+        scene_text = (scene.get("text") or "").strip()
+        if audio_override:
+            import voice_processor
 
-        pause = SCENE_PAUSE_SEC if idx < len(scenes) - 1 else 0.25
-        audio_wav = audio_dir / f"scene_{idx:02d}.wav"
-        dur = pad_scene_audio(audio_mp3, audio_wav, pause_sec=pause)
+            src_audio = Path(audio_override)
+            if not src_audio.is_absolute():
+                src_audio = (plan_path.parent / src_audio).resolve()
+            if not src_audio.exists():
+                raise FileNotFoundError(f"Missing real voice audio for scene {idx}: {src_audio}")
+            clean_wav = audio_dir / f"scene_{idx:02d}_clean.wav"
+            voice_processor.process_voice_audio(
+                src_audio,
+                clean_wav,
+                preset=voice_preset,
+                pitch_semitones=voice_pitch,
+            )
+            words = voice_processor.extract_word_timestamps(
+                clean_wav,
+                expected_text=scene_text or None,
+                model_size=whisper_model,
+            )
+            if not scene_text:
+                scene_text = " ".join(w["text"] for w in words)
+            pause = SCENE_PAUSE_SEC if idx < len(scenes) - 1 else 0.85
+            audio_wav = audio_dir / f"scene_{idx:02d}.wav"
+            dur = pad_scene_audio(clean_wav, audio_wav, pause_sec=pause)
+            real_voice_scenes += 1
+        else:
+            audio_mp3 = audio_dir / f"scene_{idx:02d}.mp3"
+            words = asyncio.run(synth_scene_audio(scene_text, voice=voice, rate=rate, out_mp3=audio_mp3))
+            narration_src = audio_mp3
+            if rvc_enabled:
+                import voice_processor
+
+                rvc_raw_wav = build_dir / f"scene_{idx:02d}_rvc_raw.wav"
+                rvc_clean_wav = audio_dir / f"scene_{idx:02d}_rvc.wav"
+                voice_processor.convert_with_rvc(
+                    audio_mp3,
+                    rvc_raw_wav,
+                    model_path=rvc_model_path,
+                    index_path=rvc_index_path if rvc_index_path.exists() else None,
+                    pitch_shift=rvc_pitch,
+                    index_rate=rvc_index_rate,
+                )
+                # Preserve exact WordBoundary timing: never trim silence on RVC-converted TTS
+                voice_processor.process_voice_audio(
+                    rvc_raw_wav,
+                    rvc_clean_wav,
+                    preset=voice_preset,
+                    pitch_semitones=0.0,
+                    trim_silence=False,
+                )
+                narration_src = rvc_clean_wav
+                rvc_voice_scenes += 1
+            pause = SCENE_PAUSE_SEC if idx < len(scenes) - 1 else 0.85
+            audio_wav = audio_dir / f"scene_{idx:02d}.wav"
+            dur = pad_scene_audio(narration_src, audio_wav, pause_sec=pause)
 
         for w in words:
             all_words.append(
@@ -433,14 +511,15 @@ def render_from_plan(plan_path: Path) -> dict[str, Any]:
             if auto_clip.exists():
                 src_video = auto_clip
 
+        clip_dur = dur + (0.05 if idx == len(scenes) - 1 else 0.0)
         if src_video and src_video.exists():
-            render_video_clip(src_video, duration=dur, clip_mp4=clip_mp4)
+            render_video_clip(src_video, duration=clip_dur, clip_mp4=clip_mp4)
         else:
-            render_scene_clip(norm_img, duration=dur, clip_mp4=clip_mp4, zoom_in=(idx % 2 == 0))
+            render_scene_clip(norm_img, duration=clip_dur, clip_mp4=clip_mp4, zoom_in=(idx % 2 == 0))
 
         scene_clips.append(clip_mp4)
         scene_audios.append(audio_wav)
-        scene_timings.append({"index": idx, "start": round(cursor, 3), "duration": round(dur, 3), "text": scene["text"]})
+        scene_timings.append({"index": idx, "start": round(cursor, 3), "duration": round(dur, 3), "text": scene_text})
         cursor += dur
 
     # Concat video clips
@@ -511,9 +590,11 @@ def render_from_plan(plan_path: Path) -> dict[str, Any]:
     filter_parts.append(f"[{v_label}]{ass_filter}[v]")
 
     if bgm_file and bgm_file.exists():
+        fade_start = max(0.0, cursor - 0.75)
         cmd.extend(["-stream_loop", "-1", "-i", str(bgm_file)])
         filter_parts.append(
-            f"[{next_input_idx}:a]volume=0.14[bgm];[1:a][bgm]amix=inputs=2:duration=first:dropout_transition=2[a]"
+            f"[{next_input_idx}:a]volume=0.14,afade=t=out:st={fade_start:.2f}:d=0.70[bgm];"
+            f"[1:a][bgm]amix=inputs=2:duration=first:dropout_transition=2[a]"
         )
         a_map = "[a]"
     else:
@@ -592,7 +673,17 @@ def render_from_plan(plan_path: Path) -> dict[str, Any]:
         "codec": stream["codec_name"],
         "duration_seconds": round(float(fmt["duration"]), 2),
         "size_bytes": int(fmt["size"]),
-        "voice": voice,
+        "voice": (
+            f"rvc:{rvc_model_path.stem}" if rvc_voice_scenes > 0 and real_voice_scenes == 0
+            else voice if real_voice_scenes == 0
+            else f"real:{voice_preset}"
+        ),
+        "voice_source": (
+            "real_processed" if real_voice_scenes == len(scenes)
+            else "edge_tts_rvc" if rvc_voice_scenes == len(scenes)
+            else "hybrid" if (real_voice_scenes > 0 or rvc_voice_scenes > 0)
+            else "edge_tts"
+        ),
         "rate": rate,
         "scenes": scene_timings,
         "rendered_at": datetime.now().isoformat(),

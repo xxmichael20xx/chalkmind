@@ -13,6 +13,10 @@
 ## Brand Defaults
 - Brand: **Chalk Mind** — *How Everything Works, Drawn In Chalk*
 - Render defaults: `1080x1920`, `en-US-BrianNeural` (`-8%`), `chalk_ambient_warm.mp3` (`0.14`), Top-Left seamless watermark, `BICUBIC` + `UnsharpMask` + `-crf 18` (`-maxrate 7M -bufsize 14M`, ~16–22 MB). Clean `build/` after user approval.
+- **Sweet Spot (A/B Proven):** `33–42s`, calm myth-curiosity hook + `chalk_ambient_warm.mp3` (beat darker hooks + `pulse`: `47.9%`/`43.3%` vs `30.0%` 3s hold).
+- **5 Brand Signatures:** (1) White=Myth / Gold=Truth chalk grammar; (2) recurring mascot with gold 4-point spark; (3) calm myth-curiosity + warm BGM; (4) save-worthy Chalk Recap final frame; (5) 3 pillars (*Chalk Myths*, *Hidden Engineering*, *Inside Your Body*).
+- **Hybrid Flow Clips:** Animate 2 hero scenes via `clips/scene_XX.mp4` (`render_short.py` auto-detects). Always give exact full Windows paths, clickable `file:///` links, next duration UP (`6s`/`8s`), and anti-morph locked-camera prompts.
+- **YPP Anti-Rejection ("Several-in-a-Row" Test):** Vary opening framing, visual gags, and sentence structures every episode — never recycle one rigid template. Use distinct researched angles and natural voice pacing. Never put an em-dash (`—`) right after `"Follow"`.
 - AI disclosure label: **OFF** (stylised 2D chalk stickman diagrams).
 
 ## Autonomous Daily Flow (No Hand-Holding Needed)

@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 secrets/
 output/
+assets/voice/model/
+assets/voice/rvc_dataset/

@@ -4,6 +4,15 @@
   "default_style": "stick-figures",
   "default_voice": "en-US-BrianNeural",
   "default_rate": "-8%",
+  "rvc": {
+    "enabled": true,
+    "model_path": "assets/voice/model/mike_voice.pth",
+    "index_path": "assets/voice/model/mike_voice.index",
+    "pitch": 0,
+    "index_rate": 0.65,
+    "protect": 0.33,
+    "f0_method": "rmvpe"
+  },
   "github": {
     "repo": "xxmichael20xx/chalkmind",
     "branch": "master",

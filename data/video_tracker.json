@@ -132,12 +132,44 @@
       "slug": "why-the-moons-orbit-is-weird",
       "title": "Chalk Myths: Why the Moon's Orbit Never Loops Backward",
       "bundle_dir": "output/2026-12-21_19-04_why-the-moons-orbit-is-weird",
-      "stage": "approved",
+      "stage": "posted",
       "timeline": {
         "drafted_at": "2026-12-21T18:56:53+08:00",
         "generated_at": "2026-12-21T19:04:02+08:00",
         "compiled_at": "2026-12-21T19:07:16+08:00",
         "approved_at": "2026-12-21T19:13:01+08:00",
+        "published_at": "2026-12-22T07:44:03+08:00",
+        "posted_at": "2026-12-22T07:44:03+08:00"
+      },
+      "posts": {
+        "youtube": {
+          "url": "https://www.youtube.com/shorts/DmN-w98Atwo",
+          "posted_at": "2026-12-22T07:44:03+08:00"
+        },
+        "tiktok": {
+          "url": "https://www.tiktok.com/@chalkmind/video/7721907056894151954",
+          "posted_at": "2026-12-22T07:44:03+08:00"
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/p/DhOrlU-zAyk/",
+          "posted_at": "2026-12-22T07:44:03+08:00"
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/reel/3348657148856409",
+          "posted_at": "2026-12-22T07:44:03+08:00"
+        }
+      }
+    },
+    {
+      "slug": "magnetic-shadow-effect",
+      "title": "Why Shadows Snap Together Like Magnets (Shadow Blister Effect)",
+      "bundle_dir": "output/2026-12-22_07-56_magnetic-shadow-effect",
+      "stage": "compiled",
+      "timeline": {
+        "drafted_at": "2026-12-22T07:54:12+08:00",
+        "generated_at": "2026-12-22T07:56:29+08:00",
+        "compiled_at": "2026-12-22T07:59:36+08:00",
+        "approved_at": null,
         "published_at": null,
         "posted_at": null
       },
