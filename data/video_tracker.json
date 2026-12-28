@@ -383,6 +383,70 @@
           "posted_at": "2026-12-28T18:24:57+08:00"
         }
       }
+    },
+    {
+      "slug": "wind-turbine-blade-mountain-transport",
+      "title": "Why Trucks Tilt 250-Foot Wind Turbine Blades Into the Sky",
+      "bundle_dir": "output/2026-12-28_19-35_wind-turbine-blade-mountain-transport",
+      "stage": "approved",
+      "timeline": {
+        "drafted_at": "2026-12-28T18:52:18+08:00",
+        "generated_at": "2026-12-28T18:55:51+08:00",
+        "compiled_at": "2026-12-28T19:39:41+08:00",
+        "approved_at": "2026-12-28T19:56:28+08:00",
+        "published_at": null,
+        "posted_at": null
+      },
+      "posts": {
+        "youtube": {
+          "url": null,
+          "posted_at": null
+        },
+        "facebook": {
+          "url": null,
+          "posted_at": null
+        },
+        "tiktok": {
+          "url": null,
+          "posted_at": null
+        },
+        "instagram": {
+          "url": null,
+          "posted_at": null
+        }
+      }
+    },
+    {
+      "slug": "statue-of-liberty-penny-thin-skin",
+      "title": "Why the Statue of Liberty's Skin Is Only Two Pennies Thick",
+      "bundle_dir": "output/2026-12-28_20-38_statue-of-liberty-penny-thin-skin",
+      "stage": "approved",
+      "timeline": {
+        "drafted_at": "2026-12-28T19:57:48+08:00",
+        "generated_at": "2026-12-28T20:00:51+08:00",
+        "compiled_at": "2026-12-28T20:43:52+08:00",
+        "approved_at": "2026-12-29T02:16:30+08:00",
+        "published_at": null,
+        "posted_at": null
+      },
+      "posts": {
+        "youtube": {
+          "url": null,
+          "posted_at": null
+        },
+        "facebook": {
+          "url": null,
+          "posted_at": null
+        },
+        "tiktok": {
+          "url": null,
+          "posted_at": null
+        },
+        "instagram": {
+          "url": null,
+          "posted_at": null
+        }
+      }
     }
   ]
 }

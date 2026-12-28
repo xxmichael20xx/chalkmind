@@ -151,10 +151,12 @@
       "slug": "statue-of-liberty-penny-thin-skin",
       "topic": "Why the Statue of Liberty is hollow with copper skin as thin as two pennies (and how Eiffel kept wind from snapping her)",
       "pillar": "Chalk Myths",
-      "status": "candidate",
+      "status": "made",
       "style": "stick-figures",
       "hook_id": "hk-8ae8fc",
-      "created_at": "2026-12-28T10:29:45.743286+00:00"
+      "created_at": "2026-12-28T10:29:45.743286+00:00",
+      "made_at": "2026-12-28T18:16:30.291702+00:00",
+      "output_dir": "output/2026-12-28_20-38_statue-of-liberty-penny-thin-skin"
     },
     {
       "slug": "why-helicopters-need-tail-rotors",
@@ -182,6 +184,44 @@
       "style": "stick-figures",
       "hook_id": "hk-52ddd4",
       "created_at": "2026-12-28T10:29:45.749360+00:00"
+    },
+    {
+      "slug": "wind-turbine-blade-mountain-transport",
+      "topic": "Why 250-foot wind turbine blades are tilted 60 degrees straight up on mountain trucks instead of shipped in pieces",
+      "pillar": "Hidden Engineering",
+      "status": "made",
+      "style": "stick-figures",
+      "hook_id": "hk-6c2d1a",
+      "created_at": "2026-12-28T10:52:18.515809+00:00",
+      "made_at": "2026-12-28T11:56:28.362090+00:00",
+      "output_dir": "output/2026-12-28_19-35_wind-turbine-blade-mountain-transport"
+    },
+    {
+      "slug": "downwind-faster-than-wind-car",
+      "topic": "How a wind-powered propeller car outruns the wind pushing it (and won a ,000 physics bet)",
+      "pillar": "Chalk Myths",
+      "status": "candidate",
+      "style": "stick-figures",
+      "hook_id": "hk-6b7026",
+      "created_at": "2026-12-28T10:52:18.517801+00:00"
+    },
+    {
+      "slug": "why-wind-turbines-look-slow-stop-storms",
+      "topic": "Why giant wind turbines look like they barely move—yet shut down completely during strong storms",
+      "pillar": "Hidden Engineering",
+      "status": "candidate",
+      "style": "stick-figures",
+      "hook_id": "hk-81454d",
+      "created_at": "2026-12-28T10:52:18.519307+00:00"
+    },
+    {
+      "slug": "floating-offshore-wind-turbines-ocean",
+      "topic": "How engineers stand 900-foot wind turbines in deep ocean water without them tipping over",
+      "pillar": "Hidden Engineering",
+      "status": "candidate",
+      "style": "stick-figures",
+      "hook_id": "hk-7f6f09",
+      "created_at": "2026-12-28T10:52:18.520308+00:00"
     }
   ]
 }

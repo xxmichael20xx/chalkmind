@@ -147,7 +147,7 @@
       "category": "Question",
       "source": "https://www.youtube.com/watch?v=GkI_2yiIb48",
       "multiplier": 3.06,
-      "used": false,
+      "used": true,
       "created_at": "2026-12-28T10:29:45.741298+00:00"
     },
     {
@@ -176,6 +176,42 @@
       "multiplier": 2.76,
       "used": false,
       "created_at": "2026-12-28T10:29:45.748343+00:00"
+    },
+    {
+      "id": "hk-6c2d1a",
+      "hook": "Why do trucks tilt 250-foot wind turbine blades straight into the sky on mountain roads instead of shipping them in two pieces?",
+      "category": "Question",
+      "source": "https://www.youtube.com/watch?v=9dtUrY8_1CM",
+      "multiplier": 5.95,
+      "used": true,
+      "created_at": "2026-12-28T10:52:18.514800+00:00"
+    },
+    {
+      "id": "hk-6b7026",
+      "hook": "How can a wind-powered car drive nearly three times faster than the wind pushing it from behind?",
+      "category": "Contrarian",
+      "source": "https://www.youtube.com/watch?v=M7-h3FO-KKo",
+      "multiplier": 8.5,
+      "used": false,
+      "created_at": "2026-12-28T10:52:18.516808+00:00"
+    },
+    {
+      "id": "hk-81454d",
+      "hook": "Why do giant wind turbines look painfully slow—and completely stop spinning during a storm?",
+      "category": "Question",
+      "source": "https://www.youtube.com/watch?v=LklUVkMPl8g",
+      "multiplier": 4.16,
+      "used": false,
+      "created_at": "2026-12-28T10:52:18.518799+00:00"
+    },
+    {
+      "id": "hk-7f6f09",
+      "hook": "How do engineers stand a 900-foot wind turbine in the middle of the deep ocean without it tipping over?",
+      "category": "Question",
+      "source": "https://www.youtube.com/watch?v=RqdE53JhJ4E",
+      "multiplier": 3.5,
+      "used": false,
+      "created_at": "2026-12-28T10:52:18.520308+00:00"
     }
   ]
 }
