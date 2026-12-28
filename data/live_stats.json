@@ -1,13 +1,13 @@
 {
-  "fetched_at": "2026-12-29T02:35:08+08:00",
+  "fetched_at": "2026-12-29T07:22:54+08:00",
   "totals": {
-    "youtube_views": 224,
-    "tiktok_views": 1240
+    "youtube_views": 228,
+    "tiktok_views": 1249
   },
   "alerts": {
     "tiktok_zero_view_alert": false,
     "tiktok_zero_count": 4,
-    "tiktok_checked": 11
+    "tiktok_checked": 12
   },
   "videos": [
     {
@@ -128,7 +128,7 @@
       "youtube": {
         "url": "https://www.youtube.com/shorts/ecH0fzgmnfU",
         "ok": true,
-        "views": 43,
+        "views": 44,
         "likes": 2,
         "comments": 1,
         "shares": null
@@ -202,7 +202,7 @@
       "youtube": {
         "url": "https://youtube.com/shorts/wnZecgtLVa4",
         "ok": true,
-        "views": 16,
+        "views": 18,
         "likes": 1,
         "comments": 1,
         "shares": null
@@ -232,7 +232,7 @@
       "tiktok": {
         "url": "https://www.tiktok.com/@chalkmind/video/7724107294262185237",
         "ok": true,
-        "views": 114,
+        "views": 119,
         "likes": 3,
         "comments": 0,
         "shares": 0
@@ -254,7 +254,7 @@
       "tiktok": {
         "url": "https://www.tiktok.com/@chalkmind/video/7724298180665494805",
         "ok": true,
-        "views": 74,
+        "views": 77,
         "likes": 2,
         "comments": 1,
         "shares": 0
@@ -263,10 +263,24 @@
     {
       "slug": "wind-turbine-blade-mountain-transport",
       "title": "Why Trucks Tilt 250-Foot Wind Turbine Blades Into the Sky",
-      "stage": "approved",
-      "posted_at": null,
-      "youtube": null,
-      "tiktok": null
+      "stage": "posted",
+      "posted_at": "2026-12-29T07:21:10+08:00",
+      "youtube": {
+        "url": "https://www.youtube.com/shorts/3abA_MVQC9Q",
+        "ok": true,
+        "views": 1,
+        "likes": null,
+        "comments": 1,
+        "shares": null
+      },
+      "tiktok": {
+        "url": "https://www.tiktok.com/@chalkmind/video/7724497049357405460",
+        "ok": true,
+        "views": 1,
+        "likes": 0,
+        "comments": 1,
+        "shares": 0
+      }
     },
     {
       "slug": "statue-of-liberty-penny-thin-skin",

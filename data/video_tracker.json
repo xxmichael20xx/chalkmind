@@ -388,31 +388,31 @@
       "slug": "wind-turbine-blade-mountain-transport",
       "title": "Why Trucks Tilt 250-Foot Wind Turbine Blades Into the Sky",
       "bundle_dir": "output/2026-12-28_19-35_wind-turbine-blade-mountain-transport",
-      "stage": "approved",
+      "stage": "posted",
       "timeline": {
         "drafted_at": "2026-12-28T18:52:18+08:00",
         "generated_at": "2026-12-28T18:55:51+08:00",
         "compiled_at": "2026-12-28T19:39:41+08:00",
         "approved_at": "2026-12-28T19:56:28+08:00",
-        "published_at": null,
-        "posted_at": null
+        "published_at": "2026-12-29T07:21:10+08:00",
+        "posted_at": "2026-12-29T07:21:10+08:00"
       },
       "posts": {
         "youtube": {
-          "url": null,
-          "posted_at": null
+          "url": "https://www.youtube.com/shorts/3abA_MVQC9Q",
+          "posted_at": "2026-12-29T07:21:10+08:00"
         },
         "facebook": {
-          "url": null,
-          "posted_at": null
+          "url": "https://www.facebook.com/share/r/1ED11kdTDj/",
+          "posted_at": "2026-12-29T07:21:10+08:00"
         },
         "tiktok": {
-          "url": null,
-          "posted_at": null
+          "url": "https://www.tiktok.com/@chalkmind/video/7724497049357405460",
+          "posted_at": "2026-12-29T07:21:10+08:00"
         },
         "instagram": {
-          "url": null,
-          "posted_at": null
+          "url": "https://www.instagram.com/insights/media/4062430808756737497/",
+          "posted_at": "2026-12-29T07:21:10+08:00"
         }
       }
     },
