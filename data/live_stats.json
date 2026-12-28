@@ -1,13 +1,13 @@
 {
-  "fetched_at": "2026-12-22T07:44:21+08:00",
+  "fetched_at": "2026-12-28T18:25:53+08:00",
   "totals": {
-    "youtube_views": 107,
-    "tiktok_views": 0
+    "youtube_views": 212,
+    "tiktok_views": 1160
   },
   "alerts": {
-    "tiktok_zero_view_alert": true,
+    "tiktok_zero_view_alert": false,
     "tiktok_zero_count": 5,
-    "tiktok_checked": 5
+    "tiktok_checked": 11
   },
   "videos": [
     {
@@ -18,7 +18,7 @@
       "youtube": {
         "url": "https://www.youtube.com/shorts/5qRqwa8unV0",
         "ok": true,
-        "views": 49,
+        "views": 55,
         "likes": 2,
         "comments": 1,
         "shares": null
@@ -40,7 +40,7 @@
       "youtube": {
         "url": "https://www.youtube.com/shorts/PhMgnjN6RoQ",
         "ok": true,
-        "views": 8,
+        "views": 12,
         "likes": null,
         "comments": 1,
         "shares": null
@@ -62,8 +62,8 @@
       "youtube": {
         "url": "https://www.youtube.com/shorts/SHzOYh46F3I",
         "ok": true,
-        "views": 45,
-        "likes": 1,
+        "views": 49,
+        "likes": 2,
         "comments": 1,
         "shares": null
       },
@@ -106,17 +106,157 @@
       "youtube": {
         "url": "https://www.youtube.com/shorts/DmN-w98Atwo",
         "ok": true,
-        "views": 1,
-        "likes": null,
+        "views": 10,
+        "likes": 1,
         "comments": 1,
         "shares": null
       },
       "tiktok": {
         "url": "https://www.tiktok.com/@chalkmind/video/7721907056894151954",
         "ok": true,
+        "views": 185,
+        "likes": 5,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "slug": "magnetic-shadow-effect",
+      "title": "Why Shadows Snap Together Like Magnets (Shadow Blister Effect)",
+      "stage": "posted",
+      "posted_at": "2026-12-23T08:53:40+08:00",
+      "youtube": {
+        "url": "https://www.youtube.com/shorts/ecH0fzgmnfU",
+        "ok": true,
+        "views": 42,
+        "likes": 2,
+        "comments": 1,
+        "shares": null
+      },
+      "tiktok": {
+        "url": "https://www.tiktok.com/@chalkmind/video/7722295828366347528",
+        "ok": true,
+        "views": 94,
+        "likes": 1,
+        "comments": 1,
+        "shares": 0
+      }
+    },
+    {
+      "slug": "cooling-tower-hourglass",
+      "title": "Why Cooling Towers Are Hourglass-Shaped (Not Straight Cylinders)",
+      "stage": "posted",
+      "posted_at": "2026-12-24T09:59:51+08:00",
+      "youtube": {
+        "url": "https://www.youtube.com/shorts/PepBnZFMCd8",
+        "ok": true,
+        "views": 13,
+        "likes": null,
+        "comments": 1,
+        "shares": null
+      },
+      "tiktok": {
+        "url": "https://www.tiktok.com/@chalkmind/video/7722683699036163346",
+        "ok": true,
+        "views": 379,
+        "likes": 2,
+        "comments": 1,
+        "shares": 0
+      }
+    },
+    {
+      "slug": "train-buffer-stops",
+      "title": "Why Train Bumpers Slide Instead of Staying Bolted Down",
+      "stage": "posted",
+      "posted_at": "2026-12-25T12:32:55+08:00",
+      "youtube": {
+        "url": "https://www.youtube.com/shorts/ndnYb6XKn6Q",
+        "ok": true,
+        "views": 6,
+        "likes": null,
+        "comments": 1,
+        "shares": null
+      },
+      "tiktok": {
+        "url": "https://www.tiktok.com/@chalkmind/video/7723094288892054792",
+        "ok": true,
+        "views": 253,
+        "likes": 7,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "slug": "did-people-used-to-look-older",
+      "title": "Why People in Old Photos Looked Older Than Today",
+      "stage": "compiled",
+      "posted_at": null,
+      "youtube": null,
+      "tiktok": null
+    },
+    {
+      "slug": "la-aqueduct-gravity-siphon",
+      "title": "How Los Angeles Moves Water 233 Miles With Zero Mainline Pumps",
+      "stage": "posted",
+      "posted_at": "2026-12-28T06:16:52+08:00",
+      "youtube": {
+        "url": "https://youtube.com/shorts/wnZecgtLVa4",
+        "ok": true,
+        "views": 16,
+        "likes": 1,
+        "comments": 1,
+        "shares": null
+      },
+      "tiktok": {
+        "url": "https://www.tiktok.com/@chalkmind/video/7723095355277217032",
+        "ok": true,
+        "views": 141,
+        "likes": 3,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "slug": "euv-microchip-laser-mirrors",
+      "title": "Why Phone Chips Need Lasers Shooting Molten Tin 50,000 Times a Second",
+      "stage": "posted",
+      "posted_at": "2026-12-28T06:06:52+08:00",
+      "youtube": {
+        "url": "https://www.youtube.com/shorts/c9afBptckUI",
+        "ok": true,
+        "views": 4,
+        "likes": null,
+        "comments": 1,
+        "shares": null
+      },
+      "tiktok": {
+        "url": "https://www.tiktok.com/@chalkmind/video/7724107294262185237",
+        "ok": true,
+        "views": 108,
+        "likes": 3,
+        "comments": 0,
+        "shares": 0
+      }
+    },
+    {
+      "slug": "titanic-watertight-bulkheads",
+      "title": "Why Titanic's Watertight Walls Sank Like an Ice-Cube Tray",
+      "stage": "posted",
+      "posted_at": "2026-12-28T18:24:57+08:00",
+      "youtube": {
+        "url": "https://www.youtube.com/shorts/QQY4lNdaG1I",
+        "ok": true,
+        "views": 1,
+        "likes": null,
+        "comments": 1,
+        "shares": null
+      },
+      "tiktok": {
+        "url": "https://www.tiktok.com/@chalkmind/video/7724298180665494805",
+        "ok": true,
         "views": 0,
         "likes": 0,
-        "comments": 0,
+        "comments": 1,
         "shares": 0
       }
     }

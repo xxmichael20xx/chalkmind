@@ -76,10 +76,12 @@
       "slug": "magnetic-shadow-effect",
       "topic": "How magnetic fields create invisible shadow patterns you can feel",
       "pillar": "Everyday Engineering",
-      "status": "candidate",
+      "status": "made",
       "style": "stick-figures",
       "hook_id": "hk-cdcddf",
-      "created_at": "2026-12-20T19:48:56.063882+00:00"
+      "created_at": "2026-12-20T19:48:56.063882+00:00",
+      "made_at": "2026-12-22T01:04:50.144429+00:00",
+      "output_dir": "output/2026-12-22_07-56_magnetic-shadow-effect"
     },
     {
       "slug": "did-people-used-to-look-older",
@@ -89,6 +91,97 @@
       "style": "stick-figures",
       "hook_id": "hk-a428fb",
       "created_at": "2026-12-20T19:48:56.065889+00:00"
+    },
+    {
+      "slug": "cooling-tower-hourglass",
+      "topic": "Why giant hourglass cooling towers are shaped that way (not smokestacks)",
+      "pillar": "Everyday Engineering",
+      "status": "made",
+      "style": "stick-figures",
+      "hook_id": "hk-a69c09",
+      "created_at": "2026-12-23T02:05:49.165152+00:00",
+      "made_at": "2026-12-23T05:25:56.107177+00:00",
+      "output_dir": "output/2026-12-23_10-21_cooling-tower-hourglass"
+    },
+    {
+      "slug": "train-buffer-stops",
+      "topic": "Why train end-of-track bumpers slide backward instead of blocking rigidly",
+      "pillar": "Hidden Engineering",
+      "status": "made",
+      "style": "stick-figures",
+      "hook_id": "hk-a56af7",
+      "created_at": "2026-12-25T01:36:41.327644+00:00",
+      "made_at": "2026-12-25T02:25:50.615787+00:00",
+      "output_dir": "output/2026-12-25_10-14_train-buffer-stops"
+    },
+    {
+      "slug": "la-aqueduct-gravity-siphon",
+      "topic": "How the 1913 Los Angeles Aqueduct moves mountain water 233 miles by gravity and inverted siphons",
+      "pillar": "Hidden Engineering",
+      "status": "made",
+      "style": "stick-figures",
+      "hook_id": "hk-e0ea08",
+      "created_at": "2026-12-25T02:58:04.729395+00:00",
+      "made_at": "2026-12-25T04:24:21.434279+00:00",
+      "output_dir": "output/2026-12-25_12-05_la-aqueduct-gravity-siphon"
+    },
+    {
+      "slug": "euv-microchip-laser-mirrors",
+      "topic": "How ASML EUV lithography shoots molten tin 50,000 times a second and uses atomic Zeiss mirrors",
+      "pillar": "Hidden Engineering",
+      "status": "made",
+      "style": "stick-figures",
+      "hook_id": "hk-f90d10",
+      "created_at": "2026-12-27T08:08:40.327577+00:00",
+      "made_at": "2026-12-27T21:56:23.071272+00:00",
+      "output_dir": "output/2026-12-27_21-31_euv-microchip-laser-mirrors"
+    },
+    {
+      "slug": "titanic-watertight-bulkheads",
+      "topic": "Why Titanic's watertight bulkheads spilled over like an ice-cube tray",
+      "pillar": "Chalk Myths",
+      "status": "made",
+      "style": "stick-figures",
+      "hook_id": "hk-aee2d9",
+      "created_at": "2026-12-27T22:19:52.149613+00:00",
+      "made_at": "2026-12-27T23:36:06.314759+00:00",
+      "output_dir": "output/2026-12-28_07-25_titanic-watertight-bulkheads"
+    },
+    {
+      "slug": "statue-of-liberty-penny-thin-skin",
+      "topic": "Why the Statue of Liberty is hollow with copper skin as thin as two pennies (and how Eiffel kept wind from snapping her)",
+      "pillar": "Chalk Myths",
+      "status": "candidate",
+      "style": "stick-figures",
+      "hook_id": "hk-8ae8fc",
+      "created_at": "2026-12-28T10:29:45.743286+00:00"
+    },
+    {
+      "slug": "why-helicopters-need-tail-rotors",
+      "topic": "Why a helicopter spins out of control without its tiny tail rotor (and how dual-rotor helicopters cancel torque)",
+      "pillar": "Hidden Engineering",
+      "status": "candidate",
+      "style": "stick-figures",
+      "hook_id": "hk-bd1e13",
+      "created_at": "2026-12-28T10:29:45.745297+00:00"
+    },
+    {
+      "slug": "guitar-strings-sharp-kink-myth",
+      "topic": "Why plucked guitar strings actually vibrate as sharp V-shaped kinks instead of smooth textbook curves",
+      "pillar": "Chalk Myths",
+      "status": "candidate",
+      "style": "stick-figures",
+      "hook_id": "hk-cfb2ea",
+      "created_at": "2026-12-28T10:29:45.747799+00:00"
+    },
+    {
+      "slug": "chimp-working-memory-tradeoff",
+      "topic": "Why young chimpanzees crush humans at 0.2-second number memory tests (the brain language tradeoff)",
+      "pillar": "Inside Your Body",
+      "status": "candidate",
+      "style": "stick-figures",
+      "hook_id": "hk-52ddd4",
+      "created_at": "2026-12-28T10:29:45.749360+00:00"
     }
   ]
 }

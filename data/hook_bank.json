@@ -84,7 +84,7 @@
       "category": "Contrarian",
       "source": "https://www.youtube.com/watch?v=MuvuxHXLzls",
       "multiplier": 4.42,
-      "used": false,
+      "used": true,
       "created_at": "2026-12-20T19:48:56.063376+00:00"
     },
     {
@@ -95,6 +95,87 @@
       "multiplier": 2.76,
       "used": false,
       "created_at": "2026-12-20T19:48:56.064894+00:00"
+    },
+    {
+      "id": "hk-a69c09",
+      "hook": "Those giant hourglass towers are not actually pumping toxic smoke.",
+      "category": "Myth",
+      "source": "https://practical.engineering/",
+      "multiplier": 3.5,
+      "used": true,
+      "created_at": "2026-12-23T02:05:40.446018+00:00"
+    },
+    {
+      "id": "hk-a56af7",
+      "hook": "That steel bumper at the end of a track cannot stop a fast train.",
+      "category": "Contrarian",
+      "source": "https://www.youtube.com/watch?v=-17mPnFxi30",
+      "multiplier": 4.75,
+      "used": true,
+      "created_at": "2026-12-25T01:36:41.161577+00:00"
+    },
+    {
+      "id": "hk-e0ea08",
+      "hook": "Los Angeles moves a river across 233 miles of mountains using gravity alone.",
+      "category": "Story",
+      "source": "https://www.youtube.com/watch?v=PhW2BjFQCZM",
+      "multiplier": 4.33,
+      "used": true,
+      "created_at": "2026-12-25T02:58:04.612476+00:00"
+    },
+    {
+      "id": "hk-f90d10",
+      "hook": "Printing the chip inside your phone requires shooting molten metal with lasers 50,000 times a second.",
+      "category": "Story",
+      "source": "https://www.youtube.com/watch?v=MiUHjLxm3V0",
+      "multiplier": 7.3,
+      "used": true,
+      "created_at": "2026-12-27T08:08:40.152177+00:00"
+    },
+    {
+      "id": "hk-aee2d9",
+      "hook": "Why did the Titanic's watertight walls let the whole ship sink like an ice-cube tray?",
+      "category": "Question",
+      "source": "https://www.youtube.com/watch?v=HLrBUwNSEo0",
+      "multiplier": 4.69,
+      "used": true,
+      "created_at": "2026-12-27T22:19:51.974427+00:00"
+    },
+    {
+      "id": "hk-8ae8fc",
+      "hook": "Why is the Statue of Liberty hollow with copper skin barely thicker than two pennies?",
+      "category": "Question",
+      "source": "https://www.youtube.com/watch?v=GkI_2yiIb48",
+      "multiplier": 3.06,
+      "used": false,
+      "created_at": "2026-12-28T10:29:45.741298+00:00"
+    },
+    {
+      "id": "hk-bd1e13",
+      "hook": "Why does a giant helicopter spin wildly the second its tiny tail rotor stops?",
+      "category": "Question",
+      "source": "https://www.youtube.com/watch?v=qf29pqPWDOU",
+      "multiplier": 3.47,
+      "used": false,
+      "created_at": "2026-12-28T10:29:45.744286+00:00"
+    },
+    {
+      "id": "hk-cfb2ea",
+      "hook": "Why does a plucked guitar string never actually vibrate in a smooth curve?",
+      "category": "Myth",
+      "source": "https://www.youtube.com/watch?v=sYdXa_yp0fc",
+      "multiplier": 3.09,
+      "used": false,
+      "created_at": "2026-12-28T10:29:45.746286+00:00"
+    },
+    {
+      "id": "hk-52ddd4",
+      "hook": "Why can a young chimpanzee beat almost any human at a 0.2-second number memory test?",
+      "category": "Contrarian",
+      "source": "https://www.youtube.com/watch?v=ktkjUjcZid0",
+      "multiplier": 2.76,
+      "used": false,
+      "created_at": "2026-12-28T10:29:45.748343+00:00"
     }
   ]
 }
