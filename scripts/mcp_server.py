@@ -99,7 +99,7 @@ def track_video_stage(slug: str, stage: str, title: str = "", bundle_dir: str = 
 
 @mcp.tool()
 def record_posted_url(slug: str, platform: str, url: str, mark_done: bool = False) -> dict[str, Any]:
-    """Record a live post URL (youtube, tiktok, instagram, facebook) and auto-mark posted when complete."""
+    """Record a live post URL (youtube, facebook, tiktok, instagram) and auto-mark posted when complete."""
     return video_tracker.mark_posted(slug=slug, platform=platform, url=url, mark_done=mark_done)
 
 

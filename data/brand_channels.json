@@ -1,6 +1,7 @@
 {
   "brand": "Chalk Mind",
   "tagline": "How Everything Works - Drawn In Chalk",
+  "platform_order": ["youtube", "facebook", "tiktok", "instagram"],
   "default_style": "stick-figures",
   "default_voice": "en-US-BrianNeural",
   "default_rate": "-8%",
@@ -9,8 +10,8 @@
     "model_path": "assets/voice/model/mike_voice.pth",
     "index_path": "assets/voice/model/mike_voice.index",
     "pitch": 0,
-    "index_rate": 0.65,
-    "protect": 0.33,
+    "index_rate": 0.30,
+    "protect": 0.45,
     "f0_method": "rmvpe"
   },
   "github": {
@@ -25,6 +26,11 @@
       "url": "https://www.youtube.com/@ChalkMind-f4p",
       "shorts_url": "https://www.youtube.com/@ChalkMind-f4p/shorts"
     },
+    "facebook": {
+      "name": "Chalk Mind",
+      "profile_id": "61597463412668",
+      "url": "https://www.facebook.com/profile.php?id=61597463412668"
+    },
     "tiktok": {
       "name": "chalkmind",
       "handle": "@chalkmind",
@@ -34,11 +40,6 @@
       "name": "Chalk Mind",
       "handle": "@chalkmind.mike",
       "url": "https://www.instagram.com/chalkmind.mike/"
-    },
-    "facebook": {
-      "name": "Chalk Mind",
-      "profile_id": "61597463412668",
-      "url": "https://www.facebook.com/profile.php?id=61597463412668"
     }
   }
 }

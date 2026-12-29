@@ -1,0 +1,10 @@
+{
+  "name": "chalkmind-hf-test",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.81 preview --foreground --no-open --port 3004",
+    "check": "npx --yes hyperframes@0.10.81 check --json",
+    "render": "npx --yes hyperframes@0.10.81 render --workers 4"
+  }
+}

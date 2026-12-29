@@ -5,3 +5,6 @@ secrets/
 output/
 assets/voice/model/
 assets/voice/rvc_dataset/
+
+.hyperframes/
+hf_test/renders/

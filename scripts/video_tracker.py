@@ -13,7 +13,7 @@ from typing import Any
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 TRACKER_FILE = ROOT_DIR / "data" / "video_tracker.json"
-PLATFORMS = ("youtube", "tiktok", "instagram", "facebook")
+PLATFORMS = ("youtube", "facebook", "tiktok", "instagram")
 STAGES = ("drafted", "generated", "compiled", "approved", "published", "posted")
 
 

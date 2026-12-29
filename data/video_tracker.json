@@ -447,6 +447,70 @@
           "posted_at": null
         }
       }
+    },
+    {
+      "slug": "chimp-working-memory-tradeoff",
+      "title": "Why a 5-Year-Old Chimp Beats Humans at a 0.2-Second Memory Test",
+      "bundle_dir": "output\\2026-12-29_15-27_chimp-working-memory-tradeoff",
+      "stage": "approved",
+      "timeline": {
+        "drafted_at": "2026-12-29T15:20:50+08:00",
+        "generated_at": "2026-12-29T15:26:32+08:00",
+        "compiled_at": "2026-12-29T15:31:06+08:00",
+        "approved_at": "2026-12-29T15:35:04+08:00",
+        "published_at": null,
+        "posted_at": null
+      },
+      "posts": {
+        "youtube": {
+          "url": null,
+          "posted_at": null
+        },
+        "facebook": {
+          "url": null,
+          "posted_at": null
+        },
+        "tiktok": {
+          "url": null,
+          "posted_at": null
+        },
+        "instagram": {
+          "url": null,
+          "posted_at": null
+        }
+      }
+    },
+    {
+      "slug": "why-helicopters-need-tail-rotors",
+      "title": "Why Most Helicopters Need a Tiny Propeller on the Tail",
+      "bundle_dir": "output\\2026-12-29_15-41_why-helicopters-need-tail-rotors",
+      "stage": "approved",
+      "timeline": {
+        "drafted_at": "2026-12-29T15:35:04+08:00",
+        "generated_at": "2026-12-29T15:41:50+08:00",
+        "compiled_at": "2026-12-29T15:44:38+08:00",
+        "approved_at": "2026-12-29T15:53:57+08:00",
+        "published_at": null,
+        "posted_at": null
+      },
+      "posts": {
+        "youtube": {
+          "url": null,
+          "posted_at": null
+        },
+        "facebook": {
+          "url": null,
+          "posted_at": null
+        },
+        "tiktok": {
+          "url": null,
+          "posted_at": null
+        },
+        "instagram": {
+          "url": null,
+          "posted_at": null
+        }
+      }
     }
   ]
 }

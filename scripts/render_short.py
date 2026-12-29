@@ -397,7 +397,9 @@ def render_from_plan(plan_path: Path) -> dict[str, Any]:
     )
     rvc_enabled = bool(plan.get("rvc_enabled", brand_rvc.get("enabled", False))) and rvc_model_path.exists()
     rvc_pitch = int(plan.get("rvc_pitch", brand_rvc.get("pitch", 0)))
-    rvc_index_rate = float(plan.get("rvc_index_rate", brand_rvc.get("index_rate", 0.65)))
+    rvc_index_rate = float(plan.get("rvc_index_rate", brand_rvc.get("index_rate", 0.30)))
+    rvc_protect = float(plan.get("rvc_protect", brand_rvc.get("protect", 0.45)))
+    clip_prefix = (plan.get("clip_prefix") or "").strip().rstrip("_")
     scenes = plan["scenes"]
     if not scenes:
         raise ValueError("Plan must include at least one scene.")
@@ -433,7 +435,8 @@ def render_from_plan(plan_path: Path) -> dict[str, Any]:
         if not src_img.exists():
             raise FileNotFoundError(f"Missing frame for scene {idx}: {src_img}")
 
-        norm_img = images_dir / f"scene_{idx:02d}.png"
+        img_stem = f"{clip_prefix}_scene_{idx:02d}" if clip_prefix else f"scene_{idx:02d}"
+        norm_img = images_dir / f"{img_stem}.png"
         prepare_frame(src_img, norm_img)
 
         audio_override = scene.get("audio_path")
@@ -460,13 +463,14 @@ def render_from_plan(plan_path: Path) -> dict[str, Any]:
             )
             if not scene_text:
                 scene_text = " ".join(w["text"] for w in words)
-            pause = SCENE_PAUSE_SEC if idx < len(scenes) - 1 else 0.85
+            pause = float(scene.get("pause_sec", SCENE_PAUSE_SEC if idx < len(scenes) - 1 else 0.85))
             audio_wav = audio_dir / f"scene_{idx:02d}.wav"
             dur = pad_scene_audio(clean_wav, audio_wav, pause_sec=pause)
             real_voice_scenes += 1
         else:
             audio_mp3 = audio_dir / f"scene_{idx:02d}.mp3"
-            words = asyncio.run(synth_scene_audio(scene_text, voice=voice, rate=rate, out_mp3=audio_mp3))
+            scene_rate = str(scene.get("rate", rate))
+            words = asyncio.run(synth_scene_audio(scene_text, voice=voice, rate=scene_rate, out_mp3=audio_mp3))
             narration_src = audio_mp3
             if rvc_enabled:
                 import voice_processor
@@ -480,6 +484,7 @@ def render_from_plan(plan_path: Path) -> dict[str, Any]:
                     index_path=rvc_index_path if rvc_index_path.exists() else None,
                     pitch_shift=rvc_pitch,
                     index_rate=rvc_index_rate,
+                    protect=rvc_protect,
                 )
                 # Preserve exact WordBoundary timing: never trim silence on RVC-converted TTS
                 voice_processor.process_voice_audio(
@@ -491,7 +496,7 @@ def render_from_plan(plan_path: Path) -> dict[str, Any]:
                 )
                 narration_src = rvc_clean_wav
                 rvc_voice_scenes += 1
-            pause = SCENE_PAUSE_SEC if idx < len(scenes) - 1 else 0.85
+            pause = float(scene.get("pause_sec", SCENE_PAUSE_SEC if idx < len(scenes) - 1 else 0.85))
             audio_wav = audio_dir / f"scene_{idx:02d}.wav"
             dur = pad_scene_audio(narration_src, audio_wav, pause_sec=pause)
 
@@ -507,8 +512,15 @@ def render_from_plan(plan_path: Path) -> dict[str, Any]:
             cand = Path(video_override)
             src_video = cand if cand.is_absolute() else (plan_path.parent / cand).resolve()
         else:
-            auto_clip = plan_path.parent / "clips" / f"scene_{idx:02d}.mp4"
-            if auto_clip.exists():
+            clips_dir = plan_path.parent / "clips"
+            prefixed = clips_dir / f"{clip_prefix}_scene_{idx:02d}.mp4" if clip_prefix else None
+            globbed = sorted(clips_dir.glob(f"*_scene_{idx:02d}.mp4")) if clips_dir.exists() else []
+            auto_clip = clips_dir / f"scene_{idx:02d}.mp4"
+            if prefixed and prefixed.exists():
+                src_video = prefixed
+            elif globbed:
+                src_video = globbed[0]
+            elif auto_clip.exists():
                 src_video = auto_clip
 
         clip_dur = dur + (0.05 if idx == len(scenes) - 1 else 0.0)
@@ -637,7 +649,8 @@ def render_from_plan(plan_path: Path) -> dict[str, Any]:
     cover_idx = int(plan.get("cover_scene_index", 0))
     cover_idx = max(0, min(cover_idx, len(scenes) - 1))
     cover_dst = final_dir / "cover.png"
-    shutil.copyfile(images_dir / f"scene_{cover_idx:02d}.png", cover_dst)
+    cover_stem = f"{clip_prefix}_scene_{cover_idx:02d}" if clip_prefix else f"scene_{cover_idx:02d}"
+    shutil.copyfile(images_dir / f"{cover_stem}.png", cover_dst)
 
     hashtags = " ".join(plan.get("hashtags", []))
     caption_text = f"{plan.get('title', slug)}\n\n{plan.get('caption', '')}\n\n{hashtags}".strip() + "\n"

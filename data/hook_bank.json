@@ -156,7 +156,7 @@
       "category": "Question",
       "source": "https://www.youtube.com/watch?v=qf29pqPWDOU",
       "multiplier": 3.47,
-      "used": false,
+      "used": true,
       "created_at": "2026-12-28T10:29:45.744286+00:00"
     },
     {
@@ -174,7 +174,7 @@
       "category": "Contrarian",
       "source": "https://www.youtube.com/watch?v=ktkjUjcZid0",
       "multiplier": 2.76,
-      "used": false,
+      "used": true,
       "created_at": "2026-12-28T10:29:45.748343+00:00"
     },
     {

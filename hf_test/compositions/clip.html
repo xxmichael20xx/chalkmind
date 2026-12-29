@@ -1,0 +1,213 @@
+<template>
+  <style>
+    /* Chalk Mind silent hybrid clip template:
+       - Keep focal art strictly inside y: 260..1360 so render_short.py's
+         Top-Left watermark (y=140) and single-line karaoke captions (y=1480) never overlap.
+       - Never add audio, captions, or watermark here; render_short.py owns those layers. */
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 44%, #292c31 0%, #1e2023 64%, #15171a 100%);
+      font-family: "Inter", sans-serif;
+      color: #f2f0e8;
+    }
+    #clip-canvas {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+    }
+    #clip-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .draw-line {
+      stroke-dasharray: 100 120;
+      stroke-dashoffset: 110;
+    }
+  </style>
+
+  <div id="root" data-composition-id="clip" data-width="1080" data-height="1920">
+    <canvas
+      id="clip-canvas"
+      width="1080"
+      height="1920"
+      data-layout-allow-overflow
+      data-layout-allow-overlap
+    ></canvas>
+
+    <svg
+      id="clip-svg"
+      viewBox="0 0 1080 1920"
+      fill="none"
+      data-layout-allow-overflow
+      data-layout-allow-overlap
+      aria-hidden="true"
+    >
+      <defs>
+        <filter id="cm-chalk" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="5" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="2.1" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="cm-glow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="6" result="b" />
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+
+      <!-- Subtle chalk ground line + Mascot with gold 4-point spark (stays above y=1360 caption zone) -->
+      <g filter="url(#cm-chalk)">
+        <path
+          id="cm-ground"
+          class="draw-line"
+          pathLength="100"
+          d="M140 1260 L940 1260"
+          stroke="#F2F0E8"
+          stroke-width="3.5"
+          stroke-opacity="0.45"
+          stroke-linecap="round"
+        />
+        <!-- Mascot watching 3D chalk diagram -->
+        <g id="cm-mascot">
+          <circle cx="815" cy="1152" r="24" stroke="#F2F0E8" stroke-width="5" />
+          <circle cx="806" cy="1148" r="2.8" fill="#F2F0E8" />
+          <circle cx="822" cy="1148" r="2.8" fill="#F2F0E8" />
+          <path d="M808 1162 Q815 1168 823 1161" stroke="#F2F0E8" stroke-width="3.2" stroke-linecap="round" />
+          <path d="M815 1176 L815 1222" stroke="#F2F0E8" stroke-width="5" stroke-linecap="round" />
+          <path d="M815 1190 L778 1166" stroke="#F2F0E8" stroke-width="4.8" stroke-linecap="round" />
+          <path d="M815 1192 L842 1206" stroke="#F2F0E8" stroke-width="4.8" stroke-linecap="round" />
+          <path d="M815 1222 L798 1258 M815 1222 L833 1258" stroke="#F2F0E8" stroke-width="5" stroke-linecap="round" />
+        </g>
+        <g id="cm-spark" filter="url(#cm-glow)">
+          <path
+            d="M858 1094 Q858 1110 874 1110 Q858 1110 858 1126 Q858 1110 842 1110 Q858 1110 858 1094 Z"
+            fill="#F2C96B"
+            stroke="#F2C96B"
+            stroke-width="2"
+          />
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <script type="module">
+    import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js";
+
+    function smoothstep(a, b, x) {
+      const c = Math.max(0, Math.min(1, (x - a) / Math.max(1e-5, b - a)));
+      return c * c * (3 - 2 * c);
+    }
+
+    const canvas = document.getElementById("clip-canvas");
+    const W = 1080;
+    const H = 1920;
+
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: true,
+      preserveDrawingBuffer: true,
+      powerPreference: "high-performance",
+    });
+    renderer.setPixelRatio(1);
+    renderer.setSize(W, H, false);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 100);
+
+    scene.add(new THREE.AmbientLight(0xeef2f7, 0.72));
+    const key = new THREE.DirectionalLight(0xffe09d, 2.3);
+    key.position.set(4.5, 5.5, 6.0);
+    scene.add(key);
+
+    // Sample Chalk Mind 3D Torque & Counter-Torque Blueprint (white = myth, gold = truth)
+    const rig = new THREE.Group();
+    rig.position.set(0, 0.9, 0);
+    scene.add(rig);
+
+    const hubGeo = new THREE.CylinderGeometry(0.55, 0.65, 1.3, 24);
+    const hub = new THREE.Mesh(
+      hubGeo,
+      new THREE.MeshStandardMaterial({ color: 0x2e3440, roughness: 0.55, metalness: 0.25 })
+    );
+    const hubEdges = new THREE.LineSegments(
+      new THREE.EdgesGeometry(hubGeo, 20),
+      new THREE.LineBasicMaterial({ color: 0xf2f0e8 })
+    );
+    hub.add(hubEdges);
+    rig.add(hub);
+
+    // Spinning white rotor disc + gold counter-torque ring
+    const rotorGroup = new THREE.Group();
+    rotorGroup.position.y = 0.78;
+    rig.add(rotorGroup);
+    for (let i = 0; i < 4; i++) {
+      const bladeGeo = new THREE.BoxGeometry(2.3, 0.05, 0.22);
+      const blade = new THREE.Mesh(
+        bladeGeo,
+        new THREE.MeshStandardMaterial({ color: 0xf2f0e8, roughness: 0.5 })
+      );
+      const a = (i * Math.PI) / 2;
+      blade.position.set(Math.cos(a) * 1.15, 0, Math.sin(a) * 1.15);
+      blade.rotation.y = -a;
+      rotorGroup.add(blade);
+    }
+
+    const goldRing = new THREE.Mesh(
+      new THREE.TorusGeometry(1.75, 0.06, 16, 96),
+      new THREE.MeshStandardMaterial({
+        color: 0xf2c96b,
+        emissive: 0x7b5610,
+        emissiveIntensity: 0.75,
+        roughness: 0.45,
+      })
+    );
+    goldRing.rotation.x = Math.PI / 2;
+    goldRing.position.y = -0.35;
+    rig.add(goldRing);
+
+    const DUR = Number(document.querySelector('[data-composition-id="main"]')?.getAttribute("data-duration")) || 6;
+
+    function renderAt(t) {
+      const time = Math.max(0, Math.min(DUR, Number(t) || 0));
+      const p = time / DUR;
+      camera.position.set(0.3, 2.55 - smoothstep(0, 1, p) * 0.5, 8.6 - smoothstep(0, 1, p) * 1.4);
+      camera.lookAt(0, 0.65, 0);
+
+      rotorGroup.rotation.y = time * 4.2;
+      hub.rotation.y = -time * 1.45;
+      goldRing.rotation.z = -time * 1.45;
+      goldRing.scale.setScalar(1 + Math.sin(time * 2.2) * 0.04);
+
+      renderer.render(scene, camera);
+    }
+
+    window.__timelines = window.__timelines || {};
+    const state = { t: 0 };
+    const tl = gsap.timeline({ paused: true });
+    tl.to(state, { t: DUR, duration: DUR, ease: "none", onUpdate: () => renderAt(state.t) }, 0);
+    tl.to("#cm-ground", { strokeDashoffset: 0, autoRound: false, duration: 0.7, ease: "power2.out" }, 0.05);
+    tl.fromTo(
+      "#cm-spark",
+      { scale: 0.9, y: 4, svgOrigin: "858 1110" },
+      { scale: 1.15, y: -8, duration: 2.0, ease: "sine.inOut" },
+      0.2
+    );
+
+    renderAt(0);
+    window.__timelines["clip"] = tl;
+    tl.seek(0);
+  </script>
+</template>
