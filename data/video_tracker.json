@@ -452,31 +452,31 @@
       "slug": "chimp-working-memory-tradeoff",
       "title": "Why a 5-Year-Old Chimp Beats Humans at a 0.2-Second Memory Test",
       "bundle_dir": "output\\2026-12-29_15-27_chimp-working-memory-tradeoff",
-      "stage": "approved",
+      "stage": "posted",
       "timeline": {
         "drafted_at": "2026-12-29T15:20:50+08:00",
         "generated_at": "2026-12-29T15:26:32+08:00",
         "compiled_at": "2026-12-29T15:31:06+08:00",
         "approved_at": "2026-12-29T15:35:04+08:00",
-        "published_at": null,
-        "posted_at": null
+        "published_at": "2026-12-30T07:26:49+08:00",
+        "posted_at": "2026-12-30T07:26:49+08:00"
       },
       "posts": {
         "youtube": {
-          "url": null,
-          "posted_at": null
+          "url": "https://www.youtube.com/shorts/RW0nK0GTMPo",
+          "posted_at": "2026-12-30T07:26:49+08:00"
         },
         "facebook": {
-          "url": null,
-          "posted_at": null
+          "url": "https://www.facebook.com/share/r/1e1MNKkDEh/",
+          "posted_at": "2026-12-30T07:26:49+08:00"
         },
         "tiktok": {
-          "url": null,
-          "posted_at": null
+          "url": "https://www.tiktok.com/@chalkmind/video/7724870772891733268",
+          "posted_at": "2026-12-30T07:26:49+08:00"
         },
         "instagram": {
-          "url": null,
-          "posted_at": null
+          "url": "https://www.instagram.com/p/DhjQDYrzKWa/",
+          "posted_at": "2026-12-30T07:26:49+08:00"
         }
       }
     },

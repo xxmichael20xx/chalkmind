@@ -60,6 +60,8 @@ SLUG_HINTS: dict[str, list[str]] = {
     "titanic-watertight-bulkheads": ["titanic's 16 watertight rooms", "tipped ice-cube tray"],
     "wind-turbine-blade-mountain-transport": ["250-foot wind turbine blades", "tilt giant wind turbine blades", "18 tons of steel ballast"],
     "statue-of-liberty-penny-thin-skin": ["statue of liberty hollow", "two pennies thick", "gustave eiffel"],
+    "chimp-working-memory-tradeoff": ["5-year-old chimp", "0.21 seconds", "ayumu", "snapshot memory"],
+    "why-helicopters-need-tail-rotors": ["helicopter tail rotor", "tiny tail propeller", "bladeless notar", "twin-rotor chinook"],
 }
 
 

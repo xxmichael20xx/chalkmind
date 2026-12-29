@@ -9,9 +9,9 @@
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 4.58,
+      "vs_normal": 4.4,
       "note": "#1 on YT (55 views, Public).",
-      "logged_at": "2026-12-29T19:15:08+08:00"
+      "logged_at": "2026-12-30T07:31:28+08:00"
     },
     {
       "slug": "why-wind-turbines-have-three-blades",
@@ -21,9 +21,9 @@
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 1.0,
+      "vs_normal": 0.96,
       "note": "9 -> 12 (+3, Public).",
-      "logged_at": "2026-12-29T19:15:08+08:00"
+      "logged_at": "2026-12-30T07:31:28+08:00"
     },
     {
       "slug": "what-happens-if-you-eat-moldy-food",
@@ -34,9 +34,9 @@
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 4.08,
+      "vs_normal": 3.92,
       "note": "#2 on YT (49 views, Public).",
-      "logged_at": "2026-12-29T19:15:08+08:00"
+      "logged_at": "2026-12-30T07:31:28+08:00"
     },
     {
       "slug": "what-if-you-just-keep-digging",
@@ -46,9 +46,9 @@
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 0.33,
+      "vs_normal": 0.32,
       "note": "Holding at 4 views (Public).",
-      "logged_at": "2026-12-29T19:15:08+08:00"
+      "logged_at": "2026-12-30T07:31:28+08:00"
     },
     {
       "slug": "why-the-moons-orbit-is-weird",
@@ -59,9 +59,9 @@
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 0.83,
+      "vs_normal": 0.8,
       "note": "72h+ done. Holding at 10 views (Public).",
-      "logged_at": "2026-12-29T19:15:08+08:00"
+      "logged_at": "2026-12-30T07:31:28+08:00"
     },
     {
       "slug": "magnetic-shadow-effect",
@@ -72,9 +72,9 @@
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 3.67,
+      "vs_normal": 3.52,
       "note": "72h+ done. 43 -> 44 (+1, #3 on YT, Public).",
-      "logged_at": "2026-12-29T19:15:08+08:00"
+      "logged_at": "2026-12-30T07:31:28+08:00"
     },
     {
       "slug": "cooling-tower-hourglass",
@@ -84,9 +84,9 @@
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 1.08,
+      "vs_normal": 1.04,
       "note": "72h+ done. 12 -> 13 (+1, Public).",
-      "logged_at": "2026-12-29T19:15:08+08:00"
+      "logged_at": "2026-12-30T07:31:28+08:00"
     },
     {
       "slug": "train-buffer-stops",
@@ -96,9 +96,9 @@
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 0.5,
+      "vs_normal": 0.48,
       "note": "72h+ done (78h). Holding at 6 views, 1 comment (Public).",
-      "logged_at": "2026-12-29T19:15:08+08:00"
+      "logged_at": "2026-12-30T07:31:28+08:00"
     },
     {
       "slug": "la-aqueduct-gravity-siphon",
@@ -108,9 +108,9 @@
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 1.5,
+      "vs_normal": 1.44,
       "note": "72h+ done. 16 -> 18 (+2, #4 on YT, Public).",
-      "logged_at": "2026-12-29T19:15:08+08:00",
+      "logged_at": "2026-12-30T07:31:28+08:00",
       "likes": 1
     },
     {
@@ -121,9 +121,9 @@
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 0.42,
+      "vs_normal": 0.4,
       "note": "20.5h old. Holding at 4 views, 1 comment (Public).",
-      "logged_at": "2026-12-29T19:15:08+08:00"
+      "logged_at": "2026-12-30T07:31:28+08:00"
     },
     {
       "slug": "five-second-memory-trick",
@@ -142,18 +142,18 @@
       "avg_watch_sec": null,
       "watch_time": null,
       "privacy": "public",
-      "vs_normal": 0.04,
-      "note": "CSV sync (Dec-01-2026_Dec-29-2026_): 13 views.",
-      "logged_at": "2026-12-29T07:25:12+08:00",
+      "vs_normal": 0.05,
+      "note": "CSV sync (Oct-01-2026_Dec-30-2026_): 13 views.",
+      "logged_at": "2026-12-30T07:31:28+08:00",
       "reactions": 0,
       "duration_sec": 31.0
     },
     {
       "slug": "why-wind-turbines-have-three-blades",
       "platform": "facebook",
-      "views": 38675,
+      "views": 38689,
       "viewers": 34059,
-      "impressions": 35291,
+      "impressions": 35301,
       "engagement": 204,
       "comments": 10,
       "viewer_comments": 4,
@@ -166,9 +166,9 @@
       "duration_sec": 47.0,
       "watch_time": "6d 17h (161h)",
       "privacy": "public",
-      "vs_normal": 132.45,
-      "note": "CSV sync (Dec-01-2026_Dec-29-2026_): 38,675 views, 16.88s avg, 182 reactions, 10 comments, 12 shares, 8 saves, +2x dist.",
-      "logged_at": "2026-12-29T07:25:12+08:00",
+      "vs_normal": 140.69,
+      "note": "CSV sync (Oct-01-2026_Dec-30-2026_): 38,689 views, 16.88s avg, 182 reactions, 10 comments, 12 shares, 8 saves, +2x dist.",
+      "logged_at": "2026-12-30T07:31:28+08:00",
       "reactions": 182,
       "distribution": "+2x"
     },
@@ -190,18 +190,18 @@
       "duration_sec": 48.0,
       "watch_time": "51m 24s",
       "privacy": "public",
-      "vs_normal": 1.11,
-      "note": "CSV sync (Dec-01-2026_Dec-29-2026_): 325 views, 10.38s avg, 1 comments, 1 saves, -0.2x dist.",
-      "logged_at": "2026-12-29T07:25:12+08:00",
+      "vs_normal": 1.18,
+      "note": "CSV sync (Oct-01-2026_Dec-30-2026_): 325 views, 10.38s avg, 1 comments, 1 saves, -0.2x dist.",
+      "logged_at": "2026-12-30T07:31:28+08:00",
       "reactions": 0,
       "distribution": "-0.2x"
     },
     {
       "slug": "what-if-you-just-keep-digging",
       "platform": "facebook",
-      "views": 301,
-      "viewers": 280,
-      "impressions": 281,
+      "views": 302,
+      "viewers": 281,
+      "impressions": 282,
       "engagement": 1,
       "comments": 1,
       "viewer_comments": 0,
@@ -210,15 +210,15 @@
       "follows": 0,
       "three_sec_views": 94,
       "one_min_views": 0,
-      "avg_watch_sec": 5.63,
+      "avg_watch_sec": 5.62,
       "duration_sec": 29.0,
       "watch_time": "25m 54s",
       "privacy": "public",
-      "vs_normal": 1.03,
-      "note": "CSV sync (Dec-01-2026_Dec-29-2026_): 301 views, 5.63s avg, 1 comments, -1x dist.",
-      "logged_at": "2026-12-29T07:25:12+08:00",
+      "vs_normal": 1.1,
+      "note": "CSV sync (Oct-01-2026_Dec-30-2026_): 302 views, 5.62s avg, 1 comments, -0.9x dist.",
+      "logged_at": "2026-12-30T07:31:28+08:00",
       "reactions": 0,
-      "distribution": "-1x"
+      "distribution": "-0.9x"
     },
     {
       "slug": "why-the-moons-orbit-is-weird",
@@ -238,18 +238,18 @@
       "duration_sec": 34.0,
       "watch_time": "23m 33s",
       "privacy": "public",
-      "vs_normal": 0.84,
-      "note": "CSV sync (Dec-01-2026_Dec-29-2026_): 246 views, 6.58s avg, 1 comments, 1 saves, -0.8x dist.",
-      "logged_at": "2026-12-29T07:25:12+08:00",
+      "vs_normal": 0.89,
+      "note": "CSV sync (Oct-01-2026_Dec-30-2026_): 246 views, 6.58s avg, 1 comments, 1 saves, -0.8x dist.",
+      "logged_at": "2026-12-30T07:31:28+08:00",
       "reactions": 0,
       "distribution": "-0.8x"
     },
     {
       "slug": "magnetic-shadow-effect",
       "platform": "facebook",
-      "views": 292,
-      "viewers": 255,
-      "impressions": 256,
+      "views": 295,
+      "viewers": 256,
+      "impressions": 257,
       "engagement": 2,
       "comments": 1,
       "viewer_comments": 0,
@@ -258,22 +258,22 @@
       "follows": 0,
       "three_sec_views": 106,
       "one_min_views": 0,
-      "avg_watch_sec": 6.77,
+      "avg_watch_sec": 6.73,
       "duration_sec": 33.0,
       "watch_time": "29m 14s",
       "privacy": "public",
-      "vs_normal": 1.0,
-      "note": "CSV sync (Dec-01-2026_Dec-29-2026_): 292 views, 6.77s avg, 1 reactions, 1 comments, -1.5x dist.",
-      "logged_at": "2026-12-29T07:25:12+08:00",
+      "vs_normal": 1.07,
+      "note": "CSV sync (Oct-01-2026_Dec-30-2026_): 295 views, 6.73s avg, 1 reactions, 1 comments, -1.4x dist.",
+      "logged_at": "2026-12-30T07:31:28+08:00",
       "reactions": 1,
-      "distribution": "-1.5x"
+      "distribution": "-1.4x"
     },
     {
       "slug": "cooling-tower-hourglass",
       "platform": "facebook",
-      "views": 2761,
+      "views": 2763,
       "viewers": 2448,
-      "impressions": 2533,
+      "impressions": 2535,
       "engagement": 9,
       "comments": 1,
       "viewer_comments": 0,
@@ -286,18 +286,18 @@
       "duration_sec": 50.0,
       "watch_time": "12h 15m",
       "privacy": "public",
-      "vs_normal": 9.46,
-      "note": "CSV sync (Dec-01-2026_Dec-29-2026_): 2,761 views, 17.85s avg, 8 reactions, 1 comments, +0x dist.",
-      "logged_at": "2026-12-29T07:25:12+08:00",
+      "vs_normal": 10.05,
+      "note": "CSV sync (Oct-01-2026_Dec-30-2026_): 2,763 views, 17.85s avg, 8 reactions, 1 comments, +0.1x dist.",
+      "logged_at": "2026-12-30T07:31:28+08:00",
       "reactions": 8,
-      "distribution": "+0x"
+      "distribution": "+0.1x"
     },
     {
       "slug": "train-buffer-stops",
       "platform": "facebook",
-      "views": 234,
+      "views": 236,
       "viewers": 213,
-      "impressions": 219,
+      "impressions": 220,
       "engagement": 1,
       "comments": 1,
       "viewer_comments": 0,
@@ -306,20 +306,20 @@
       "follows": 0,
       "three_sec_views": 85,
       "one_min_views": 0,
-      "avg_watch_sec": 9.73,
+      "avg_watch_sec": 9.7,
       "duration_sec": 48.0,
       "watch_time": "35m 2s",
       "privacy": "public",
-      "vs_normal": 0.8,
-      "note": "CSV sync (Dec-01-2026_Dec-29-2026_): 234 views, 9.73s avg, 1 comments, -0.1x dist.",
-      "logged_at": "2026-12-29T07:25:12+08:00",
+      "vs_normal": 0.86,
+      "note": "CSV sync (Oct-01-2026_Dec-30-2026_): 236 views, 9.70s avg, 1 comments, -0.2x dist.",
+      "logged_at": "2026-12-30T07:31:28+08:00",
       "reactions": 0,
-      "distribution": "-0.1x"
+      "distribution": "-0.2x"
     },
     {
       "slug": "la-aqueduct-gravity-siphon",
       "platform": "facebook",
-      "views": 292,
+      "views": 294,
       "viewers": 263,
       "impressions": 270,
       "engagement": 2,
@@ -330,20 +330,20 @@
       "follows": 0,
       "three_sec_views": 105,
       "one_min_views": 0,
-      "avg_watch_sec": 8.39,
+      "avg_watch_sec": 8.38,
       "duration_sec": 52.0,
       "watch_time": "36m 55s",
       "privacy": "public",
-      "vs_normal": 1.0,
-      "note": "CSV sync (Dec-01-2026_Dec-29-2026_): 292 views, 8.39s avg, 1 reactions, 1 comments, -0.3x dist.",
-      "logged_at": "2026-12-29T07:25:12+08:00",
+      "vs_normal": 1.07,
+      "note": "CSV sync (Oct-01-2026_Dec-30-2026_): 294 views, 8.38s avg, 1 reactions, 1 comments, -0.8x dist.",
+      "logged_at": "2026-12-30T07:31:28+08:00",
       "reactions": 1,
-      "distribution": "-0.3x"
+      "distribution": "-0.8x"
     },
     {
       "slug": "euv-microchip-laser-mirrors",
       "platform": "facebook",
-      "views": 293,
+      "views": 295,
       "viewers": 261,
       "impressions": 268,
       "engagement": 1,
@@ -354,13 +354,13 @@
       "follows": 0,
       "three_sec_views": 44,
       "one_min_views": null,
-      "avg_watch_sec": 7.7,
+      "avg_watch_sec": 7.68,
       "duration_sec": 56.0,
       "watch_time": "25m 43s",
       "privacy": "public",
-      "vs_normal": 1.0,
-      "note": "CSV sync (Dec-01-2026_Dec-29-2026_): 293 views, 7.70s avg, 1 comments, -0.1x dist.",
-      "logged_at": "2026-12-29T07:25:12+08:00",
+      "vs_normal": 1.07,
+      "note": "CSV sync (Oct-01-2026_Dec-30-2026_): 295 views, 7.68s avg, 1 comments, -0.1x dist.",
+      "logged_at": "2026-12-30T07:31:28+08:00",
       "reactions": 0,
       "distribution": "-0.1x"
     },
@@ -376,7 +376,7 @@
       "privacy": "everyone",
       "vs_normal": 0.0,
       "note": "Pre-upgrade legacy 0 (Everyone).",
-      "logged_at": "2026-12-29T19:15:08+08:00"
+      "logged_at": "2026-12-30T07:31:28+08:00"
     },
     {
       "slug": "why-wind-turbines-have-three-blades",
@@ -390,7 +390,7 @@
       "privacy": "everyone",
       "vs_normal": 0.0,
       "note": "Pre-upgrade legacy 0 (Everyone).",
-      "logged_at": "2026-12-29T19:15:08+08:00"
+      "logged_at": "2026-12-30T07:31:28+08:00"
     },
     {
       "slug": "what-happens-if-you-eat-moldy-food",
@@ -404,7 +404,7 @@
       "privacy": "everyone",
       "vs_normal": 0.0,
       "note": "Pre-upgrade legacy 0 (Everyone).",
-      "logged_at": "2026-12-29T19:15:08+08:00"
+      "logged_at": "2026-12-30T07:31:28+08:00"
     },
     {
       "slug": "what-if-you-just-keep-digging",
@@ -418,7 +418,7 @@
       "privacy": "everyone",
       "vs_normal": 0.0,
       "note": "Pre-upgrade legacy 0 (Everyone).",
-      "logged_at": "2026-12-29T19:15:08+08:00"
+      "logged_at": "2026-12-30T07:31:28+08:00"
     },
     {
       "slug": "why-the-moons-orbit-is-weird",
@@ -432,7 +432,7 @@
       "privacy": "everyone",
       "vs_normal": 1.31,
       "note": "72h+ done. Holding at 185 views, 5 likes.",
-      "logged_at": "2026-12-29T19:15:08+08:00"
+      "logged_at": "2026-12-30T07:31:28+08:00"
     },
     {
       "slug": "magnetic-shadow-effect",
@@ -446,7 +446,7 @@
       "privacy": "everyone",
       "vs_normal": 0.67,
       "note": "72h+ done. 91 -> 94, 1 like, 1 comment.",
-      "logged_at": "2026-12-29T19:15:08+08:00"
+      "logged_at": "2026-12-30T07:31:28+08:00"
     },
     {
       "slug": "cooling-tower-hourglass",
@@ -460,7 +460,7 @@
       "privacy": "everyone",
       "vs_normal": 2.69,
       "note": "72h+ done. #1 ALL-TIME TT (378 -> 379 views, 2.05x).",
-      "logged_at": "2026-12-29T19:15:08+08:00"
+      "logged_at": "2026-12-30T07:31:28+08:00"
     },
     {
       "slug": "train-buffer-stops",
@@ -474,7 +474,7 @@
       "privacy": "everyone",
       "vs_normal": 1.79,
       "note": "72h+ done (78h). #2 TT views (253) & #1 TT likes (7, 2.8% like rate).",
-      "logged_at": "2026-12-29T19:15:08+08:00"
+      "logged_at": "2026-12-30T07:31:28+08:00"
     },
     {
       "slug": "la-aqueduct-gravity-siphon",
@@ -488,7 +488,7 @@
       "privacy": "everyone",
       "vs_normal": 1.0,
       "note": "72h+ done (78h). 141 views, 3 likes.",
-      "logged_at": "2026-12-29T19:15:08+08:00"
+      "logged_at": "2026-12-30T07:31:28+08:00"
     },
     {
       "slug": "euv-microchip-laser-mirrors",
@@ -502,7 +502,7 @@
       "privacy": "everyone",
       "vs_normal": 0.96,
       "note": "25h old. 114 -> 119 (+5), 3 likes.",
-      "logged_at": "2026-12-29T19:15:08+08:00"
+      "logged_at": "2026-12-30T07:31:28+08:00"
     },
     {
       "slug": "why-wind-turbines-have-three-blades",
@@ -606,22 +606,22 @@
     {
       "slug": "titanic-watertight-bulkheads",
       "platform": "youtube",
-      "views": 25,
+      "views": 30,
       "comments": 1,
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 2.08,
+      "vs_normal": 2.4,
       "note": "13h old. 12 -> 17 (+5, #5 on YT, 4.25x EUV, Public).",
-      "logged_at": "2026-12-29T19:15:08+08:00",
+      "logged_at": "2026-12-30T07:31:28+08:00",
       "likes": 1
     },
     {
       "slug": "titanic-watertight-bulkheads",
       "platform": "facebook",
-      "views": 251,
-      "viewers": 234,
-      "impressions": 237,
+      "views": 256,
+      "viewers": 235,
+      "impressions": 238,
       "engagement": 2,
       "comments": 2,
       "viewer_comments": 1,
@@ -634,25 +634,25 @@
       "duration_sec": 51.0,
       "watch_time": null,
       "privacy": "public",
-      "vs_normal": 0.86,
-      "note": "CSV sync (Dec-01-2026_Dec-29-2026_): 251 views, 3.74s avg, 1 reactions, 2 comments, -0.4x dist.",
-      "logged_at": "2026-12-29T07:25:12+08:00",
+      "vs_normal": 0.93,
+      "note": "CSV sync (Oct-01-2026_Dec-30-2026_): 256 views, 3.74s avg, 1 reactions, 2 comments, -0.9x dist.",
+      "logged_at": "2026-12-30T07:31:28+08:00",
       "reactions": 1,
-      "distribution": "-0.4x"
+      "distribution": "-0.9x"
     },
     {
       "slug": "titanic-watertight-bulkheads",
       "platform": "tiktok",
-      "views": 90,
-      "likes": 3,
+      "views": 133,
+      "likes": 4,
       "comments": 1,
       "shares": 0,
       "saves": 0,
       "follows": 0,
       "privacy": "everyone",
-      "vs_normal": 0.64,
+      "vs_normal": 0.94,
       "note": "13h old. 74 -> 77 (+3), 2 likes, 1 comment.",
-      "logged_at": "2026-12-29T19:15:08+08:00"
+      "logged_at": "2026-12-30T07:31:28+08:00"
     },
     {
       "slug": "titanic-watertight-bulkheads",
@@ -668,46 +668,47 @@
     {
       "slug": "wind-turbine-blade-mountain-transport",
       "platform": "youtube",
-      "views": 10,
+      "views": 16,
       "comments": 1,
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 0.83,
+      "vs_normal": 1.28,
       "note": "Just posted Dec 29 07:13 AM (Public, 1 pinned comment).",
-      "logged_at": "2026-12-29T19:15:08+08:00"
+      "logged_at": "2026-12-30T07:31:28+08:00"
     },
     {
       "slug": "wind-turbine-blade-mountain-transport",
       "platform": "facebook",
-      "views": 0,
-      "viewers": 0,
+      "views": 3,
+      "viewers": 2,
       "impressions": null,
-      "engagement": 0,
-      "comments": 0,
+      "engagement": 1,
+      "comments": 1,
       "shares": 0,
       "saves": 0,
       "follows": 0,
       "avg_watch_sec": null,
-      "duration_sec": 51.52,
+      "duration_sec": 52.0,
       "privacy": "public",
-      "vs_normal": 0.0,
-      "note": "Just posted Dec 29 07:13 AM (first full 45-55s + Follow CTA + Debate-Pin Short!).",
-      "logged_at": "2026-12-29T07:20:00+08:00"
+      "vs_normal": 0.01,
+      "note": "CSV sync (Oct-01-2026_Dec-30-2026_): 3 views, 1 comments.",
+      "logged_at": "2026-12-30T07:31:28+08:00",
+      "reactions": 0
     },
     {
       "slug": "wind-turbine-blade-mountain-transport",
       "platform": "tiktok",
-      "views": 193,
-      "likes": 2,
+      "views": 245,
+      "likes": 4,
       "comments": 1,
       "shares": 0,
       "saves": 0,
       "follows": 0,
       "privacy": "everyone",
-      "vs_normal": 1.37,
+      "vs_normal": 1.74,
       "note": "Just posted Dec 29 07:13 AM (Everyone, 1 pinned comment).",
-      "logged_at": "2026-12-29T19:15:08+08:00"
+      "logged_at": "2026-12-30T07:31:28+08:00"
     },
     {
       "slug": "wind-turbine-blade-mountain-transport",
@@ -723,37 +724,89 @@
     {
       "slug": "statue-of-liberty-penny-thin-skin",
       "platform": "youtube",
-      "logged_at": "2026-12-29T19:15:08+08:00",
+      "logged_at": "2026-12-30T07:31:28+08:00",
+      "views": 3,
+      "comments": 1,
+      "vs_normal": 0.24
+    },
+    {
+      "slug": "statue-of-liberty-penny-thin-skin",
+      "platform": "tiktok",
+      "logged_at": "2026-12-30T07:31:28+08:00",
+      "views": 57,
+      "likes": 1,
+      "comments": 1,
+      "shares": 0,
+      "vs_normal": 0.4
+    },
+    {
+      "slug": "chimp-working-memory-tradeoff",
+      "platform": "youtube",
+      "logged_at": "2026-12-30T07:31:28+08:00",
       "views": 1,
       "comments": 1,
       "vs_normal": 0.08
     },
     {
-      "slug": "statue-of-liberty-penny-thin-skin",
+      "slug": "chimp-working-memory-tradeoff",
       "platform": "tiktok",
-      "logged_at": "2026-12-29T19:15:08+08:00",
-      "views": 1,
+      "logged_at": "2026-12-30T07:31:28+08:00",
+      "views": 0,
       "likes": 0,
       "comments": 1,
       "shares": 0,
-      "vs_normal": 0.01
+      "vs_normal": 0.0
+    },
+    {
+      "slug": "chimp-working-memory-tradeoff",
+      "platform": "facebook",
+      "logged_at": "2026-12-30T07:31:28+08:00",
+      "views": 6,
+      "viewers": 0,
+      "engagement": 1,
+      "reactions": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0,
+      "duration_sec": 51.0,
+      "note": "CSV sync (Oct-01-2026_Dec-30-2026_): 6 views.",
+      "vs_normal": 0.02
+    },
+    {
+      "slug": "statue-of-liberty-penny-thin-skin",
+      "platform": "facebook",
+      "logged_at": "2026-12-30T07:31:28+08:00",
+      "views": 253,
+      "viewers": 235,
+      "impressions": 239,
+      "engagement": 1,
+      "reactions": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "avg_watch_sec": 9.62,
+      "duration_sec": 50.0,
+      "distribution": "+0.1x",
+      "note": "CSV sync (Oct-01-2026_Dec-30-2026_): 253 views, 9.62s avg, 1 comments, +0.1x dist.",
+      "vs_normal": 0.92
     }
   ],
   "account_snapshots": {
     "facebook": {
-      "window": "2026-11-30 to 2026-12-27",
-      "captured_at": "2026-12-28T06:03:00+08:00",
-      "views": 39714,
-      "views_delta_pct": 1083,
-      "three_sec_views": 18997,
-      "three_sec_delta_pct": 1113,
+      "window": "2026-12-02 to 2026-12-29",
+      "captured_at": "2026-12-30T07:26:00+08:00",
+      "views": 40606,
+      "views_delta_pct": 1109,
+      "three_sec_views": 19301,
+      "three_sec_delta_pct": 1131,
       "one_min_views": 0,
-      "watch_time": "6d 21h",
-      "watch_time_delta_pct": 1348,
-      "best_length": "45-60 seconds (+263% vs other lengths)",
+      "watch_time": "6d 23h",
+      "watch_time_delta_pct": 1361,
+      "best_length": "45-60 seconds (+99% vs other lengths, last 7d)",
       "content_type_reel_pct": 100.0,
       "non_follower_views_pct": 99.8,
       "follower_views_pct": 0.2,
+      "engagement_captured_at": "2026-12-28T06:03:00+08:00",
       "engagement_total": 206,
       "engagement_delta_pct": 984,
       "engagement_compare_period": "previous 8 days",
