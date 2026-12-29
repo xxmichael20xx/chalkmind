@@ -9,9 +9,9 @@
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 4.4,
+      "vs_normal": 4.58,
       "note": "#1 on YT (55 views, Public).",
-      "logged_at": "2026-12-29T07:25:12+08:00"
+      "logged_at": "2026-12-29T19:15:08+08:00"
     },
     {
       "slug": "why-wind-turbines-have-three-blades",
@@ -21,9 +21,9 @@
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 0.96,
+      "vs_normal": 1.0,
       "note": "9 -> 12 (+3, Public).",
-      "logged_at": "2026-12-29T07:25:12+08:00"
+      "logged_at": "2026-12-29T19:15:08+08:00"
     },
     {
       "slug": "what-happens-if-you-eat-moldy-food",
@@ -34,9 +34,9 @@
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 3.92,
+      "vs_normal": 4.08,
       "note": "#2 on YT (49 views, Public).",
-      "logged_at": "2026-12-29T07:25:12+08:00"
+      "logged_at": "2026-12-29T19:15:08+08:00"
     },
     {
       "slug": "what-if-you-just-keep-digging",
@@ -46,9 +46,9 @@
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 0.32,
+      "vs_normal": 0.33,
       "note": "Holding at 4 views (Public).",
-      "logged_at": "2026-12-29T07:25:12+08:00"
+      "logged_at": "2026-12-29T19:15:08+08:00"
     },
     {
       "slug": "why-the-moons-orbit-is-weird",
@@ -59,9 +59,9 @@
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 0.8,
+      "vs_normal": 0.83,
       "note": "72h+ done. Holding at 10 views (Public).",
-      "logged_at": "2026-12-29T07:25:12+08:00"
+      "logged_at": "2026-12-29T19:15:08+08:00"
     },
     {
       "slug": "magnetic-shadow-effect",
@@ -72,9 +72,9 @@
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 3.52,
+      "vs_normal": 3.67,
       "note": "72h+ done. 43 -> 44 (+1, #3 on YT, Public).",
-      "logged_at": "2026-12-29T07:25:12+08:00"
+      "logged_at": "2026-12-29T19:15:08+08:00"
     },
     {
       "slug": "cooling-tower-hourglass",
@@ -84,9 +84,9 @@
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 1.04,
+      "vs_normal": 1.08,
       "note": "72h+ done. 12 -> 13 (+1, Public).",
-      "logged_at": "2026-12-29T07:25:12+08:00"
+      "logged_at": "2026-12-29T19:15:08+08:00"
     },
     {
       "slug": "train-buffer-stops",
@@ -96,9 +96,9 @@
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 0.48,
+      "vs_normal": 0.5,
       "note": "72h+ done (78h). Holding at 6 views, 1 comment (Public).",
-      "logged_at": "2026-12-29T07:25:12+08:00"
+      "logged_at": "2026-12-29T19:15:08+08:00"
     },
     {
       "slug": "la-aqueduct-gravity-siphon",
@@ -108,22 +108,22 @@
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 1.44,
+      "vs_normal": 1.5,
       "note": "72h+ done. 16 -> 18 (+2, #4 on YT, Public).",
-      "logged_at": "2026-12-29T07:25:12+08:00",
+      "logged_at": "2026-12-29T19:15:08+08:00",
       "likes": 1
     },
     {
       "slug": "euv-microchip-laser-mirrors",
       "platform": "youtube",
-      "views": 4,
+      "views": 5,
       "comments": 1,
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 0.32,
+      "vs_normal": 0.42,
       "note": "20.5h old. Holding at 4 views, 1 comment (Public).",
-      "logged_at": "2026-12-29T07:25:12+08:00"
+      "logged_at": "2026-12-29T19:15:08+08:00"
     },
     {
       "slug": "five-second-memory-trick",
@@ -376,7 +376,7 @@
       "privacy": "everyone",
       "vs_normal": 0.0,
       "note": "Pre-upgrade legacy 0 (Everyone).",
-      "logged_at": "2026-12-29T07:25:12+08:00"
+      "logged_at": "2026-12-29T19:15:08+08:00"
     },
     {
       "slug": "why-wind-turbines-have-three-blades",
@@ -390,7 +390,7 @@
       "privacy": "everyone",
       "vs_normal": 0.0,
       "note": "Pre-upgrade legacy 0 (Everyone).",
-      "logged_at": "2026-12-29T07:25:12+08:00"
+      "logged_at": "2026-12-29T19:15:08+08:00"
     },
     {
       "slug": "what-happens-if-you-eat-moldy-food",
@@ -404,7 +404,7 @@
       "privacy": "everyone",
       "vs_normal": 0.0,
       "note": "Pre-upgrade legacy 0 (Everyone).",
-      "logged_at": "2026-12-29T07:25:12+08:00"
+      "logged_at": "2026-12-29T19:15:08+08:00"
     },
     {
       "slug": "what-if-you-just-keep-digging",
@@ -418,7 +418,7 @@
       "privacy": "everyone",
       "vs_normal": 0.0,
       "note": "Pre-upgrade legacy 0 (Everyone).",
-      "logged_at": "2026-12-29T07:25:12+08:00"
+      "logged_at": "2026-12-29T19:15:08+08:00"
     },
     {
       "slug": "why-the-moons-orbit-is-weird",
@@ -430,9 +430,9 @@
       "saves": 0,
       "follows": 0,
       "privacy": "everyone",
-      "vs_normal": 1.42,
+      "vs_normal": 1.31,
       "note": "72h+ done. Holding at 185 views, 5 likes.",
-      "logged_at": "2026-12-29T07:25:12+08:00"
+      "logged_at": "2026-12-29T19:15:08+08:00"
     },
     {
       "slug": "magnetic-shadow-effect",
@@ -444,9 +444,9 @@
       "saves": 0,
       "follows": 0,
       "privacy": "everyone",
-      "vs_normal": 0.72,
+      "vs_normal": 0.67,
       "note": "72h+ done. 91 -> 94, 1 like, 1 comment.",
-      "logged_at": "2026-12-29T07:25:12+08:00"
+      "logged_at": "2026-12-29T19:15:08+08:00"
     },
     {
       "slug": "cooling-tower-hourglass",
@@ -458,9 +458,9 @@
       "saves": 0,
       "follows": 0,
       "privacy": "everyone",
-      "vs_normal": 2.92,
+      "vs_normal": 2.69,
       "note": "72h+ done. #1 ALL-TIME TT (378 -> 379 views, 2.05x).",
-      "logged_at": "2026-12-29T07:25:12+08:00"
+      "logged_at": "2026-12-29T19:15:08+08:00"
     },
     {
       "slug": "train-buffer-stops",
@@ -472,9 +472,9 @@
       "saves": 0,
       "follows": 0,
       "privacy": "everyone",
-      "vs_normal": 1.95,
+      "vs_normal": 1.79,
       "note": "72h+ done (78h). #2 TT views (253) & #1 TT likes (7, 2.8% like rate).",
-      "logged_at": "2026-12-29T07:25:12+08:00"
+      "logged_at": "2026-12-29T19:15:08+08:00"
     },
     {
       "slug": "la-aqueduct-gravity-siphon",
@@ -486,23 +486,23 @@
       "saves": 0,
       "follows": 0,
       "privacy": "everyone",
-      "vs_normal": 1.08,
+      "vs_normal": 1.0,
       "note": "72h+ done (78h). 141 views, 3 likes.",
-      "logged_at": "2026-12-29T07:25:12+08:00"
+      "logged_at": "2026-12-29T19:15:08+08:00"
     },
     {
       "slug": "euv-microchip-laser-mirrors",
       "platform": "tiktok",
-      "views": 119,
+      "views": 135,
       "likes": 3,
       "comments": 0,
       "shares": 0,
       "saves": 0,
       "follows": 0,
       "privacy": "everyone",
-      "vs_normal": 0.92,
+      "vs_normal": 0.96,
       "note": "25h old. 114 -> 119 (+5), 3 likes.",
-      "logged_at": "2026-12-29T07:25:12+08:00"
+      "logged_at": "2026-12-29T19:15:08+08:00"
     },
     {
       "slug": "why-wind-turbines-have-three-blades",
@@ -606,14 +606,14 @@
     {
       "slug": "titanic-watertight-bulkheads",
       "platform": "youtube",
-      "views": 17,
+      "views": 25,
       "comments": 1,
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 1.36,
+      "vs_normal": 2.08,
       "note": "13h old. 12 -> 17 (+5, #5 on YT, 4.25x EUV, Public).",
-      "logged_at": "2026-12-29T07:25:12+08:00",
+      "logged_at": "2026-12-29T19:15:08+08:00",
       "likes": 1
     },
     {
@@ -643,16 +643,16 @@
     {
       "slug": "titanic-watertight-bulkheads",
       "platform": "tiktok",
-      "views": 77,
-      "likes": 2,
+      "views": 90,
+      "likes": 3,
       "comments": 1,
       "shares": 0,
       "saves": 0,
       "follows": 0,
       "privacy": "everyone",
-      "vs_normal": 0.59,
+      "vs_normal": 0.64,
       "note": "13h old. 74 -> 77 (+3), 2 likes, 1 comment.",
-      "logged_at": "2026-12-29T07:25:12+08:00"
+      "logged_at": "2026-12-29T19:15:08+08:00"
     },
     {
       "slug": "titanic-watertight-bulkheads",
@@ -668,14 +668,14 @@
     {
       "slug": "wind-turbine-blade-mountain-transport",
       "platform": "youtube",
-      "views": 1,
+      "views": 10,
       "comments": 1,
       "shares": 0,
       "saves": 0,
       "follows": 0,
-      "vs_normal": 0.08,
+      "vs_normal": 0.83,
       "note": "Just posted Dec 29 07:13 AM (Public, 1 pinned comment).",
-      "logged_at": "2026-12-29T07:25:12+08:00"
+      "logged_at": "2026-12-29T19:15:08+08:00"
     },
     {
       "slug": "wind-turbine-blade-mountain-transport",
@@ -698,16 +698,16 @@
     {
       "slug": "wind-turbine-blade-mountain-transport",
       "platform": "tiktok",
-      "views": 1,
-      "likes": 0,
+      "views": 193,
+      "likes": 2,
       "comments": 1,
       "shares": 0,
       "saves": 0,
       "follows": 0,
       "privacy": "everyone",
-      "vs_normal": 0.01,
+      "vs_normal": 1.37,
       "note": "Just posted Dec 29 07:13 AM (Everyone, 1 pinned comment).",
-      "logged_at": "2026-12-29T07:25:12+08:00"
+      "logged_at": "2026-12-29T19:15:08+08:00"
     },
     {
       "slug": "wind-turbine-blade-mountain-transport",
@@ -719,6 +719,24 @@
       "vs_normal": null,
       "note": "Just posted Dec 29 07:13 AM (shows -- in IG Insights).",
       "logged_at": "2026-12-29T07:20:00+08:00"
+    },
+    {
+      "slug": "statue-of-liberty-penny-thin-skin",
+      "platform": "youtube",
+      "logged_at": "2026-12-29T19:15:08+08:00",
+      "views": 1,
+      "comments": 1,
+      "vs_normal": 0.08
+    },
+    {
+      "slug": "statue-of-liberty-penny-thin-skin",
+      "platform": "tiktok",
+      "logged_at": "2026-12-29T19:15:08+08:00",
+      "views": 1,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "vs_normal": 0.01
     }
   ],
   "account_snapshots": {

@@ -420,31 +420,31 @@
       "slug": "statue-of-liberty-penny-thin-skin",
       "title": "Why the Statue of Liberty's Skin Is Only Two Pennies Thick",
       "bundle_dir": "output/2026-12-28_20-38_statue-of-liberty-penny-thin-skin",
-      "stage": "approved",
+      "stage": "posted",
       "timeline": {
         "drafted_at": "2026-12-28T19:57:48+08:00",
         "generated_at": "2026-12-28T20:00:51+08:00",
         "compiled_at": "2026-12-28T20:43:52+08:00",
         "approved_at": "2026-12-29T02:16:30+08:00",
-        "published_at": null,
-        "posted_at": null
+        "published_at": "2026-12-29T19:14:59+08:00",
+        "posted_at": "2026-12-29T19:14:59+08:00"
       },
       "posts": {
         "youtube": {
-          "url": null,
-          "posted_at": null
+          "url": "https://www.youtube.com/shorts/zjSByicCGBI",
+          "posted_at": "2026-12-29T19:14:59+08:00"
         },
         "facebook": {
-          "url": null,
-          "posted_at": null
+          "url": "https://www.facebook.com/share/r/1FvTRDx8mP/",
+          "posted_at": "2026-12-29T19:14:59+08:00"
         },
         "tiktok": {
-          "url": null,
-          "posted_at": null
+          "url": "https://www.tiktok.com/@chalkmind/video/7724682262368750869",
+          "posted_at": "2026-12-29T19:14:59+08:00"
         },
         "instagram": {
-          "url": null,
-          "posted_at": null
+          "url": "https://www.instagram.com/p/Dhh8Uh7THbJ/",
+          "posted_at": "2026-12-29T19:14:59+08:00"
         }
       }
     },
