@@ -4,13 +4,20 @@
   "platform_order": ["youtube", "facebook", "tiktok", "instagram"],
   "default_style": "stick-figures",
   "default_voice": "en-US-BrianNeural",
-  "default_rate": "-8%",
+  "default_rate": "-2%",
+  "default_voice_preset": "recap-runic",
+  "cadence": {
+    "mode": "natural_v2",
+    "trim_silence": true,
+    "paragraph_group_size": 4,
+    "scene_pause_sec": 0.26
+  },
   "rvc": {
     "enabled": true,
     "model_path": "assets/voice/model/mike_voice.pth",
     "index_path": "assets/voice/model/mike_voice.index",
     "pitch": 0,
-    "index_rate": 0.30,
+    "index_rate": 0.40,
     "protect": 0.45,
     "f0_method": "rmvpe"
   },
@@ -24,22 +31,26 @@
       "name": "Chalk Mind",
       "handle": "@ChalkMind-f4p",
       "url": "https://www.youtube.com/@ChalkMind-f4p",
-      "shorts_url": "https://www.youtube.com/@ChalkMind-f4p/shorts"
+      "shorts_url": "https://www.youtube.com/@ChalkMind-f4p/shorts",
+      "bio": "How everything works, drawn in chalk.\n\nEveryday engineering, busted myths, and how your body works, explained on a chalkboard.\n\nWhite chalk = the myth.\nGold chalk = how it actually works.\n\nNew explainers daily. Comment an everyday object you want drawn next."
     },
     "facebook": {
       "name": "Chalk Mind",
       "profile_id": "61597463412668",
-      "url": "https://www.facebook.com/profile.php?id=61597463412668"
+      "url": "https://www.facebook.com/profile.php?id=61597463412668",
+      "bio": "How everything works, drawn in chalk.\nHidden engineering, myths & how your body works. New daily."
     },
     "tiktok": {
       "name": "chalkmind",
       "handle": "@chalkmind",
-      "url": "https://www.tiktok.com/@chalkmind?lang=en"
+      "url": "https://www.tiktok.com/@chalkmind?lang=en",
+      "bio": "How everything works, drawn in chalk.\nEngineering, myths & how your body works."
     },
     "instagram": {
       "name": "Chalk Mind",
       "handle": "@chalkmind.mike",
-      "url": "https://www.instagram.com/chalkmind.mike/"
+      "url": "https://www.instagram.com/chalkmind.mike/",
+      "bio": "How everything works, drawn in chalk.\nHidden engineering, busted myths & how your body works.\nWhite = Myth | Gold = Truth\nNew explainers daily."
     }
   }
 }

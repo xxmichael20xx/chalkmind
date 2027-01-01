@@ -62,6 +62,9 @@ SLUG_HINTS: dict[str, list[str]] = {
     "statue-of-liberty-penny-thin-skin": ["statue of liberty hollow", "two pennies thick", "gustave eiffel"],
     "chimp-working-memory-tradeoff": ["5-year-old chimp", "0.21 seconds", "ayumu", "snapshot memory"],
     "why-helicopters-need-tail-rotors": ["helicopter tail rotor", "tiny tail propeller", "bladeless notar", "twin-rotor chinook"],
+    "guitar-strings-sharp-kink-myth": ["guitar string", "sharp corners", "smooth curves", "soundhole", "jump rope"],
+    "why-wind-turbines-look-slow-stop-storms": ["painfully slow", "180 mph", "feather", "55 mph", "storm-control", "stop during storms"],
+    "why-dirt-roads-get-washboards": ["washboard", "dirt roads", "launch ramps", "moist clay", "skim the tops"],
 }
 
 
@@ -141,7 +144,12 @@ def match_csv_row_to_slug(
     return best_slug
 
 
-def parse_meta_csv(csv_path: Path, videos: list[dict[str, Any]], ts: str) -> tuple[list[dict[str, Any]], list[str]]:
+def parse_meta_csv(
+    csv_path: Path,
+    videos: list[dict[str, Any]],
+    ts: str,
+    allowed_fb_page_id: str | None = None,
+) -> tuple[list[dict[str, Any]], list[str]]:
     parsed: list[dict[str, Any]] = []
     unmatched: list[str] = []
 
@@ -149,14 +157,17 @@ def parse_meta_csv(csv_path: Path, videos: list[dict[str, Any]], ts: str) -> tup
         reader = csv.DictReader(f)
         for row in reader:
             post_type = (row.get("Post type") or "").strip().lower()
-            if post_type in {"photo", "status", "link"}:
+            if post_type in {"photo", "photos", "status", "link"}:
                 continue
 
             permalink = (row.get("Permalink") or "").strip().lower()
             if "instagram.com" in permalink or "ig reel" in post_type:
                 platform = "instagram"
-            elif "facebook.com" in permalink or post_type in {"reel", "video", "reels"}:
+            elif "facebook.com" in permalink or post_type in {"reel", "video", "reels", "videos"}:
                 platform = "facebook"
+                row_page_id = (row.get("Page ID") or "").strip()
+                if allowed_fb_page_id and row_page_id and row_page_id != allowed_fb_page_id:
+                    continue
             else:
                 continue
 
@@ -294,10 +305,12 @@ def render_pdf_snapshot(
     fb_watch.sort(key=lambda x: x[1], reverse=True)
     fb_watch = fb_watch[:7]
     svg_watch = []
-    max_w = max([x[1] for x in fb_watch] + [20.0])
+    max_w = max([x[1] for x in fb_watch] + [20.0]) * 1.12
     gate_x = 112 + int((20.0 / max_w) * 175)
-    svg_watch.append(f'<line x1="{gate_x}" y1="8" x2="{gate_x}" y2="146" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="3,2"/>')
-    svg_watch.append(f'<text x="{gate_x-2}" y="156" text-anchor="end" font-size="8" font-weight="700" fill="#15803d">20s TikTok 61s gate</text>')
+    gate_unlocked = bool(fb_watch and fb_watch[0][1] >= 20.0)
+    gate_label = "20s gate UNLOCKED" if gate_unlocked else "20s TikTok 61s gate"
+    svg_watch.append(f'<line x1="{gate_x}" y1="8" x2="{gate_x}" y2="146" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="3,2" opacity="0.65"/>')
+    svg_watch.append(f'<text x="{min(352, gate_x + 4) if gate_unlocked else gate_x - 2}" y="156" text-anchor="{"start" if gate_unlocked else "end"}" font-size="8" font-weight="700" fill="#15803d">{gate_label}</text>')
     for i, (slug, sec, views) in enumerate(fb_watch):
         y = 14 + i * 19
         w = max(6, int((sec / max_w) * 175))
@@ -306,7 +319,7 @@ def render_pdf_snapshot(
         svg_watch.append(
             f'<text x="106" y="{y+10}" text-anchor="end" font-size="8.5" fill="#1e293b">{html.escape(short_slug)}</text>'
             f'<rect x="112" y="{y}" width="{w}" height="12" rx="3" fill="{col}"/>'
-            f'<text x="{112+w+5}" y="{y+10}" font-size="8.5" font-weight="700" fill="#0f172a">{sec:.1f}s</text>'
+            f'<text x="{112+w+5}" y="{y+10}" font-size="8.5" font-weight="700" fill="#0f172a" stroke="#ffffff" stroke-width="3" paint-order="stroke">{sec:.1f}s</text>'
         )
 
     # Per-video scoreboard rows
@@ -348,7 +361,33 @@ def render_pdf_snapshot(
         mover_html = "<tr><td colspan='4' class='muted'>No new view deltas since previous snapshot (all stats up to date).</td></tr>"
 
     snap_fb = (analytics.get("account_snapshots") or {}).get("facebook") or {}
+    snap_tt = (analytics.get("account_snapshots") or {}).get("tiktok") or {}
     fb_followers = snap_fb.get("total_followers", 43)
+    tt_daily = snap_tt.get("daily_active") or []
+    tt_card_html = ""
+    if tt_daily:
+        max_dv = max(d.get("views", 0) for d in tt_daily) or 1
+        bar_w = max(14, min(32, int(290 / len(tt_daily)) - 4))
+        tt_svg = []
+        for idx_d, d in enumerate(tt_daily):
+            bx = 26 + idx_d * (bar_w + 6)
+            bh = max(3, int((d["views"] / max_dv) * 86))
+            by = 104 - bh
+            lbl = d["date"].replace("December ", "D").replace("January ", "J")
+            fill = "#16a34a" if d["views"] == max_dv else "#0f172a"
+            tt_svg.append(
+                f'<rect x="{bx}" y="{by}" width="{bar_w}" height="{bh}" rx="3" fill="{fill}"/>'
+                f'<text x="{bx + bar_w/2:.1f}" y="{by - 3}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0f172a">{d["views"]}</text>'
+                f'<text x="{bx + bar_w/2:.1f}" y="116" text-anchor="middle" font-size="7.5" fill="#64748b">{html.escape(lbl)}</text>'
+            )
+        peak = snap_tt.get("peak_day") or {}
+        tt_card_html = f"""
+  <div class="card" style="margin-top:10px;">
+    <div class="title">5. TikTok Studio Daily Views ({html.escape(snap_tt.get('window', ''))}) <span>Total: {snap_tt.get('views', 0):,} views · {snap_tt.get('likes', 0)} likes · Peak: {peak.get('views', 0):,} ({html.escape(str(peak.get('date', '')))})</span></div>
+    <svg viewBox="0 0 {max(340, 44 + len(tt_daily) * (bar_w + 6))} 124" width="100%" height="122" xmlns="http://www.w3.org/2000/svg">
+      {''.join(tt_svg)}
+    </svg>
+  </div>"""
 
     html_doc = f"""<!DOCTYPE html>
 <html lang="en">
@@ -414,7 +453,7 @@ def render_pdf_snapshot(
     <div class="kpi">
       <div class="kpi-label">Top Avg Watch (FB)</div>
       <div class="kpi-val">{fb_watch[0][1]:.1f}s</div>
-      <div class="kpi-sub">{html.escape(fb_watch[0][0])} (20s unlocks 61s TT)</div>
+      <div class="kpi-sub">{html.escape(fb_watch[0][0])} (<span class="{"text-green" if gate_unlocked else ""}">{"20s 61s gate UNLOCKED" if gate_unlocked else "20s unlocks 61s TT"}</span>)</div>
     </div>
   </div>
 
@@ -462,7 +501,7 @@ def render_pdf_snapshot(
       </thead>
       <tbody>{mover_html}</tbody>
     </table>
-  </div>
+  </div>{tt_card_html}
 
   <div class="footer">
     <span>Chalk Mind — Automated Stats Snapshot (sync_all_stats.py)</span>
@@ -500,7 +539,7 @@ def render_pdf_snapshot(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Auto-sync Meta CSV + live YT/TT stats and export visual PDF.")
-    parser.add_argument("--csv", default="", help="Explicit path to Meta Business Suite CSV export")
+    parser.add_argument("--csv", action="append", default=[], help="Explicit path(s) to Meta Business Suite CSV export(s)")
     parser.add_argument("--downloads", default=str(Path.home() / "Downloads"), help="Folder to scan for newest Meta CSV")
     parser.add_argument("--skip-live", action="store_true", help="Reuse cached data/live_stats.json instead of querying yt-dlp")
     parser.add_argument("--no-pdf", action="store_true", help="Skip PDF export")
@@ -513,6 +552,16 @@ def main() -> int:
 
     tracker = json.loads(TRACKER_FILE.read_text(encoding="utf-8"))
     analytics = json.loads(ANALYTICS_FILE.read_text(encoding="utf-8"))
+    brand_cfg_path = DATA_DIR / "brand_channels.json"
+    allowed_fb_page_id: str | None = None
+    if brand_cfg_path.exists():
+        try:
+            allowed_fb_page_id = str(
+                ((json.loads(brand_cfg_path.read_text(encoding="utf-8")).get("channels") or {}).get("facebook") or {}).get("profile_id")
+                or ""
+            ).strip() or None
+        except Exception:  # noqa: BLE001
+            allowed_fb_page_id = None
     videos = tracker.get("videos", [])
     entries = analytics.setdefault("entries", [])
     index = {(e["slug"], e["platform"]): i for i, e in enumerate(entries)}
@@ -530,6 +579,8 @@ def main() -> int:
                 new_v = old_v
             if isinstance(old_v, int) and isinstance(new_v, int) and new_v != old_v:
                 deltas.append({"slug": key[0], "platform": key[1], "old": old_v, "new": new_v, "delta": new_v - old_v})
+            elif old_v is None and isinstance(new_v, int) and new_v > 0:
+                deltas.append({"slug": key[0], "platform": key[1], "old": 0, "new": new_v, "delta": new_v})
             cur.update(item)
         else:
             entries.append(item)
@@ -537,15 +588,23 @@ def main() -> int:
             if isinstance(item.get("views"), int) and item["views"] > 0:
                 deltas.append({"slug": key[0], "platform": key[1], "old": 0, "new": item["views"], "delta": item["views"]})
 
-    # 1. Meta Business Suite CSV (FB + IG)
-    csv_path = Path(args.csv) if args.csv else find_newest_meta_csv(Path(args.downloads))
+    # 1. Meta Business Suite CSV(s) (FB + IG)
+    csv_paths: list[Path] = [Path(c) for c in args.csv if c]
+    if not csv_paths:
+        newest = find_newest_meta_csv(Path(args.downloads))
+        if newest:
+            csv_paths = [newest]
     matched_csv = 0
     unmatched_csv: list[str] = []
-    if csv_path and csv_path.exists():
-        csv_items, unmatched_csv = parse_meta_csv(csv_path, videos, ts)
-        for item in csv_items:
-            upsert(item, high_water=False)
-            matched_csv += 1
+    used_csv_names: list[str] = []
+    for csv_path in csv_paths:
+        if csv_path.exists():
+            used_csv_names.append(csv_path.name)
+            csv_items, unmatched = parse_meta_csv(csv_path, videos, ts, allowed_fb_page_id=allowed_fb_page_id)
+            unmatched_csv.extend(unmatched)
+            for item in csv_items:
+                upsert(item, high_water=False)
+                matched_csv += 1
 
     # 2. Live YouTube + TikTok (yt-dlp)
     if args.skip_live and LIVE_STATS_FILE.exists():
@@ -579,10 +638,11 @@ def main() -> int:
     ANALYTICS_FILE.write_text(json.dumps(analytics, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     # 4. Render visual PDF snapshot
+    csv_label = " + ".join(used_csv_names) if used_csv_names else None
     pdf_path = Path(args.pdf_out)
     pdf_bytes = 0
     if not args.no_pdf:
-        pdf_bytes = render_pdf_snapshot(tracker, analytics, deltas, csv_path.name if csv_path else None, ts_label, pdf_path)
+        pdf_bytes = render_pdf_snapshot(tracker, analytics, deltas, csv_label, ts_label, pdf_path)
 
     totals = {
         pl: sum((e.get("views") or 0) for e in entries if e.get("platform") == pl)
@@ -590,7 +650,7 @@ def main() -> int:
     }
     summary = {
         "synced_at": ts,
-        "csv_used": str(csv_path) if csv_path else None,
+        "csv_used": used_csv_names if used_csv_names else None,
         "matched_csv_rows": matched_csv,
         "unmatched_csv_rows": unmatched_csv,
         "live_rows_synced": live_updated,

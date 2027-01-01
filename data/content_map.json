@@ -58,10 +58,12 @@
       "slug": "why-dirt-roads-get-washboards",
       "topic": "Why flat dirt roads mysteriously turn into bumpy washboard ripples",
       "pillar": "Everyday Engineering",
-      "status": "candidate",
+      "status": "made",
       "style": "stick-figures",
       "hook_id": "hk-7dea3c",
-      "created_at": "2026-12-18T07:48:56.389483+00:00"
+      "created_at": "2026-12-18T07:48:56.389483+00:00",
+      "made_at": "2027-01-01T04:42:57.209748+00:00",
+      "output_dir": "output/2027-01-01_12-12_why-dirt-roads-get-washboards"
     },
     {
       "slug": "whats-hidden-under-antarctica",
@@ -173,10 +175,12 @@
       "slug": "guitar-strings-sharp-kink-myth",
       "topic": "Why plucked guitar strings actually vibrate as sharp V-shaped kinks instead of smooth textbook curves",
       "pillar": "Chalk Myths",
-      "status": "candidate",
+      "status": "made",
       "style": "stick-figures",
       "hook_id": "hk-cfb2ea",
-      "created_at": "2026-12-28T10:29:45.747799+00:00"
+      "created_at": "2026-12-28T10:29:45.747799+00:00",
+      "made_at": "2026-12-31T01:11:20.855099+00:00",
+      "output_dir": "output/2026-12-31_09-08_guitar-strings-sharp-kink-myth"
     },
     {
       "slug": "chimp-working-memory-tradeoff",
@@ -213,10 +217,12 @@
       "slug": "why-wind-turbines-look-slow-stop-storms",
       "topic": "Why giant wind turbines look like they barely move—yet shut down completely during strong storms",
       "pillar": "Hidden Engineering",
-      "status": "candidate",
+      "status": "made",
       "style": "stick-figures",
       "hook_id": "hk-81454d",
-      "created_at": "2026-12-28T10:52:18.519307+00:00"
+      "created_at": "2026-12-28T10:52:18.519307+00:00",
+      "made_at": "2026-12-31T02:02:14.050590+00:00",
+      "output_dir": "output/2026-12-31_09-57_why-wind-turbines-look-slow-stop-storms"
     },
     {
       "slug": "floating-offshore-wind-turbines-ocean",

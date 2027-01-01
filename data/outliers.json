@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T10:29:25.492727+00:00",
+  "updated_at": "2026-12-31T00:40:59.745879+00:00",
   "threshold_multiplier": 2.5,
   "accounts_scanned": 10,
   "outliers_found": 28,
@@ -9,17 +9,17 @@
       "account": "https://www.youtube.com/@Vsauce/videos",
       "title": "The Power of Suggestion",
       "views": 90000000,
-      "median_views": 7600000,
-      "multiplier": 11.84,
+      "median_views": 7650000,
+      "multiplier": 11.76,
       "url": "https://www.youtube.com/watch?v=QDCcuCHOIyY",
       "duration": 1729
     },
     {
       "account": "https://www.youtube.com/@TEDEd/videos",
       "title": "What happens if you accidentally eat moldy food? - Josephine Wee",
-      "views": 6200000,
-      "median_views": 713500,
-      "multiplier": 8.69,
+      "views": 6300000,
+      "median_views": 719000,
+      "multiplier": 8.76,
       "url": "https://www.youtube.com/watch?v=1IVlILdETAw",
       "duration": 337
     },
@@ -36,19 +36,10 @@
       "account": "https://www.youtube.com/@TEDEd/videos",
       "title": "4 ways to fix your attention span - Shannon Odell",
       "views": 5000000,
-      "median_views": 713500,
-      "multiplier": 7.01,
+      "median_views": 719000,
+      "multiplier": 6.95,
       "url": "https://www.youtube.com/watch?v=N2uQWfV6Jr4",
       "duration": 326
-    },
-    {
-      "account": "https://www.youtube.com/@zackdfilms/shorts",
-      "title": "How Spider-Man’s Tray Scene Was Filmed 🤔",
-      "views": 11189168,
-      "median_views": 2328303,
-      "multiplier": 4.81,
-      "url": "https://www.youtube.com/watch?v=0cKZiJCtCzA",
-      "duration": 32
     },
     {
       "account": "https://www.youtube.com/@PracticalEngineeringChannel/videos",
@@ -58,6 +49,15 @@
       "multiplier": 4.75,
       "url": "https://www.youtube.com/watch?v=-17mPnFxi30",
       "duration": 946
+    },
+    {
+      "account": "https://www.youtube.com/@zackdfilms/shorts",
+      "title": "Why He Cheered For Every Graduate ☺️",
+      "views": 8477035,
+      "median_views": 1807475,
+      "multiplier": 4.69,
+      "url": "https://www.youtube.com/watch?v=nP2vdlUkT1g",
+      "duration": 34
     },
     {
       "account": "https://www.youtube.com/@JaredOwen/videos",
@@ -123,11 +123,20 @@
       "duration": 1304
     },
     {
+      "account": "https://www.youtube.com/@CleoAbram/videos",
+      "title": "What's Hidden Under Antarctica?",
+      "views": 11000000,
+      "median_views": 3450000,
+      "multiplier": 3.19,
+      "url": "https://www.youtube.com/watch?v=XfGEMCb6BQU",
+      "duration": 1129
+    },
+    {
       "account": "https://www.youtube.com/@Vsauce/videos",
       "title": "Illusions of Time",
       "views": 24000000,
-      "median_views": 7600000,
-      "multiplier": 3.16,
+      "median_views": 7650000,
+      "multiplier": 3.14,
       "url": "https://www.youtube.com/watch?v=zHL9GP_B30E",
       "duration": 1868
     },
@@ -150,15 +159,6 @@
       "duration": 1678
     },
     {
-      "account": "https://www.youtube.com/@CleoAbram/videos",
-      "title": "What's Hidden Under Antarctica?",
-      "views": 11000000,
-      "median_views": 3600000,
-      "multiplier": 3.06,
-      "url": "https://www.youtube.com/watch?v=XfGEMCb6BQU",
-      "duration": 1129
-    },
-    {
       "account": "https://www.youtube.com/@RealEngineering/videos",
       "title": "How The Space Shuttle Worked | Full Documentary",
       "views": 4900000,
@@ -177,6 +177,15 @@
       "duration": 650
     },
     {
+      "account": "https://www.youtube.com/@CleoAbram/videos",
+      "title": "The Sun Is Weirder Than You Think",
+      "views": 10000000,
+      "median_views": 3450000,
+      "multiplier": 2.9,
+      "url": "https://www.youtube.com/watch?v=eNkxTjirY-Q",
+      "duration": 1094
+    },
+    {
       "account": "https://www.youtube.com/@kurzgesagt/videos",
       "title": "This Woman Cured Her Cancer with an Insane Method",
       "views": 21000000,
@@ -184,6 +193,15 @@
       "multiplier": 2.88,
       "url": "https://www.youtube.com/watch?v=0NY2gAftzJE",
       "duration": 914
+    },
+    {
+      "account": "https://www.youtube.com/@MinutePhysics/videos",
+      "title": "Do *you* understand ISO?",
+      "views": 1300000,
+      "median_views": 453000,
+      "multiplier": 2.87,
+      "url": "https://www.youtube.com/watch?v=ZWSvHBG7X0w",
+      "duration": 696
     },
     {
       "account": "https://www.youtube.com/@JaredOwen/videos",
@@ -204,20 +222,11 @@
       "duration": 1074
     },
     {
-      "account": "https://www.youtube.com/@CleoAbram/videos",
-      "title": "The Sun Is Weirder Than You Think",
-      "views": 10000000,
-      "median_views": 3600000,
-      "multiplier": 2.78,
-      "url": "https://www.youtube.com/watch?v=eNkxTjirY-Q",
-      "duration": 1094
-    },
-    {
       "account": "https://www.youtube.com/@Vsauce/videos",
       "title": "Did People Used To Look Older?",
       "views": 21000000,
-      "median_views": 7600000,
-      "multiplier": 2.76,
+      "median_views": 7650000,
+      "multiplier": 2.75,
       "url": "https://www.youtube.com/watch?v=vjqt8T3tJIE",
       "duration": 1374
     },
@@ -225,19 +234,10 @@
       "account": "https://www.youtube.com/@Vsauce/videos",
       "title": "The Cognitive Tradeoff Hypothesis",
       "views": 21000000,
-      "median_views": 7600000,
-      "multiplier": 2.76,
+      "median_views": 7650000,
+      "multiplier": 2.75,
       "url": "https://www.youtube.com/watch?v=ktkjUjcZid0",
       "duration": 1462
-    },
-    {
-      "account": "https://www.youtube.com/@MinutePhysics/videos",
-      "title": "Do *you* understand ISO?",
-      "views": 1200000,
-      "median_views": 453000,
-      "multiplier": 2.65,
-      "url": "https://www.youtube.com/watch?v=ZWSvHBG7X0w",
-      "duration": 696
     },
     {
       "account": "https://www.youtube.com/@veritasium/videos",

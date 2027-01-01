@@ -14,6 +14,7 @@ import argparse
 import asyncio
 import json
 import math
+import re
 import shutil
 import subprocess
 from datetime import datetime
@@ -75,8 +76,178 @@ def ffprobe_stream_info(video_path: Path) -> dict[str, Any]:
     return json.loads(proc.stdout)
 
 
+def format_spoken_for_tts(text: str) -> str:
+    """Recap Runic v3.0 breath pause fix: convert spoken em/en-dashes into full-stop pauses (~520ms vs ~89ms)."""
+    cleaned = re.sub(r"\s*[—–]\s*", ". ", text or "")
+    cleaned = re.sub(r"\.\s*\.", ".", cleaned)
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def align_punctuation_to_words(scene_text: str, raw_words: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Restore original script punctuation onto Edge-TTS WordBoundary tokens for clean clause/sentence breaks."""
+    if not raw_words or not scene_text:
+        return raw_words
+    sorted_words = sorted(raw_words, key=lambda w: w["start"])
+    cursor = 0
+    aligned: list[dict[str, Any]] = []
+    text_len = len(scene_text)
+    for w in sorted_words:
+        tok = w["text"]
+        clean_tok = re.sub(r"[^a-zA-Z0-9]", "", tok).lower()
+        found = -1
+        if clean_tok:
+            limit = min(text_len, cursor + 80)
+            for c in range(cursor, limit):
+                if not scene_text[c].isalnum():
+                    continue
+                cand = re.sub(r"[^a-zA-Z0-9]", "", scene_text[c : c + len(tok) + 4]).lower()
+                if cand.startswith(clean_tok):
+                    found = c
+                    break
+        if found != -1:
+            end_i = found
+            matched_alnum = 0
+            while end_i < text_len and matched_alnum < len(clean_tok):
+                if scene_text[end_i].isalnum():
+                    matched_alnum += 1
+                end_i += 1
+            while end_i < text_len and scene_text[end_i] in ",.?!;:—\"'’)]%":
+                end_i += 1
+            aligned.append({"text": scene_text[found:end_i].strip() or tok, "start": w["start"], "end": w["end"]})
+            cursor = end_i
+        else:
+            aligned.append({"text": tok, "start": w["start"], "end": w["end"]})
+    return aligned
+
+
+def slice_audio_segment(src_path: Path, dst_path: Path, start_s: float, end_s: float) -> float:
+    """Slice exact millisecond window [start_s, end_s] from audio to clean 48kHz stereo MP3."""
+    safe_start = max(0.0, float(start_s))
+    safe_dur = max(0.08, float(end_s) - safe_start)
+    cmd = [
+        "ffmpeg",
+        "-y",
+        "-v",
+        "error",
+        "-ss",
+        f"{safe_start:.3f}",
+        "-t",
+        f"{safe_dur:.3f}",
+        "-i",
+        str(src_path),
+        "-c:a",
+        "libmp3lame",
+        "-ar",
+        "48000",
+        "-ac",
+        "2",
+        "-b:a",
+        "192k",
+        str(dst_path),
+    ]
+    subprocess.run(cmd, check=True, capture_output=True, text=True)
+    return ffprobe_duration(dst_path)
+
+
+def trim_audio_by_word_boundaries(
+    audio_path: Path,
+    raw_words: list[dict[str, Any]],
+    lead_pad_s: float = 0.035,
+    tail_pad_s: float = 0.075,
+) -> tuple[list[dict[str, Any]], float]:
+    """Recap Runic v3.0 P0: trim Edge-TTS built-in ~475ms dead silence while keeping WordBoundary timestamps locked."""
+    raw_dur = ffprobe_duration(audio_path)
+    if not raw_words or raw_dur <= 0.25:
+        return raw_words, raw_dur
+    sorted_words = sorted(raw_words, key=lambda w: w["start"])
+    trim_start = max(0.0, sorted_words[0]["start"] - lead_pad_s)
+    trim_end = min(raw_dur, sorted_words[-1]["end"] + tail_pad_s)
+    if (trim_end - trim_start) >= 0.20 and (trim_start >= 0.025 or (raw_dur - trim_end) >= 0.04):
+        tmp_out = audio_path.with_name(audio_path.stem + "_trim.mp3")
+        new_dur = slice_audio_segment(audio_path, tmp_out, trim_start, trim_end)
+        tmp_out.replace(audio_path)
+        shifted = [
+            {
+                "text": w["text"],
+                "start": max(0.0, round(w["start"] - trim_start, 4)),
+                "end": max(max(0.0, round(w["start"] - trim_start, 4)) + 0.01, round(w["end"] - trim_start, 4)),
+            }
+            for w in sorted_words
+        ]
+        return shifted, new_dur
+    return sorted_words, raw_dur
+
+
+def align_paragraph_words_to_scenes(
+    scene_texts: list[str], combined_words: list[dict[str, Any]]
+) -> tuple[bool, float, list[dict[str, Any]], str]:
+    """Recap Runic v3.0 P2: map multi-scene paragraph WordBoundary tokens back onto individual scenes."""
+    if len(scene_texts) < 2 or not combined_words:
+        return False, 0.0, [], "insufficient_inputs"
+
+    def _norm(s: str) -> str:
+        return re.sub(r"[^a-z0-9]", "", (s or "").lower())
+
+    sorted_words = sorted(combined_words, key=lambda w: w["start"])
+    w_norms = [_norm(w["text"]) for w in sorted_words]
+
+    cursor = 0
+    matched_total = 0
+    expected_total = 0
+    slices: list[dict[str, Any]] = []
+
+    for s_idx, stext in enumerate(scene_texts):
+        tokens = [_norm(t) for t in re.split(r"\s+", stext or "") if _norm(t)]
+        expected_total += len(tokens)
+        start_idx = cursor
+        matched_in_scene = 0
+
+        for tok in tokens:
+            if cursor >= len(sorted_words):
+                break
+            found_at = -1
+            limit = min(len(sorted_words), cursor + 5)
+            for k in range(cursor, limit):
+                wn = w_norms[k]
+                if wn == tok or (len(tok) >= 3 and wn and (tok.startswith(wn) or wn.startswith(tok))):
+                    found_at = k
+                    break
+            if found_at != -1:
+                end_at = found_at
+                if (
+                    len(w_norms[found_at]) < len(tok)
+                    and found_at + 1 < len(sorted_words)
+                    and w_norms[found_at + 1]
+                    and tok.endswith(w_norms[found_at + 1])
+                ):
+                    end_at = found_at + 1
+                cursor = end_at + 1
+                matched_in_scene += 1
+                matched_total += 1
+
+        if s_idx == len(scene_texts) - 1 and cursor < len(sorted_words):
+            cursor = len(sorted_words)
+
+        if cursor <= start_idx or matched_in_scene == 0:
+            ratio = matched_total / max(1, expected_total)
+            return False, ratio, [], f"scene_{s_idx}_unaligned"
+
+        sw = sorted_words[start_idx:cursor]
+        slices.append({"words": sw, "first_start": sw[0]["start"], "last_end": sw[-1]["end"]})
+
+    for i in range(1, len(slices)):
+        if slices[i]["first_start"] < slices[i - 1]["last_end"] - 0.06:
+            return False, matched_total / max(1, expected_total), [], "non_monotonic_boundary"
+
+    match_ratio = matched_total / max(1, expected_total)
+    if match_ratio < 0.85:
+        return False, match_ratio, [], f"low_match_ratio_{match_ratio:.2f}"
+    return True, match_ratio, slices, "ok"
+
+
 async def synth_scene_audio(text: str, voice: str, rate: str, out_mp3: Path) -> list[dict[str, Any]]:
-    communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate, boundary="WordBoundary")
+    spoken = format_spoken_for_tts(text)
+    communicate = edge_tts.Communicate(text=spoken, voice=voice, rate=rate, boundary="WordBoundary")
     words: list[dict[str, Any]] = []
     with out_mp3.open("wb") as f:
         async for chunk in communicate.stream():
@@ -373,22 +544,32 @@ def render_from_plan(plan_path: Path) -> dict[str, Any]:
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     slug = plan["slug"]
     brand_cfg_path = ROOT_DIR / "data" / "brand_channels.json"
-    brand_rvc: dict[str, Any] = {}
+    brand_cfg: dict[str, Any] = {}
     if brand_cfg_path.exists():
         try:
-            brand_rvc = json.loads(brand_cfg_path.read_text(encoding="utf-8")).get("rvc") or {}
+            brand_cfg = json.loads(brand_cfg_path.read_text(encoding="utf-8"))
         except Exception:  # noqa: BLE001
-            brand_rvc = {}
+            brand_cfg = {}
+    brand_rvc: dict[str, Any] = brand_cfg.get("rvc") or {}
+    brand_cadence: dict[str, Any] = brand_cfg.get("cadence") or {}
 
     def _resolve_root(p: str) -> Path:
         cand = Path(p)
         return cand if cand.is_absolute() else (ROOT_DIR / cand).resolve()
 
-    voice = plan.get("voice", "en-US-BrianNeural")
-    rate = plan.get("rate", "-8%")
-    voice_preset = plan.get("voice_preset", "chalk-mind")
+    voice = plan.get("voice") or brand_cfg.get("default_voice") or "en-US-BrianNeural"
+    rate = plan.get("rate") or brand_cfg.get("default_rate") or "-2%"
+    voice_preset = plan.get("voice_preset") or brand_cfg.get("default_voice_preset") or "recap-runic"
     voice_pitch = float(plan.get("voice_pitch", 0.0))
     whisper_model = plan.get("whisper_model", "base.en")
+    cadence_mode = str(plan.get("cadence_mode") or brand_cadence.get("mode") or "natural_v2").lower()
+    trim_silence = bool(plan.get("trim_silence", brand_cadence.get("trim_silence", cadence_mode == "natural_v2")))
+    paragraph_group_size = int(
+        plan.get("paragraph_group_size", brand_cadence.get("paragraph_group_size", 4 if cadence_mode == "natural_v2" else 1))
+    )
+    default_scene_pause = float(
+        plan.get("scene_pause_sec", brand_cadence.get("scene_pause_sec", 0.26 if trim_silence else SCENE_PAUSE_SEC))
+    )
     rvc_model_path = _resolve_root(
         plan.get("rvc_model_path") or brand_rvc.get("model_path") or "assets/voice/model/mike_voice.pth"
     )
@@ -397,8 +578,9 @@ def render_from_plan(plan_path: Path) -> dict[str, Any]:
     )
     rvc_enabled = bool(plan.get("rvc_enabled", brand_rvc.get("enabled", False))) and rvc_model_path.exists()
     rvc_pitch = int(plan.get("rvc_pitch", brand_rvc.get("pitch", 0)))
-    rvc_index_rate = float(plan.get("rvc_index_rate", brand_rvc.get("index_rate", 0.30)))
+    rvc_index_rate = float(plan.get("rvc_index_rate", brand_rvc.get("index_rate", 0.40)))
     rvc_protect = float(plan.get("rvc_protect", brand_rvc.get("protect", 0.45)))
+    rvc_f0_method = str(plan.get("rvc_f0_method") or brand_rvc.get("f0_method") or "rmvpe")
     clip_prefix = (plan.get("clip_prefix") or "").strip().rstrip("_")
     scenes = plan["scenes"]
     if not scenes:
@@ -420,6 +602,120 @@ def render_from_plan(plan_path: Path) -> dict[str, Any]:
     if plan_path.resolve() != plan_snapshot.resolve():
         shutil.copyfile(plan_path, plan_snapshot)
 
+    # Stage 1: Prepare frames & synthesize TTS (Recap Runic v3.0 P2 paragraph-grouped + P0 WordBoundary trim)
+    prepared_scenes: list[dict[str, Any]] = []
+    for idx, scene in enumerate(scenes):
+        src_img = Path(scene["image_path"])
+        if not src_img.is_absolute():
+            src_img = (plan_path.parent / src_img).resolve()
+        if not src_img.exists():
+            raise FileNotFoundError(f"Missing frame for scene {idx}: {src_img}")
+        img_stem = f"{clip_prefix}_scene_{idx:02d}" if clip_prefix else f"scene_{idx:02d}"
+        norm_img = images_dir / f"{img_stem}.png"
+        prepare_frame(src_img, norm_img)
+        prepared_scenes.append(
+            {
+                "idx": idx,
+                "scene": scene,
+                "norm_img": norm_img,
+                "scene_text": (scene.get("text") or "").strip(),
+                "scene_rate": str(scene.get("rate", rate)),
+                "audio_override": scene.get("audio_path"),
+                "audio_mp3": audio_dir / f"scene_{idx:02d}.mp3",
+                "words": [],
+                "pre_synth": False,
+            }
+        )
+
+    # P2: Batch contiguous TTS scenes (up to paragraph_group_size) for natural cross-sentence prosody
+    if paragraph_group_size > 1:
+        gi = 0
+        while gi < len(prepared_scenes):
+            item = prepared_scenes[gi]
+            if item["audio_override"] or not item["scene_text"]:
+                gi += 1
+                continue
+            run = [item]
+            gi += 1
+            while (
+                gi < len(prepared_scenes)
+                and len(run) < paragraph_group_size
+                and not prepared_scenes[gi]["audio_override"]
+                and prepared_scenes[gi]["scene_text"]
+                and prepared_scenes[gi]["scene_rate"] == item["scene_rate"]
+            ):
+                run.append(prepared_scenes[gi])
+                gi += 1
+            if len(run) < 2:
+                continue
+
+            para_mp3 = build_dir / f"para_{run[0]['idx']:02d}_{run[-1]['idx']:02d}.mp3"
+            joined_text = " ".join(r["scene_text"] for r in run)
+            try:
+                para_words = asyncio.run(synth_scene_audio(joined_text, voice=voice, rate=item["scene_rate"], out_mp3=para_mp3))
+                ok, _ratio, slices, _reason = align_paragraph_words_to_scenes([r["scene_text"] for r in run], para_words)
+                if ok and para_mp3.exists():
+                    group_dur = ffprobe_duration(para_mp3)
+                    for k, r in enumerate(run):
+                        sl = slices[k]
+                        prev_end = slices[k - 1]["last_end"] if k > 0 else 0.0
+                        next_start = slices[k + 1]["first_start"] if k < len(run) - 1 else group_dur
+                        s_start = max(0.0, sl["first_start"] - 0.035) if k == 0 else (prev_end + sl["first_start"]) / 2.0
+                        s_end = min(group_dur, sl["last_end"] + 0.075) if k == len(run) - 1 else (sl["last_end"] + next_start) / 2.0
+                        if trim_silence:
+                            s_start = max(s_start, max(0.0, sl["first_start"] - 0.040))
+                            s_end = min(s_end, min(group_dur, sl["last_end"] + 0.075))
+                        if (s_end - s_start) < 0.15:
+                            s_start = max(0.0, sl["first_start"] - 0.035)
+                            s_end = min(group_dur, sl["last_end"] + 0.075)
+                        slice_audio_segment(para_mp3, r["audio_mp3"], s_start, s_end)
+                        shifted = [
+                            {
+                                "text": w["text"],
+                                "start": max(0.0, round(w["start"] - s_start, 4)),
+                                "end": max(max(0.0, round(w["start"] - s_start, 4)) + 0.01, round(w["end"] - s_start, 4)),
+                            }
+                            for w in sl["words"]
+                        ]
+                        r["words"] = align_punctuation_to_words(r["scene_text"], shifted)
+                        r["pre_synth"] = True
+            except Exception:  # noqa: BLE001
+                for r in run:
+                    r["pre_synth"] = False
+
+    # Fallback / single-scene TTS synthesis + P0 WordBoundary dead-silence trimming
+    rvc_jobs: list[tuple[str, Path, Path]] = []
+    for item in prepared_scenes:
+        idx = item["idx"]
+        if item["audio_override"]:
+            continue
+        if not item["pre_synth"]:
+            raw_words = asyncio.run(
+                synth_scene_audio(item["scene_text"], voice=voice, rate=item["scene_rate"], out_mp3=item["audio_mp3"])
+            )
+            if trim_silence:
+                raw_words, _ = trim_audio_by_word_boundaries(item["audio_mp3"], raw_words)
+            item["words"] = align_punctuation_to_words(item["scene_text"], raw_words)
+        if rvc_enabled:
+            rvc_raw_wav = build_dir / f"scene_{idx:02d}_rvc_raw.wav"
+            rvc_jobs.append((f"scene_{idx:02d}", item["audio_mp3"], rvc_raw_wav))
+            item["rvc_raw_wav"] = rvc_raw_wav
+
+    # Stage 2: Single-pass Applio batch-infer RVC (loads PyTorch/CUDA once for the entire Short)
+    if rvc_jobs:
+        import voice_processor
+
+        voice_processor.convert_batch_with_rvc(
+            rvc_jobs,
+            model_path=rvc_model_path,
+            index_path=rvc_index_path if rvc_index_path.exists() else None,
+            pitch_shift=rvc_pitch,
+            index_rate=rvc_index_rate,
+            protect=rvc_protect,
+            f0_method=rvc_f0_method,
+        )
+
+    # Stage 3: Post-process audio, assemble video clips, and lock monotonic timings
     scene_clips: list[Path] = []
     scene_audios: list[Path] = []
     all_words: list[dict[str, Any]] = []
@@ -428,19 +724,13 @@ def render_from_plan(plan_path: Path) -> dict[str, Any]:
     rvc_voice_scenes = 0
     cursor = 0.0
 
-    for idx, scene in enumerate(scenes):
-        src_img = Path(scene["image_path"])
-        if not src_img.is_absolute():
-            src_img = (plan_path.parent / src_img).resolve()
-        if not src_img.exists():
-            raise FileNotFoundError(f"Missing frame for scene {idx}: {src_img}")
+    for item in prepared_scenes:
+        idx = item["idx"]
+        scene = item["scene"]
+        norm_img = item["norm_img"]
+        scene_text = item["scene_text"]
+        audio_override = item["audio_override"]
 
-        img_stem = f"{clip_prefix}_scene_{idx:02d}" if clip_prefix else f"scene_{idx:02d}"
-        norm_img = images_dir / f"{img_stem}.png"
-        prepare_frame(src_img, norm_img)
-
-        audio_override = scene.get("audio_path")
-        scene_text = (scene.get("text") or "").strip()
         if audio_override:
             import voice_processor
 
@@ -463,32 +753,20 @@ def render_from_plan(plan_path: Path) -> dict[str, Any]:
             )
             if not scene_text:
                 scene_text = " ".join(w["text"] for w in words)
-            pause = float(scene.get("pause_sec", SCENE_PAUSE_SEC if idx < len(scenes) - 1 else 0.85))
+            pause = float(scene.get("pause_sec", default_scene_pause if idx < len(scenes) - 1 else 0.85))
             audio_wav = audio_dir / f"scene_{idx:02d}.wav"
             dur = pad_scene_audio(clean_wav, audio_wav, pause_sec=pause)
             real_voice_scenes += 1
         else:
-            audio_mp3 = audio_dir / f"scene_{idx:02d}.mp3"
-            scene_rate = str(scene.get("rate", rate))
-            words = asyncio.run(synth_scene_audio(scene_text, voice=voice, rate=scene_rate, out_mp3=audio_mp3))
-            narration_src = audio_mp3
-            if rvc_enabled:
+            words = item["words"]
+            narration_src = item["audio_mp3"]
+            if rvc_enabled and item.get("rvc_raw_wav"):
                 import voice_processor
 
-                rvc_raw_wav = build_dir / f"scene_{idx:02d}_rvc_raw.wav"
                 rvc_clean_wav = audio_dir / f"scene_{idx:02d}_rvc.wav"
-                voice_processor.convert_with_rvc(
-                    audio_mp3,
-                    rvc_raw_wav,
-                    model_path=rvc_model_path,
-                    index_path=rvc_index_path if rvc_index_path.exists() else None,
-                    pitch_shift=rvc_pitch,
-                    index_rate=rvc_index_rate,
-                    protect=rvc_protect,
-                )
-                # Preserve exact WordBoundary timing: never trim silence on RVC-converted TTS
+                # Preserve exact WordBoundary timing: never trim silence after RVC conversion
                 voice_processor.process_voice_audio(
-                    rvc_raw_wav,
+                    item["rvc_raw_wav"],
                     rvc_clean_wav,
                     preset=voice_preset,
                     pitch_semitones=0.0,
@@ -496,7 +774,7 @@ def render_from_plan(plan_path: Path) -> dict[str, Any]:
                 )
                 narration_src = rvc_clean_wav
                 rvc_voice_scenes += 1
-            pause = float(scene.get("pause_sec", SCENE_PAUSE_SEC if idx < len(scenes) - 1 else 0.85))
+            pause = float(scene.get("pause_sec", default_scene_pause if idx < len(scenes) - 1 else 0.85))
             audio_wav = audio_dir / f"scene_{idx:02d}.wav"
             dur = pad_scene_audio(narration_src, audio_wav, pause_sec=pause)
 
@@ -555,6 +833,15 @@ def render_from_plan(plan_path: Path) -> dict[str, Any]:
         capture_output=True,
         text=True,
     )
+
+    # Recap Runic v3.0 Post-TTS Acoustic Breath Run-Length Audit
+    breath_audit: dict[str, Any] | None = None
+    try:
+        import voice_processor
+
+        breath_audit = voice_processor.audit_breath_runs(narration_wav)
+    except Exception:  # noqa: BLE001
+        breath_audit = None
 
     # Subtitles + plain transcript
     ass_path = captions_dir / "subtitles.ass"
@@ -698,6 +985,11 @@ def render_from_plan(plan_path: Path) -> dict[str, Any]:
             else "edge_tts"
         ),
         "rate": rate,
+        "voice_preset": voice_preset,
+        "cadence_mode": cadence_mode,
+        "rvc_index_rate": rvc_index_rate if rvc_enabled else None,
+        "rvc_protect": rvc_protect if rvc_enabled else None,
+        "breath_audit": breath_audit,
         "scenes": scene_timings,
         "rendered_at": datetime.now().isoformat(),
     }

@@ -13,7 +13,11 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
+import shutil
 import subprocess
+import tempfile
+import time
 from pathlib import Path
 from typing import Any
 
@@ -36,6 +40,38 @@ def build_filter_chain(preset: str = "chalk-mind", pitch_semitones: float = 0.0,
                 "areverse",
             ]
         )
+
+    if preset == "recap-runic":
+        # Recap Runic v3.0 clean post-RVC voice chain (cuts 170Hz mud & 6.5kHz harshness, lifts 3.2kHz presence)
+        filters = ["aformat=sample_fmts=fltp:channel_layouts=mono:sample_rates=48000"]
+        if trim_silence:
+            filters.extend(
+                [
+                    "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.04",
+                    "areverse",
+                    "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06",
+                    "areverse",
+                ]
+            )
+        filters.extend(
+            [
+                "highpass=f=85",
+                "equalizer=f=170:width_type=o:width=1.2:g=-2.2",
+                "equalizer=f=3200:width_type=o:width=1.5:g=1.5",
+                "equalizer=f=6500:width_type=o:width=1.4:g=-1.8",
+                "acompressor=threshold=-18dB:ratio=2.0:attack=8:release=80",
+            ]
+        )
+        if abs(pitch_semitones) > 0.01:
+            ratio = 2.0 ** (pitch_semitones / 12.0)
+            filters.append(f"rubberband=pitch={ratio:.5f}:formant=preserved")
+        filters.extend(
+            [
+                "loudnorm=I=-14:TP=-1.5:LRA=9",
+                "alimiter=limit=0.95",
+            ]
+        )
+        return ",".join(filters)
 
     filters.extend(
         [
@@ -226,6 +262,148 @@ def convert_with_rvc(
     return dst_wav
 
 
+def convert_batch_with_rvc(
+    jobs: list[tuple[str, Path, Path]],
+    model_path: Path,
+    index_path: Path | None = None,
+    applio_dir: Path = Path(r"C:\Applio"),
+    pitch_shift: int = 0,
+    index_rate: float = 0.40,
+    protect: float = 0.45,
+    f0_method: str = "rmvpe",
+    chunk_size: int = 8,
+) -> list[Path]:
+    """Batch-convert scene clips in a single Applio `batch-infer` pass (loads CUDA once).
+
+    Each job is `(key, src_audio_path, dst_wav_path)`. Includes automatic CUDA glitch
+    halving + retry matching Recap Runic v3.0 `ttsService.applyRvcBatch`.
+    """
+    if not jobs:
+        return []
+    if not model_path.exists():
+        raise FileNotFoundError(f"RVC model not found: {model_path}")
+    py_bin = applio_dir / "env" / "python.exe"
+    core_py = applio_dir / "core.py"
+    if not py_bin.exists() or not core_py.exists():
+        raise FileNotFoundError(f"Applio not found at {applio_dir}")
+
+    env = dict(os.environ)
+    env.setdefault("PYTORCH_CUDA_ALLOC_CONF", "max_split_size_mb:64,garbage_collection_threshold:0.6")
+    index_arg = str(index_path.resolve()) if index_path and index_path.exists() else ""
+
+    def _run_slice(slice_jobs: list[tuple[str, Path, Path]], attempt: int = 1) -> None:
+        in_dir = Path(tempfile.mkdtemp(prefix="cm_rvc_in_"))
+        out_dir = Path(tempfile.mkdtemp(prefix="cm_rvc_out_"))
+        try:
+            for key, src, _ in slice_jobs:
+                ext = src.suffix or ".mp3"
+                shutil.copyfile(src, in_dir / f"{key}{ext}")
+
+            cmd = [
+                str(py_bin),
+                str(core_py),
+                "batch-infer",
+                "--input-folder",
+                str(in_dir),
+                "--output-folder",
+                str(out_dir),
+                "--pth-path",
+                str(model_path.resolve()),
+                "--index-path",
+                index_arg,
+                "--pitch",
+                str(int(pitch_shift)),
+                "--index-rate",
+                str(float(index_rate)),
+                "--protect",
+                str(float(protect)),
+                "--f0-method",
+                f0_method,
+                "--export-format",
+                "WAV",
+            ]
+            proc = subprocess.run(cmd, cwd=str(applio_dir), env=env, capture_output=True, text=True)
+            combined_out = (proc.stdout or "") + "\n" + (proc.stderr or "")
+            if proc.returncode != 0:
+                raise RuntimeError(f"Applio batch-infer failed ({proc.returncode}): {combined_out[-600:]}")
+
+            for key, _, dst_wav in slice_jobs:
+                produced = out_dir / f"{key}_output.wav"
+                if not produced.exists() or produced.stat().st_size == 0:
+                    raise RuntimeError(f"Applio batch-infer missing output for {key}: {produced}")
+                dst_wav.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(produced, dst_wav)
+        except Exception as exc:
+            is_cuda = bool(re.search(r"CUDA|cudaError|AcceleratorError|out of memory|unspecified launch", str(exc), re.I))
+            if is_cuda and len(slice_jobs) > 1:
+                mid = (len(slice_jobs) + 1) // 2
+                time.sleep(3.0)
+                _run_slice(slice_jobs[:mid], 1)
+                time.sleep(1.5)
+                _run_slice(slice_jobs[mid:], 1)
+                return
+            if attempt < 3:
+                time.sleep(3.0)
+                _run_slice(slice_jobs, attempt + 1)
+                return
+            raise
+        finally:
+            shutil.rmtree(in_dir, ignore_errors=True)
+            shutil.rmtree(out_dir, ignore_errors=True)
+
+    safe_chunk = max(1, int(chunk_size))
+    for offset in range(0, len(jobs), safe_chunk):
+        _run_slice(jobs[offset : offset + safe_chunk], 1)
+        if offset + safe_chunk < len(jobs):
+            time.sleep(1.5)
+    return [dst for _, _, dst in jobs]
+
+
+def audit_breath_runs(audio_path: Path, noise_db: str = "-35dB", min_breath_sec: float = 0.24) -> dict[str, Any]:
+    """Recap Runic v3.0 acoustic breath audit: detects nonstop speech runs >= 6.0s."""
+    cmd = [
+        "ffmpeg",
+        "-v",
+        "info",
+        "-i",
+        str(audio_path),
+        "-af",
+        f"silencedetect=noise={noise_db}:d={min_breath_sec:.2f}",
+        "-f",
+        "null",
+        "-",
+    ]
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    starts: list[float] = []
+    ends: list[float] = []
+    for line in proc.stderr.splitlines():
+        ms = re.search(r"silence_start:\s*([0-9.]+)", line)
+        me = re.search(r"silence_end:\s*([0-9.]+)", line)
+        if ms:
+            starts.append(float(ms.group(1)))
+        if me:
+            ends.append(float(me.group(1)))
+    runs: list[float] = []
+    prev = 0.0
+    for i, st in enumerate(starts):
+        dur = st - prev
+        if dur > 0.2:
+            runs.append(dur)
+        if i < len(ends):
+            prev = ends[i]
+    if not runs:
+        return {"run_count": 0, "avg_run_sec": 0.0, "max_run_sec": 0.0, "runs_ge_6s": 0, "pct_ge_6s": 0.0}
+    tot = sum(runs)
+    ge6 = [r for r in runs if r >= 6.0]
+    return {
+        "run_count": len(runs),
+        "avg_run_sec": round(tot / len(runs), 2),
+        "max_run_sec": round(max(runs), 2),
+        "runs_ge_6s": len(ge6),
+        "pct_ge_6s": round((sum(ge6) / max(0.01, tot)) * 100.0, 1),
+    }
+
+
 def measure_loudness(audio_path: Path) -> dict[str, Any]:
     """Run FFmpeg ebur128 summary to confirm -14 LUFS target."""
     cmd = [
@@ -253,7 +431,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Process raw voice audio for Chalk Mind.")
     parser.add_argument("--input", required=True, help="Raw input audio (.wav, .m4a, .mp3)")
     parser.add_argument("--out", required=True, help="Output processed .wav path")
-    parser.add_argument("--preset", default="chalk-mind", choices=["chalk-mind"])
+    parser.add_argument("--preset", default="recap-runic", choices=["recap-runic", "chalk-mind"])
     parser.add_argument("--pitch", type=float, default=0.0, help="Optional semitone shift (e.g. -1.0)")
     parser.add_argument("--no-trim", action="store_true", help="Disable leading/trailing silence trim")
     parser.add_argument("--transcribe", action="store_true", help="Print faster-whisper word timestamps JSON")

@@ -484,31 +484,127 @@
       "slug": "why-helicopters-need-tail-rotors",
       "title": "Why Most Helicopters Need a Tiny Propeller on the Tail",
       "bundle_dir": "output\\2026-12-29_15-41_why-helicopters-need-tail-rotors",
-      "stage": "approved",
+      "stage": "posted",
       "timeline": {
         "drafted_at": "2026-12-29T15:35:04+08:00",
         "generated_at": "2026-12-29T15:41:50+08:00",
         "compiled_at": "2026-12-29T15:44:38+08:00",
         "approved_at": "2026-12-29T15:53:57+08:00",
-        "published_at": null,
-        "posted_at": null
+        "published_at": "2026-12-31T01:08:03+08:00",
+        "posted_at": "2026-12-31T01:08:03+08:00"
       },
       "posts": {
         "youtube": {
-          "url": null,
-          "posted_at": null
+          "url": "https://www.youtube.com/shorts/mzdYIeEd6-0",
+          "posted_at": "2026-12-31T01:08:03+08:00"
         },
         "facebook": {
-          "url": null,
-          "posted_at": null
+          "url": "https://www.facebook.com/share/r/155FykVadiL/",
+          "posted_at": "2026-12-31T01:08:03+08:00"
         },
         "tiktok": {
-          "url": null,
-          "posted_at": null
+          "url": "https://www.tiktok.com/@chalkmind/video/7725144252447247636",
+          "posted_at": "2026-12-31T01:08:03+08:00"
         },
         "instagram": {
-          "url": null,
-          "posted_at": null
+          "url": "https://www.instagram.com/p/DhlJepyTCqW/",
+          "posted_at": "2026-12-31T01:08:03+08:00"
+        }
+      }
+    },
+    {
+      "slug": "guitar-strings-sharp-kink-myth",
+      "title": "Why Plucked Guitar Strings Don't Vibrate in Smooth Curves",
+      "bundle_dir": "output/2026-12-31_09-08_guitar-strings-sharp-kink-myth",
+      "stage": "posted",
+      "timeline": {
+        "drafted_at": "2026-12-31T08:41:33+08:00",
+        "generated_at": "2026-12-31T08:47:14+08:00",
+        "compiled_at": "2026-12-31T09:10:27+08:00",
+        "approved_at": "2026-12-31T09:11:20+08:00",
+        "published_at": "2026-12-31T09:36:47+08:00",
+        "posted_at": "2026-12-31T09:36:47+08:00"
+      },
+      "posts": {
+        "youtube": {
+          "url": "https://www.youtube.com/shorts/Db-JuqdvZjM",
+          "posted_at": "2026-12-31T09:36:47+08:00"
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/share/r/1FZy1TqeeB/",
+          "posted_at": "2026-12-31T09:36:47+08:00"
+        },
+        "tiktok": {
+          "url": "https://www.tiktok.com/@chalkmind/video/7725274925132467477",
+          "posted_at": "2026-12-31T09:36:47+08:00"
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/p/DhmDhUnTQrS/",
+          "posted_at": "2026-12-31T09:36:47+08:00"
+        }
+      }
+    },
+    {
+      "slug": "why-wind-turbines-look-slow-stop-storms",
+      "title": "Why Giant Wind Turbines Look Slow — Yet Stop During Storms",
+      "bundle_dir": "output/2026-12-31_09-57_why-wind-turbines-look-slow-stop-storms",
+      "stage": "posted",
+      "timeline": {
+        "drafted_at": "2026-12-31T09:53:18+08:00",
+        "generated_at": "2026-12-31T09:56:52+08:00",
+        "compiled_at": "2026-12-31T10:00:46+08:00",
+        "approved_at": "2026-12-31T10:02:14+08:00",
+        "published_at": "2026-12-31T20:17:17+08:00",
+        "posted_at": "2026-12-31T20:17:17+08:00"
+      },
+      "posts": {
+        "youtube": {
+          "url": "https://www.youtube.com/shorts/-mutfrKEy8w",
+          "posted_at": "2026-12-31T20:17:17+08:00"
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/share/r/1BwCfgR9VD/",
+          "posted_at": "2026-12-31T20:17:17+08:00"
+        },
+        "tiktok": {
+          "url": "https://www.tiktok.com/@chalkmind/video/7725440213316586758",
+          "posted_at": "2026-12-31T20:17:17+08:00"
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/p/DhnM5_9Ts2X/",
+          "posted_at": "2026-12-31T20:17:17+08:00"
+        }
+      }
+    },
+    {
+      "slug": "why-dirt-roads-get-washboards",
+      "title": "Why Flat Dirt Roads Turn Into Giant Washboard Ripples",
+      "bundle_dir": "output/2027-01-01_12-12_why-dirt-roads-get-washboards",
+      "stage": "posted",
+      "timeline": {
+        "drafted_at": "2027-01-01T09:13:23+08:00",
+        "generated_at": "2027-01-01T09:16:45+08:00",
+        "compiled_at": "2027-01-01T12:19:03+08:00",
+        "approved_at": "2027-01-01T12:42:57+08:00",
+        "published_at": "2027-01-01T12:42:57+08:00",
+        "posted_at": "2027-01-01T12:42:57+08:00"
+      },
+      "posts": {
+        "youtube": {
+          "url": "https://www.youtube.com/shorts/66Me6ipvCo0",
+          "posted_at": "2027-01-01T12:42:57+08:00"
+        },
+        "facebook": {
+          "url": "https://www.facebook.com/share/r/1CvifcVL3E/",
+          "posted_at": "2027-01-01T12:42:57+08:00"
+        },
+        "tiktok": {
+          "url": "https://www.tiktok.com/@chalkmind/video/7725692821587381512",
+          "posted_at": "2027-01-01T12:42:57+08:00"
+        },
+        "instagram": {
+          "url": "https://www.instagram.com/p/Dho9F8gzIcz/",
+          "posted_at": "2027-01-01T12:42:57+08:00"
         }
       }
     }
