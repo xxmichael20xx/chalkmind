@@ -232,6 +232,108 @@
       "style": "stick-figures",
       "hook_id": "hk-7f6f09",
       "created_at": "2026-12-28T10:52:18.520308+00:00"
+    },
+    {
+      "slug": "how-skyscraper-cranes-build-themselves",
+      "topic": "How skyscraper tower cranes climb and build themselves taller without another crane (and how they get back down)",
+      "pillar": "Hidden Engineering",
+      "status": "made",
+      "style": "stick-figures",
+      "hook_id": "hk-a9622a",
+      "created_at": "2027-01-02T02:50:28.498721+00:00",
+      "made_at": "2027-01-02T03:56:39.764084+00:00",
+      "output_dir": "output/2027-01-02_11-42_how-skyscraper-cranes-build-themselves"
+    },
+    {
+      "slug": "science-facts-behind-unit-systems",
+      "topic": "The science facts behind unit systems: why a meter is measured by light and why one unit mismatch crashed a 125-million-dollar Mars probe",
+      "pillar": "Chalk Myths",
+      "status": "candidate",
+      "style": "stick-figures",
+      "hook_id": "hk-86e739",
+      "created_at": "2027-01-02T02:50:28.658606+00:00"
+    },
+    {
+      "slug": "whirlpool-rotating-water-myths",
+      "topic": "Whirlpool and rotating water phenomena: why sink drains do not flip in Australia vs giant ocean vortices",
+      "pillar": "Chalk Myths",
+      "status": "candidate",
+      "style": "stick-figures",
+      "hook_id": "hk-c3cdd2",
+      "created_at": "2027-01-02T02:50:28.816351+00:00"
+    },
+    {
+      "slug": "giant-desert-crop-circles-engineering",
+      "topic": "Why giant green circles appear in deserts from airplanes (center-pivot irrigation engineering)",
+      "pillar": "Hidden Engineering",
+      "status": "candidate",
+      "style": "stick-figures",
+      "hook_id": "hk-d56b32",
+      "created_at": "2027-01-02T02:50:28.976417+00:00"
+    },
+    {
+      "slug": "how-laser-rust-cleaners-spare-skin",
+      "topic": "How laser rust cleaners vaporize rust off steel without burning your hand (physics of absorption and nanosecond pulses)",
+      "pillar": "Inside Your Body",
+      "status": "candidate",
+      "style": "stick-figures",
+      "hook_id": "hk-b31f6f",
+      "created_at": "2027-01-02T02:50:29.132626+00:00"
+    },
+    {
+      "slug": "hair-clippers-dont-spin",
+      "topic": "Why Hair Clippers Don't Spin (Or Slice Your Skin)",
+      "pillar": "Chalk Myths",
+      "status": "made",
+      "style": "stick-figures",
+      "hook_id": null,
+      "created_at": "2027-01-02T09:34:13.272450+00:00",
+      "made_at": "2027-01-02T10:24:55.931578+00:00"
+    },
+    {
+      "slug": "why-wall-outlets-have-three-holes",
+      "topic": "Why Wall Outlets Have 3 Holes (One Saves Lives)",
+      "pillar": "Hidden Engineering",
+      "status": "candidate",
+      "style": "stick-figures",
+      "hook_id": null,
+      "created_at": "2027-01-02T14:53:36.317604+00:00"
+    },
+    {
+      "slug": "why-golf-balls-have-dimples",
+      "topic": "Why Smooth Golf Balls Fly Only Half as Far",
+      "pillar": "Chalk Myths",
+      "status": "candidate",
+      "style": "stick-figures",
+      "hook_id": null,
+      "created_at": "2027-01-02T14:53:36.408335+00:00"
+    },
+    {
+      "slug": "why-your-foot-falls-asleep-nerves",
+      "topic": "Why Your Foot Falls Asleep (Not Cut-Off Blood)",
+      "pillar": "Inside Your Body",
+      "status": "candidate",
+      "style": "stick-figures",
+      "hook_id": null,
+      "created_at": "2027-01-02T14:53:36.503147+00:00"
+    },
+    {
+      "slug": "why-airplane-wings-bend-without-snapping",
+      "topic": "Why Airplane Wings Bend 25 Feet Without Snapping",
+      "pillar": "Hidden Engineering",
+      "status": "candidate",
+      "style": "stick-figures",
+      "hook_id": null,
+      "created_at": "2027-01-02T14:53:36.595432+00:00"
+    },
+    {
+      "slug": "why-paper-airplanes-dive-or-stall",
+      "topic": "Why Paper Airplanes Nose-Dive (The 1-Fold Fix)",
+      "pillar": "Chalk Myths",
+      "status": "candidate",
+      "style": "stick-figures",
+      "hook_id": null,
+      "created_at": "2027-01-02T14:53:36.699973+00:00"
     }
   ]
 }

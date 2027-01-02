@@ -1,13 +1,13 @@
 {
-  "fetched_at": "2027-01-01T12:44:17+08:00",
+  "fetched_at": "2027-01-02T22:41:11+08:00",
   "totals": {
-    "youtube_views": 296,
-    "tiktok_views": 2363
+    "youtube_views": 303,
+    "tiktok_views": 2947
   },
   "alerts": {
     "tiktok_zero_view_alert": false,
-    "tiktok_zero_count": 4,
-    "tiktok_checked": 18
+    "tiktok_zero_count": 3,
+    "tiktok_checked": 20
   },
   "videos": [
     {
@@ -26,7 +26,7 @@
       "tiktok": {
         "url": "https://www.tiktok.com/@chalkmind/video/7720552221615738119",
         "ok": true,
-        "views": 0,
+        "views": 1,
         "likes": 0,
         "comments": 0,
         "shares": 0
@@ -128,7 +128,7 @@
       "youtube": {
         "url": "https://www.youtube.com/shorts/ecH0fzgmnfU",
         "ok": true,
-        "views": 44,
+        "views": 45,
         "likes": 2,
         "comments": 1,
         "shares": null
@@ -136,7 +136,7 @@
       "tiktok": {
         "url": "https://www.tiktok.com/@chalkmind/video/7722295828366347528",
         "ok": true,
-        "views": 95,
+        "views": 96,
         "likes": 1,
         "comments": 1,
         "shares": 0
@@ -180,7 +180,7 @@
       "tiktok": {
         "url": "https://www.tiktok.com/@chalkmind/video/7723094288892054792",
         "ok": true,
-        "views": 253,
+        "views": 254,
         "likes": 7,
         "comments": 0,
         "shares": 0
@@ -210,7 +210,7 @@
       "tiktok": {
         "url": "https://www.tiktok.com/@chalkmind/video/7723095355277217032",
         "ok": true,
-        "views": 142,
+        "views": 143,
         "likes": 3,
         "comments": 0,
         "shares": 0
@@ -246,7 +246,7 @@
       "youtube": {
         "url": "https://www.youtube.com/shorts/QQY4lNdaG1I",
         "ok": true,
-        "views": 36,
+        "views": 35,
         "likes": 1,
         "comments": 1,
         "shares": null
@@ -254,7 +254,7 @@
       "tiktok": {
         "url": "https://www.tiktok.com/@chalkmind/video/7724298180665494805",
         "ok": true,
-        "views": 133,
+        "views": 134,
         "likes": 4,
         "comments": 1,
         "shares": 0
@@ -276,7 +276,7 @@
       "tiktok": {
         "url": "https://www.tiktok.com/@chalkmind/video/7724497049357405460",
         "ok": true,
-        "views": 269,
+        "views": 270,
         "likes": 4,
         "comments": 1,
         "shares": 0
@@ -298,7 +298,7 @@
       "tiktok": {
         "url": "https://www.tiktok.com/@chalkmind/video/7724682262368750869",
         "ok": true,
-        "views": 177,
+        "views": 179,
         "likes": 4,
         "comments": 1,
         "shares": 0
@@ -312,7 +312,7 @@
       "youtube": {
         "url": "https://www.youtube.com/shorts/RW0nK0GTMPo",
         "ok": true,
-        "views": 8,
+        "views": 10,
         "likes": 1,
         "comments": 1,
         "shares": null
@@ -334,7 +334,7 @@
       "youtube": {
         "url": "https://www.youtube.com/shorts/mzdYIeEd6-0",
         "ok": true,
-        "views": 1,
+        "views": 3,
         "likes": null,
         "comments": 1,
         "shares": null
@@ -342,7 +342,7 @@
       "tiktok": {
         "url": "https://www.tiktok.com/@chalkmind/video/7725144252447247636",
         "ok": true,
-        "views": 131,
+        "views": 132,
         "likes": 2,
         "comments": 1,
         "shares": 0
@@ -356,7 +356,7 @@
       "youtube": {
         "url": "https://www.youtube.com/shorts/Db-JuqdvZjM",
         "ok": true,
-        "views": 7,
+        "views": 9,
         "likes": null,
         "comments": 1,
         "shares": null
@@ -364,7 +364,7 @@
       "tiktok": {
         "url": "https://www.tiktok.com/@chalkmind/video/7725274925132467477",
         "ok": true,
-        "views": 156,
+        "views": 157,
         "likes": 1,
         "comments": 1,
         "shares": 0
@@ -378,7 +378,7 @@
       "youtube": {
         "url": "https://www.youtube.com/shorts/-mutfrKEy8w",
         "ok": true,
-        "views": 4,
+        "views": 5,
         "likes": null,
         "comments": 1,
         "shares": null
@@ -386,8 +386,8 @@
       "tiktok": {
         "url": "https://www.tiktok.com/@chalkmind/video/7725440213316586758",
         "ok": true,
-        "views": 165,
-        "likes": 3,
+        "views": 286,
+        "likes": 8,
         "comments": 1,
         "shares": 0
       }
@@ -400,7 +400,7 @@
       "youtube": {
         "url": "https://www.youtube.com/shorts/66Me6ipvCo0",
         "ok": true,
-        "views": 1,
+        "views": 0,
         "likes": null,
         "comments": 1,
         "shares": null
@@ -408,7 +408,75 @@
       "tiktok": {
         "url": "https://www.tiktok.com/@chalkmind/video/7725692821587381512",
         "ok": true,
-        "views": 7,
+        "views": 368,
+        "likes": 6,
+        "comments": 1,
+        "shares": 0
+      }
+    },
+    {
+      "slug": "why-tiny-gardens-outgrow-big-rows",
+      "title": "Why Tiny Backyard Gardens Outgrow Wide Farm Rows",
+      "stage": "compiled",
+      "posted_at": null,
+      "youtube": null,
+      "tiktok": null
+    },
+    {
+      "slug": "how-skyscraper-cranes-build-themselves",
+      "title": "How Skyscraper Cranes Appear Overnight & Climb 60 Stories",
+      "stage": "posted",
+      "posted_at": "2027-01-02T12:16:58+08:00",
+      "youtube": {
+        "url": "https://www.youtube.com/shorts/6m6_8dSTagk",
+        "ok": true,
+        "views": 0,
+        "likes": null,
+        "comments": 1,
+        "shares": null
+      },
+      "tiktok": {
+        "url": "https://www.tiktok.com/@chalkmind/video/7726058436542385426",
+        "ok": true,
+        "views": 90,
+        "likes": 0,
+        "comments": 1,
+        "shares": 0
+      }
+    },
+    {
+      "slug": "whirlpool-rotating-water-myths",
+      "title": "Why Sink Drains Don't Flip in Australia (Whirlpool Physics)",
+      "stage": "compiled",
+      "posted_at": null,
+      "youtube": null,
+      "tiktok": null
+    },
+    {
+      "slug": "science-facts-behind-unit-systems",
+      "title": "How One Unit Mistake Crashed a $125M Mars Spacecraft",
+      "stage": "compiled",
+      "posted_at": null,
+      "youtube": null,
+      "tiktok": null
+    },
+    {
+      "slug": "hair-clippers-dont-spin",
+      "title": "Why Hair Clippers Don't Spin (Or Slice Your Skin)",
+      "stage": "posted",
+      "posted_at": "2027-01-02T22:39:45+08:00",
+      "youtube": {
+        "url": "https://www.youtube.com/shorts/b7k5IZoJDFs",
+        "ok": true,
+        "views": 1,
+        "likes": null,
+        "comments": 1,
+        "shares": null
+      },
+      "tiktok": {
+        "url": "https://www.tiktok.com/@chalkmind/video/7726216692291996929",
+        "ok": true,
+        "views": 2,
         "likes": 0,
         "comments": 1,
         "shares": 0

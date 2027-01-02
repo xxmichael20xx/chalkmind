@@ -212,6 +212,60 @@
       "multiplier": 3.5,
       "used": false,
       "created_at": "2026-12-28T10:52:18.520308+00:00"
+    },
+    {
+      "id": "hk-a9622a",
+      "hook": "How does a skyscraper crane climb 1,000 feet into the sky without a taller crane lifting it?",
+      "category": "Question",
+      "source": "tiktok-creator-search-insights",
+      "multiplier": 10.0,
+      "used": true,
+      "created_at": "2027-01-02T02:50:28.329831+00:00"
+    },
+    {
+      "id": "hk-86e739",
+      "hook": "Why is your tape measure secretly defined by a beam of light instead of a metal bar?",
+      "category": "Myth",
+      "source": "tiktok-creator-search-insights",
+      "multiplier": 4.9,
+      "used": false,
+      "created_at": "2027-01-02T02:50:28.578338+00:00"
+    },
+    {
+      "id": "hk-c3cdd2",
+      "hook": "Why do sink drains NOT actually spin backward in Australia like giant ocean whirlpools?",
+      "category": "Myth",
+      "source": "tiktok-creator-search-insights",
+      "multiplier": 2.8,
+      "used": false,
+      "created_at": "2027-01-02T02:50:28.738164+00:00"
+    },
+    {
+      "id": "hk-d56b32",
+      "hook": "Why do giant green circles cover entire deserts when you look out an airplane window?",
+      "category": "Question",
+      "source": "tiktok-creator-search-insights",
+      "multiplier": 2.2,
+      "used": false,
+      "created_at": "2027-01-02T02:50:28.894804+00:00"
+    },
+    {
+      "id": "hk-b31f6f",
+      "hook": "How can an industrial laser vaporize thick steel rust in seconds without burning your bare hand?",
+      "category": "Question",
+      "source": "tiktok-creator-search-insights",
+      "multiplier": 1.5,
+      "used": false,
+      "created_at": "2027-01-02T02:50:29.055643+00:00"
+    },
+    {
+      "id": "hk-ca7c07",
+      "hook": "Wait — hair clippers sound like tiny chainsaws, so why don't their blades actually spin?",
+      "category": "Myth",
+      "source": "TikTok Studio Trending Culture/Ed/Tech #9 (3.2M views)",
+      "multiplier": 8.0,
+      "used": false,
+      "created_at": "2027-01-02T09:35:23.889400+00:00"
     }
   ]
 }

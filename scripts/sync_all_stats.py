@@ -65,6 +65,10 @@ SLUG_HINTS: dict[str, list[str]] = {
     "guitar-strings-sharp-kink-myth": ["guitar string", "sharp corners", "smooth curves", "soundhole", "jump rope"],
     "why-wind-turbines-look-slow-stop-storms": ["painfully slow", "180 mph", "feather", "55 mph", "storm-control", "stop during storms"],
     "why-dirt-roads-get-washboards": ["washboard", "dirt roads", "launch ramps", "moist clay", "skim the tops"],
+    "how-skyscraper-cranes-build-themselves": ["skyscraper crane", "appear overnight", "climbing cage", "60 stories", "builder construction"],
+    "whirlpool-rotating-water-myths": ["whirlpool", "rotating water", "sink drains", "saltstraumen", "anti-vortex", "coriolis"],
+    "science-facts-behind-unit-systems": ["unit systems", "mars climate orbiter", "125-million", "le grand k", "cesium", "planck"],
+    "hair-clippers-dont-spin": ["hair clipper", "clippers don't spin", "slice your skin", "zero-gapped", "taper lever", "two stacked steel combs"],
 }
 
 

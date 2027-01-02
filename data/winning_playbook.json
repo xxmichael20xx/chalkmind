@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2027-01-02T22:53:00+08:00",
+  "source_audit_pdf": "ChalkMind_REA_Wins_vs_Skips_2027-01-02.pdf",
+  "source_research_md": "research/2027-01-02_rea_wins_vs_skips.md",
+  "sample_snapshot": {
+    "posted_episodes": 20,
+    "matured_episodes_ge_48h": 18,
+    "grand_total_views": 53659,
+    "platform_totals": {
+      "youtube": 306,
+      "facebook": 44830,
+      "tiktok": 2947,
+      "instagram": 5576
+    }
+  },
+  "empirical_benchmarks": {
+    "by_pillar_matured_1_to_18": {
+      "Hidden Engineering": { "n": 6, "avg_ig": 456, "avg_tt": 203, "avg_fb_watch_sec": 12.0, "verdict": "CORE_WINNER" },
+      "Everyday Engineering": { "n": 4, "avg_ig": 444, "avg_tt": 211, "avg_fb_watch_sec": 13.8, "verdict": "CORE_WINNER" },
+      "Chalk Myths": { "n": 3, "avg_ig": 259, "avg_tt": 157, "avg_fb_watch_sec": 9.0, "verdict": "WINNER_WHEN_OBJECT_LOCKED" },
+      "Inside Your Body": { "n": 2, "avg_ig": 114, "avg_tt": 68, "avg_fb_watch_sec": 8.9, "verdict": "SELECTIVE_EVERYDAY_BODY" },
+      "Earth & Space": { "n": 2, "avg_ig": 24, "avg_tt": 92, "avg_fb_watch_sec": 6.1, "verdict": "HARD_SKIP_19X_WORSE" },
+      "Psychology & Focus": { "n": 1, "avg_ig": 13, "avg_tt": 1, "avg_fb_watch_sec": 0.0, "verdict": "HARD_SKIP" }
+    },
+    "by_visual_era_matured_1_to_18": {
+      "static_1_to_4": { "n": 4, "avg_ig": 71, "avg_tt": 0, "avg_yt": 30.0 },
+      "early_hybrid_5_to_15": { "n": 11, "avg_ig": 204, "avg_tt": 185, "avg_yt": 14.5 },
+      "hyperframes_cutaways_16_to_18": { "n": 3, "avg_ig": 1017, "avg_tt": 270, "avg_yt": 5.0, "ig_multiplier_vs_prior": 8.5 }
+    },
+    "top_benchmark_episodes": [
+      { "slug": "why-wind-turbines-have-three-blades", "fb": 38698, "fb_watch_sec": 16.9, "ig": 121 },
+      { "slug": "cooling-tower-hourglass", "fb": 2764, "fb_watch_sec": 17.8, "tt": 379, "ig": 222 },
+      { "slug": "why-dirt-roads-get-washboards", "dur_sec": 66, "tt": 368, "ig": 1315 },
+      { "slug": "why-wind-turbines-look-slow-stop-storms", "dur_sec": 52, "tt": 286, "ig": 1206 },
+      { "slug": "train-buffer-stops", "dur_sec": 48, "fb": 236, "tt": 254, "ig": 1174 },
+      { "slug": "guitar-strings-sharp-kink-myth", "dur_sec": 43, "fb": 240, "fb_watch_sec": 13.6, "tt": 157, "ig": 531 },
+      { "slug": "why-helicopters-need-tail-rotors", "dur_sec": 47, "fb": 368, "fb_watch_sec": 22.2, "tt": 132, "ig": 126 }
+    ]
+  },
+  "winning_dna_rules": [
+    "ONE tangible everyday physical object viewers have seen or touched (never glue 2 topics together — Crane & Hair Clippers clicked; Mars+Kilogram lost the viewer).",
+    "Open Beat 0 with a visual 'Why does it do that?' paradox anchoring the everyday object in the first 6 words (<= 16 words).",
+    "Use 100% rich chalkboard-blueprint HyperFrames animated cutaways (65–75s, 9 unhurried beats, ~185–197 words) — unlocks TikTok > 60s Rewards, stays under FB/IG 90s cap, and drove an 8.5x IG surge.",
+    "Fix YouTube Shorts CTR: cap titles <= 55 chars with instant visual shock and start Scene 0 with immediate motion on Frame 0 (zero slow fade-in).",
+    "Rotate pillars cleanly across Hidden Engineering, Chalk Myths (object-locked only), and Inside Your Body (everyday sensations only)."
+  ],
+  "hard_skip_rules": [
+    {
+      "category": "Earth & Space / Astronomy",
+      "proof": "Averaged 24 IG views (19x worse than Engineering) and 6.1s FB watch (#4 digging 17 IG / 5.6s, #5 moon-orbit 32 IG / 6.6s).",
+      "blocked_content_gap_signals": ["Astronomical (274K)", "beautiful space (186K)", "OuterSpace (138K)"]
+    },
+    {
+      "category": "History / Biography / Dark History",
+      "proof": "#11 Titanic hit channel-worst 3.7s FB avg watch because narrative history delays visual mechanics.",
+      "blocked_content_gap_signals": ["historians (237K)", "Dark history (206K)", "Historical figures (152K)", "historical scientists' research notebooks"]
+    },
+    {
+      "category": "Abstract Math / Definitions / Invisible Lab-Only Tech",
+      "proof": "#10 EUV Microchip hit 2 IG views / 7.7s FB watch; #14 Chimp Memory hit 7.3s FB watch; Unit Systems draft caused instant viewer confusion.",
+      "blocked_content_gap_signals": ["quick maths (298K)", "explanations of recent creation thought experiments (282K)", "ultrafine tungsten probe (115K)", "impact and consequences word meanings (89.6K)"]
+    },
+    {
+      "category": "Memes / Seasonal Trends / Meta Tags / Off-Niche",
+      "proof": "Destroys algorithmic niche targeting and fails evergreen Chalk Mind brand rules.",
+      "blocked_content_gap_signals": ["2027 Is Coming Trend", "Bye 2026 trend", "2026 Memories Trend", "New Years Resolution Ideas", "Doomsday Quiz Trend", "Alight Motion wind effect tutorial", "finnverseanimations", "tiktok photo trends", "TikTok Creator Content Insights", "ContentCreationInsights", "Oulfit", "eadits", "fyp", "foryoup", "recommmendations", "Nasa yellow basket", "Love", "The war", "trading basics", "Concepts of a plan"]
+    }
+  ],
+  "validated_content_gap_clusters": [
+    {
+      "cluster": "Electrical Engineering Everyday Devices",
+      "signals": ["electrical engineering technology (295K, +227.3%)"],
+      "chalk_mind_pillar": "Hidden Engineering",
+      "example_angles": ["3-prong wall outlets & GFCI", "circuit breakers", "wireless phone charging coils"]
+    },
+    {
+      "cluster": "Everyday Aerodynamics & Fluid Flow",
+      "signals": ["aerodynamic phenomena and fluid dynamics explanations (188K, +202.9%)", "paper airplane wind tunnel experiments (101K)", "vortex effect tricks and demonstrations (46.4K)"],
+      "combined_volume": "335.4K",
+      "chalk_mind_pillar": "Chalk Myths / Hidden Engineering",
+      "example_angles": ["golf ball dimples", "flexible airplane wings", "paper airplane nose-dive & 1-fold fix"]
+    },
+    {
+      "cluster": "Everyday Human Body Mechanisms",
+      "signals": ["Health Science (129K, +1,000%+)"],
+      "chalk_mind_pillar": "Inside Your Body",
+      "example_angles": ["why your foot falls asleep (nerves vs blood)", "why knuckles crack (cavitation bubbles)"]
+    },
+    {
+      "cluster": "Everyday Mechanical Physics",
+      "signals": ["best physics (82.8K, +1,000%+)"],
+      "chalk_mind_pillar": "Chalk Myths / Hidden Engineering",
+      "example_angles": ["bridge expansion gaps", "why bicycles stay upright", "golf ball dimples"]
+    }
+  ],
+  "live_title_swaps_pending": [
+    {
+      "slug": "why-helicopters-need-tail-rotors",
+      "reason": "22.2s #1 FB watch but only 3 YT / 126 IG views",
+      "options": [
+        "What Happens If a Helicopter's Tail Rotor Stops?",
+        "Why Helicopters Spin Out Without This Tiny Fan"
+      ]
+    },
+    {
+      "slug": "wind-turbine-blade-mountain-transport",
+      "reason": "270 TT views but only 9 FB / 18 YT views",
+      "options": [
+        "Why Trucks Tilt 250-Foot Wind Blades Straight Up",
+        "How Trucks Bend 250-Foot Blades Around Cliffs"
+      ]
+    },
+    {
+      "slug": "euv-microchip-laser-mirrors",
+      "reason": "Jargon title killed IG cold-start (2 views)",
+      "options": [
+        "How 50,000 Laser Shots Build Your Phone Chip",
+        "The Molten-Tin Laser Behind Every Phone Chip"
+      ]
+    }
+  ],
+  "scored_next_episodes": [
+    { "score": 9.5, "slug": "why-golf-balls-have-dimples", "pillar": "Chalk Myths", "title": "Why Smooth Golf Balls Fly Only Half as Far", "scheduled": "Day 17 Slot 2" },
+    { "score": 9.3, "slug": "why-wall-outlets-have-three-holes", "pillar": "Hidden Engineering", "title": "Why Wall Outlets Have 3 Holes (One Saves Lives)", "scheduled": "Day 17 Slot 1" },
+    { "score": 9.1, "slug": "why-airplane-wings-bend-without-snapping", "pillar": "Hidden Engineering", "title": "Why Airplane Wings Bend 25 Feet Without Snapping", "scheduled": "Day 18 Slot 2" },
+    { "score": 8.8, "slug": "why-your-foot-falls-asleep-nerves", "pillar": "Inside Your Body", "title": "Why Your Foot Falls Asleep (Not Cut-Off Blood)", "scheduled": "Day 18 Slot 1" },
+    { "score": 8.5, "slug": "why-paper-airplanes-dive-or-stall", "pillar": "Chalk Myths", "title": "Why Paper Airplanes Nose-Dive (The 1-Fold Fix)", "scheduled": "Day 19 Slot 1" }
+  ]
+}
